@@ -153,20 +153,63 @@
       padding: 6px 10px;
     }
 
+    .recent-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      border-radius: 12px;
+      padding-right: 4px;
+    }
+
+    .recent-row:hover {
+      background: #1f1f1f;
+    }
+
+    .recent-row.active {
+      background: #242424;
+      border: 1px solid #343434;
+    }
+
     .recent-item {
+      flex: 1;
       font-size: 0.83rem;
       color: #b5b5b5;
-      padding: 8px 12px;
-      border-radius: 12px;
+      padding: 8px 10px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       cursor: pointer;
-      transition: background 0.14s ease, color 0.14s ease;
     }
 
-    .recent-item:hover {
-      background: #1f1f1f;
+    .recent-row:hover .recent-item,
+    .recent-row.active .recent-item {
+      color: #ffffff;
+    }
+
+    .recent-acts {
+      display: none;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .recent-row:hover .recent-acts,
+    .recent-row.active .recent-acts {
+      display: flex;
+    }
+
+    .rec-act-btn {
+      background: transparent;
+      border: none;
+      color: #9e9e9e;
+      font-size: 0.75rem;
+      padding: 4px 5px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .rec-act-btn:hover {
+      background: #333333;
       color: #ffffff;
     }
 
@@ -781,9 +824,9 @@
       <h3>Theworrie11 Settings, Update &amp; API Vault</h3>
 
       <div class="sec-label">Version Label (Editable — Updates Top-Right)</div>
-      <input class="field" id="versionInput" type="text" placeholder="e.g. V(X.yz) or V1.0" />
+      <input class="field" id="versionInput" type="text" placeholder="e.g. V(X.yz) or V1.1" />
 
-      <div class="sec-label">Auto-Update Manifest URL (JSON: {"version":"V1.1","htmlUrl":"..."})</div>
+      <div class="sec-label">Auto-Update Manifest URL (JSON: {"version":"V1.2","htmlUrl":"..."})</div>
       <div style="display:flex; gap:6px;">
         <input class="field" id="updateUrlInput" type="text" placeholder="https://raw.githubusercontent.com/.../version.json" />
         <button class="mini-btn" id="checkUpdateNowBtn" type="button">Check</button>
@@ -856,6 +899,7 @@
     let attachedFileName = "";
     let attachedPdfText = "";
     let conversationHistory = [];
+    let activeThreadId = null;
     let pendingUpdateVersion = "";
     let pendingUpdateHtmlUrl = "";
 
@@ -895,7 +939,6 @@
           applyVersionLabel();
         }
 
-        // Download updated index.html automatically so local file/launcher stays updated too
         const blob = new Blob([newHtml], { type: "text/html;charset=utf-8" });
         const dlUrl = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -906,7 +949,6 @@
         a.remove();
         setTimeout(() => URL.revokeObjectURL(dlUrl), 1500);
 
-        // Also live-replace current document in-place seamlessly
         document.open();
         document.write(newHtml);
         document.close();
@@ -956,67 +998,185 @@
     window.addEventListener("online", () => checkOnlineUpdate(false));
     setTimeout(() => checkOnlineUpdate(false), 1200);
 
-    // Saved Chat Threads (Open saved Q&A without re-asking!)
+    // Multi-Message Thread Storage (Continue in same chat without spawning separate duplicate chats)
     const recentListEl = document.getElementById("recentList");
+    const chatStream = document.getElementById("chatStream");
+    const centerHero = document.getElementById("centerHero");
 
     function getThreads() {
-      return JSON.parse(localStorage.getItem("tw11_threads") || "[]");
+      const raw = JSON.parse(localStorage.getItem("tw11_threads") || "[]");
+      return raw.map((t, idx) => {
+        if (Array.isArray(t.messages)) return t;
+        const msgs = [];
+        if (t.prompt) msgs.push({ role: "user", text: t.prompt, previewUrl: "" });
+        if (t.answer) msgs.push({ role: "ai", text: t.answer, promptUsed: t.prompt || "" });
+        return {
+          id: t.id || ("th_" + idx + "_" + (t.updatedAt || Date.now())),
+          title: t.title || t.prompt || "Chat",
+          messages: msgs,
+          updatedAt: t.updatedAt || Date.now()
+        };
+      });
     }
 
     function saveThreads(list) {
       localStorage.setItem("tw11_threads", JSON.stringify(list.slice(0, 25)));
     }
 
-    function openSavedThread(thread) {
-      if (!thread) return;
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
-      centerHero.style.display = "none";
-      chatStream.classList.add("active");
-      chatStream.innerHTML = "";
-
+    function appendUserBubble(text, prevUrl, fName) {
       const uDiv = document.createElement("div");
       uDiv.className = "msg user";
+      if (prevUrl) {
+        const im = document.createElement("img");
+        im.src = prevUrl;
+        uDiv.appendChild(im);
+      } else if (fName) {
+        const tag = document.createElement("div");
+        tag.style.fontSize = "0.8rem";
+        tag.style.color = "#bdbdbd";
+        tag.style.marginBottom = "4px";
+        tag.textContent = "📎 " + fName;
+        uDiv.appendChild(tag);
+      }
       const uTxt = document.createElement("div");
-      uTxt.textContent = thread.prompt;
+      uTxt.textContent = text;
       uDiv.appendChild(uTxt);
       chatStream.appendChild(uDiv);
+    }
 
+    function appendCompletedAiBubble(rawText, promptUsed) {
       const aiDiv = document.createElement("div");
       aiDiv.className = "msg ai";
       const richBody = document.createElement("div");
       richBody.className = "rich";
-      richBody.innerHTML = renderCleanHtml(thread.answer || "");
+      richBody.innerHTML = renderCleanHtml(rawText || "");
       aiDiv.appendChild(richBody);
       if (window.MathJax && window.MathJax.typesetPromise) {
         window.MathJax.typesetPromise([richBody]).catch(() => {});
       }
-      attachExtras(aiDiv, thread.answer || "", thread.prompt);
+      attachExtras(aiDiv, rawText || "", promptUsed || "");
       chatStream.appendChild(aiDiv);
-      aiDiv.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openSavedThread(threadId) {
+      const list = getThreads();
+      const th = list.find((x) => x.id === threadId);
+      if (!th) return;
+
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      activeThreadId = th.id;
+      centerHero.style.display = "none";
+      chatStream.classList.add("active");
+      chatStream.innerHTML = "";
+
+      conversationHistory = [];
+      let lastUserPrompt = th.title || "";
+
+      (th.messages || []).forEach((m) => {
+        if (m.role === "user") {
+          lastUserPrompt = m.text || lastUserPrompt;
+          appendUserBubble(m.text || "", m.previewUrl || "", m.fileName || "");
+          conversationHistory.push({ role: "user", content: m.text || "" });
+        } else if (m.role === "ai") {
+          appendCompletedAiBubble(m.text || "", m.promptUsed || lastUserPrompt);
+          conversationHistory.push({ role: "assistant", content: m.text || "" });
+        }
+      });
+
+      renderRecent();
+      chatStream.scrollTop = chatStream.scrollHeight;
+    }
+
+    function ensureThreadForPrompt(promptText) {
+      const list = getThreads();
+      if (activeThreadId) {
+        const existing = list.find((x) => x.id === activeThreadId);
+        if (existing) return existing;
+      }
+      const newThread = {
+        id: "th_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        title: promptText.slice(0, 55),
+        messages: [],
+        updatedAt: Date.now()
+      };
+      activeThreadId = newThread.id;
+      list.unshift(newThread);
+      saveThreads(list);
+      return newThread;
+    }
+
+    function appendToActiveThread(userMsgObj, aiMsgObj) {
+      const list = getThreads();
+      const idx = list.findIndex((x) => x.id === activeThreadId);
+      if (idx === -1) return;
+      if (userMsgObj) list[idx].messages.push(userMsgObj);
+      if (aiMsgObj) list[idx].messages.push(aiMsgObj);
+      list[idx].updatedAt = Date.now();
+      const [current] = list.splice(idx, 1);
+      list.unshift(current);
+      saveThreads(list);
+      renderRecent();
     }
 
     function renderRecent() {
       recentListEl.innerHTML = "";
-      getThreads().forEach((th) => {
-        const el = document.createElement("div");
-        el.className = "recent-item";
-        el.textContent = th.prompt;
-        el.title = th.prompt;
-        el.onclick = () => openSavedThread(th);
-        recentListEl.appendChild(el);
-      });
-    }
+      getThreads().slice(0, 15).forEach((th) => {
+        const row = document.createElement("div");
+        row.className = "recent-row" + (th.id === activeThreadId ? " active" : "");
 
-    function saveThreadEntry(prompt, answer) {
-      if (!prompt) return;
-      const existing = getThreads().filter((x) => x.prompt !== prompt);
-      existing.unshift({
-        prompt,
-        answer: answer || "",
-        updatedAt: Date.now()
+        const label = document.createElement("div");
+        label.className = "recent-item";
+        label.textContent = th.title || "Untitled Chat";
+        label.title = th.title || "Untitled Chat";
+        label.onclick = () => openSavedThread(th.id);
+
+        const acts = document.createElement("div");
+        acts.className = "recent-acts";
+
+        const renBtn = document.createElement("button");
+        renBtn.type = "button";
+        renBtn.className = "rec-act-btn";
+        renBtn.title = "Rename Topic";
+        renBtn.textContent = "✎";
+        renBtn.onclick = (e) => {
+          e.stopPropagation();
+          const nextName = prompt("Topic name:", th.title || "");
+          if (nextName && nextName.trim()) {
+            const list = getThreads();
+            const found = list.find((x) => x.id === th.id);
+            if (found) {
+              found.title = nextName.trim();
+              saveThreads(list);
+              renderRecent();
+            }
+          }
+        };
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "rec-act-btn";
+        delBtn.title = "Delete Chat";
+        delBtn.textContent = "✕";
+        delBtn.onclick = (e) => {
+          e.stopPropagation();
+          const filtered = getThreads().filter((x) => x.id !== th.id);
+          saveThreads(filtered);
+          if (activeThreadId === th.id) {
+            activeThreadId = null;
+            conversationHistory = [];
+            chatStream.innerHTML = "";
+            chatStream.classList.remove("active");
+            centerHero.style.display = "flex";
+          }
+          renderRecent();
+        };
+
+        acts.appendChild(renBtn);
+        acts.appendChild(delBtn);
+        row.appendChild(label);
+        row.appendChild(acts);
+        recentListEl.appendChild(row);
       });
-      saveThreads(existing);
-      renderRecent();
     }
 
     renderRecent();
@@ -1093,11 +1253,13 @@
     // Sidebar Actions
     document.getElementById("newChatBtn").onclick = () => {
       if (window.speechSynthesis) window.speechSynthesis.cancel();
+      activeThreadId = null;
       conversationHistory = [];
-      document.getElementById("chatStream").innerHTML = "";
-      document.getElementById("chatStream").classList.remove("active");
-      document.getElementById("centerHero").style.display = "flex";
+      chatStream.innerHTML = "";
+      chatStream.classList.remove("active");
+      centerHero.style.display = "flex";
       clearAttachment();
+      renderRecent();
     };
 
     document.getElementById("moreBtn").onclick = () => {
@@ -1461,7 +1623,7 @@
 
       const msgs = [
         { role: "system", content: systemGuide },
-        ...conversationHistory.slice(-6),
+        ...conversationHistory.slice(-8),
         { role: "user", content: augmentedPrompt }
       ];
 
@@ -1553,9 +1715,6 @@
       container.appendChild(actions);
     }
 
-    const chatStream = document.getElementById("chatStream");
-    const centerHero = document.getElementById("centerHero");
-
     async function sendMessage(textInput) {
       const b64 = attachedBase64;
       const mime = attachedMime;
@@ -1569,24 +1728,8 @@
       centerHero.style.display = "none";
       chatStream.classList.add("active");
 
-      const uDiv = document.createElement("div");
-      uDiv.className = "msg user";
-      if (prevUrl) {
-        const im = document.createElement("img");
-        im.src = prevUrl;
-        uDiv.appendChild(im);
-      } else if (fName) {
-        const tag = document.createElement("div");
-        tag.style.fontSize = "0.8rem";
-        tag.style.color = "#bdbdbd";
-        tag.style.marginBottom = "4px";
-        tag.textContent = "📎 " + fName;
-        uDiv.appendChild(tag);
-      }
-      const uTxt = document.createElement("div");
-      uTxt.textContent = finalPrompt;
-      uDiv.appendChild(uTxt);
-      chatStream.appendChild(uDiv);
+      ensureThreadForPrompt(finalPrompt);
+      appendUserBubble(finalPrompt, prevUrl, fName);
 
       const aiDiv = document.createElement("div");
       aiDiv.className = "msg ai streaming";
@@ -1611,7 +1754,11 @@
 
       conversationHistory.push({ role: "user", content: finalPrompt });
       conversationHistory.push({ role: "assistant", content: finalAnswer });
-      saveThreadEntry(finalPrompt, finalAnswer);
+
+      appendToActiveThread(
+        { role: "user", text: finalPrompt, previewUrl: prevUrl || "", fileName: fName || "" },
+        { role: "ai", text: finalAnswer, promptUsed: finalPrompt }
+      );
     }
 
     document.getElementById("chatForm").addEventListener("submit", async (e) => {
