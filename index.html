@@ -392,8 +392,7 @@
     }
 
     .msg.ai.streaming {
-      border-color: #404040;
-      box-shadow: 0 0 22px rgba(255, 255, 255, 0.05);
+      border-color: #3a3a3a;
     }
 
     .msg.ai.streaming .rich::after {
@@ -402,24 +401,39 @@
       animation: blinkCursor 0.8s infinite;
     }
 
+    /* Clean Thinking Indicator (No overlapping dots) */
     .thinking-wave {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      color: #cccccc;
-      font-size: 0.88rem;
+      gap: 10px;
+      color: #d4d4d4;
+      font-size: 0.9rem;
+      padding: 2px 0;
     }
 
-    .thinking-wave span {
+    .thinking-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .thinking-dots span {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: #ffffff;
+      display: inline-block;
       animation: waveDot 1.1s infinite ease-in-out;
     }
 
-    .thinking-wave span:nth-child(2) { animation-delay: 0.16s; }
-    .thinking-wave span:nth-child(3) { animation-delay: 0.32s; }
+    .thinking-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .thinking-dots span:nth-child(3) { animation-delay: 0.32s; }
+
+    .thinking-label {
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
 
     .msg-actions {
       display: flex;
@@ -678,8 +692,8 @@
     }
 
     @keyframes waveDot {
-      0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
-      40% { transform: translateY(-5px); opacity: 1; }
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+      40% { transform: translateY(-4px); opacity: 1; }
     }
 
     @keyframes blinkCursor {
@@ -741,6 +755,7 @@
         <div class="more-panel" id="morePanel">
           <button class="more-item" type="button" id="introActionBtn">🎙️ Self Introduction</button>
           <button class="more-item" type="button" id="gujaratiIntroBtn">🗣️ Gujarati Intro &amp; Voice</button>
+          <button class="more-item" type="button" id="hindiIntroBtn">🗣️ Hindi Intro &amp; Voice</button>
           <button class="more-item" type="button" data-tool="weak">🎯 Weak Topics Log</button>
           <button class="more-item" type="button" data-tool="cards">🗂️ Active Recall Cards</button>
           <button class="more-item" type="button" data-tool="habits">📈 Daily Study &amp; Habit</button>
@@ -765,7 +780,7 @@
           <button class="update-pill" id="updateAvailableBtn" type="button">⬆ Update Now</button>
         </div>
         <button class="version-btn" id="settingsBtn" type="button" title="Version, Auto-Update & All API Keys">
-          <span id="versionLabel">V(X.yz)</span>
+          <span id="versionLabel">V1.2</span>
           <span style="font-size:1.25rem;">⚙</span>
         </button>
       </div>
@@ -824,9 +839,9 @@
       <h3>Theworrie11 Settings, Update &amp; API Vault</h3>
 
       <div class="sec-label">Version Label (Editable — Updates Top-Right)</div>
-      <input class="field" id="versionInput" type="text" placeholder="e.g. V(X.yz) or V1.1" />
+      <input class="field" id="versionInput" type="text" placeholder="e.g. V1.2" />
 
-      <div class="sec-label">Auto-Update Manifest URL (JSON: {"version":"V1.2","htmlUrl":"..."})</div>
+      <div class="sec-label">Auto-Update Manifest URL (JSON: {"version":"V1.3","htmlUrl":"..."})</div>
       <div style="display:flex; gap:6px;">
         <input class="field" id="updateUrlInput" type="text" placeholder="https://raw.githubusercontent.com/.../version.json" />
         <button class="mini-btn" id="checkUpdateNowBtn" type="button">Check</button>
@@ -835,13 +850,17 @@
       <input class="field" id="updateHtmlUrlInput" type="text" placeholder="https://raw.githubusercontent.com/.../index.html" />
       <div id="updateStatusText" style="font-size:0.78rem; color:#9e9e9e;"></div>
 
-      <div class="sec-label">Google Gemini API Keys (Up to 4 Keys — Vision &amp; Fallback)</div>
+      <div class="sec-label">Google Gemini API Keys (Up to 4 Keys — Vision &amp; Fast Fallback)</div>
       <input class="field" id="gKey1" type="password" placeholder="Gemini API Key 1" />
       <input class="field" id="gKey2" type="password" placeholder="Gemini API Key 2" />
       <input class="field" id="gKey3" type="password" placeholder="Gemini API Key 3" />
       <input class="field" id="gKey4" type="password" placeholder="Gemini API Key 4" />
 
-      <div class="sec-label">Groq Keys (2 Slots)</div>
+      <div class="sec-label">OpenAI API Key (sk-...) &amp; Grok / xAI Key (xai-...)</div>
+      <input class="field" id="openaiKey" type="password" placeholder="OpenAI API Key (sk-...)" />
+      <input class="field" id="grokAiKey" type="password" placeholder="Grok / xAI API Key (xai-...)" />
+
+      <div class="sec-label">Groq Keys (2 Slots — Ultra-Fast Text)</div>
       <input class="field" id="groqKey1" type="password" placeholder="Groq API Key 1 (gsk_...)" />
       <input class="field" id="groqKey2" type="password" placeholder="Groq API Key 2 (Backup)" />
 
@@ -909,7 +928,7 @@
     // Version Label
     const versionLabelEl = document.getElementById("versionLabel");
     function getCurrentVersion() {
-      return (localStorage.getItem("tw11_version") || "V(X.yz)").trim() || "V(X.yz)";
+      return (localStorage.getItem("tw11_version") || "V1.2").trim() || "V1.2";
     }
     function applyVersionLabel() {
       versionLabelEl.textContent = getCurrentVersion();
@@ -998,7 +1017,7 @@
     window.addEventListener("online", () => checkOnlineUpdate(false));
     setTimeout(() => checkOnlineUpdate(false), 1200);
 
-    // Multi-Message Thread Storage (Continue in same chat without spawning separate duplicate chats)
+    // Multi-Message Thread Storage
     const recentListEl = document.getElementById("recentList");
     const chatStream = document.getElementById("chatStream");
     const centerHero = document.getElementById("centerHero");
@@ -1095,7 +1114,7 @@
       }
       const newThread = {
         id: "th_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        title: promptText.slice(0, 55),
+        title: (promptText || "Attachment Chat").slice(0, 55),
         messages: [],
         updatedAt: Date.now()
       };
@@ -1181,7 +1200,7 @@
 
     renderRecent();
 
-    // Voice Output
+    // Voice Output (Gujarati + Hindi + English)
     if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
@@ -1193,6 +1212,10 @@
       voiceToggleBtn.textContent = voiceEnabled ? "🔊 Voice Reply: ON" : "🔇 Voice Reply: OFF";
       if (!voiceEnabled && window.speechSynthesis) window.speechSynthesis.cancel();
     };
+
+    function pickVoiceForLang(voices, prefix) {
+      return voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix)) || null;
+    }
 
     function speakText(rawText) {
       if (!voiceEnabled || !("speechSynthesis" in window)) return;
@@ -1209,24 +1232,26 @@
       const hasGujarati = /[\u0A80-\u0AFF]/.test(clean);
       const hasHindi = /[\u0900-\u097F]/.test(clean);
 
-      const utter = new SpeechSynthesisUtterance(clean.slice(0, 750));
+      const utter = new SpeechSynthesisUtterance(clean.slice(0, 800));
       const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
 
       if (hasGujarati) {
         utter.lang = "gu-IN";
-        const guV = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("gu"));
-        const hiV = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("hi"));
+        const guV = pickVoiceForLang(voices, "gu");
+        const hiV = pickVoiceForLang(voices, "hi");
         if (guV) utter.voice = guV;
         else if (hiV) { utter.voice = hiV; utter.lang = "hi-IN"; }
       } else if (hasHindi) {
         utter.lang = "hi-IN";
-        const hiV = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("hi"));
+        const hiV = pickVoiceForLang(voices, "hi");
         if (hiV) utter.voice = hiV;
       } else {
         utter.lang = "en-IN";
+        const enV = pickVoiceForLang(voices, "en-in") || pickVoiceForLang(voices, "en");
+        if (enV) utter.voice = enV;
       }
 
-      utter.rate = 1.0;
+      utter.rate = 1.02;
       window.speechSynthesis.speak(utter);
     }
 
@@ -1276,575 +1301,5 @@
       sendMessage("ગુજરાતીમાં તમારો સ્પષ્ટ અને આત્મવિશ્વાસભર પરિચય આપો. અંતમાં કોઈ પ્રશ્ન પૂછશો નહીં.");
     };
 
-    // Settings Modal
-    const settingsModal = document.getElementById("settingsModal");
-    const vaultFields = {
-      versionInput: "tw11_version",
-      updateUrlInput: "tw11_update_url",
-      updateHtmlUrlInput: "tw11_update_html_url",
-      gKey1: "tw11_g1",
-      gKey2: "tw11_g2",
-      gKey3: "tw11_g3",
-      gKey4: "tw11_g4",
-      groqKey1: "tw11_groq1",
-      groqKey2: "tw11_groq2",
-      orKey1: "tw11_or1",
-      orKey2: "tw11_or2",
-      mistralKey: "tw11_mistral",
-      cerebrasKey: "tw11_cerebras",
-      togetherKey: "tw11_together",
-      customUrl: "tw11_custom_url",
-      customKey: "tw11_custom_key",
-      customModel: "tw11_custom_model"
-    };
-
-    document.getElementById("settingsBtn").onclick = () => {
-      Object.entries(vaultFields).forEach(([elId, storageKey]) => {
-        const el = document.getElementById(elId);
-        if (!el) return;
-        if (elId === "versionInput") el.value = getCurrentVersion();
-        else if (elId === "gKey1") el.value = localStorage.getItem("tw11_g1") || localStorage.getItem("tw11_key_1") || "";
-        else if (elId === "gKey2") el.value = localStorage.getItem("tw11_g2") || localStorage.getItem("tw11_key_2") || "";
-        else if (elId === "groqKey1") el.value = localStorage.getItem("tw11_groq1") || localStorage.getItem("tw11_groq") || "";
-        else if (elId === "orKey1") el.value = localStorage.getItem("tw11_or1") || localStorage.getItem("tw11_or") || "";
-        else el.value = localStorage.getItem(storageKey) || "";
-      });
-      if (updateStatusText) updateStatusText.textContent = "";
-      settingsModal.classList.add("open");
-    };
-
-    document.getElementById("checkUpdateNowBtn").onclick = () => {
-      localStorage.setItem("tw11_update_url", document.getElementById("updateUrlInput").value.trim());
-      localStorage.setItem("tw11_update_html_url", document.getElementById("updateHtmlUrlInput").value.trim());
-      checkOnlineUpdate(true);
-    };
-
-    document.getElementById("closeSettingsBtn").onclick = () => settingsModal.classList.remove("open");
-
-    document.getElementById("saveSettingsBtn").onclick = () => {
-      Object.entries(vaultFields).forEach(([elId, storageKey]) => {
-        const el = document.getElementById(elId);
-        if (el) localStorage.setItem(storageKey, el.value.trim());
-      });
-      if (!localStorage.getItem("tw11_version")) localStorage.setItem("tw11_version", "V(X.yz)");
-      applyVersionLabel();
-      settingsModal.classList.remove("open");
-      checkOnlineUpdate(false);
-    };
-
-    // + Menu & PDF/Photo Reader
-    const plusMenu = document.getElementById("plusMenu");
-    const fileInput = document.getElementById("fileInput");
-    document.getElementById("plusBtn").onclick = (e) => {
-      e.stopPropagation();
-      plusMenu.classList.toggle("open");
-    };
-    document.addEventListener("click", (e) => {
-      if (!plusMenu.contains(e.target) && e.target.id !== "plusBtn") {
-        plusMenu.classList.remove("open");
-      }
-    });
-
-    document.getElementById("uploadPhotoPdfBtn").onclick = () => {
-      plusMenu.classList.remove("open");
-      fileInput.click();
-    };
-    document.getElementById("makeGraphBtn").onclick = () => {
-      plusMenu.classList.remove("open");
-      askInput.value = "Create a graph for: ";
-      askInput.focus();
-    };
-    document.getElementById("makeImageBtn").onclick = () => {
-      plusMenu.classList.remove("open");
-      askInput.value = "Create an educational diagram/image of: ";
-      askInput.focus();
-    };
-    document.getElementById("quizMeBtn").onclick = () => {
-      plusMenu.classList.remove("open");
-      sendMessage("Ask me 1 smart exam question right now and wait for my answer!");
-    };
-
-    const attachBar = document.getElementById("attachBar");
-    const attachThumb = document.getElementById("attachThumb");
-    const attachLabel = document.getElementById("attachLabel");
-
-    function clearAttachment() {
-      attachedBase64 = "";
-      attachedMime = "";
-      attachedPreviewUrl = "";
-      attachedFileName = "";
-      attachedPdfText = "";
-      fileInput.value = "";
-      attachBar.classList.remove("show");
-      attachThumb.style.display = "none";
-    }
-    document.getElementById("removeAttachBtn").onclick = clearAttachment;
-
-    async function extractPdfTextFromDataUrl(dataUrl) {
-      if (!window.pdfjsLib) return "";
-      const base64 = dataUrl.split(",")[1];
-      const binary = atob(base64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      const pdf = await window.pdfjsLib.getDocument({ data: bytes }).promise;
-      let text = "";
-      const maxPages = Math.min(pdf.numPages, 15);
-      for (let p = 1; p <= maxPages; p++) {
-        const page = await pdf.getPage(p);
-        const content = await page.getTextContent();
-        text += "\n--- Page " + p + " ---\n" + content.items.map((it) => it.str).join(" ");
-      }
-      return text.trim().slice(0, 16000);
-    }
-
-    fileInput.addEventListener("change", async (e) => {
-      const f = e.target.files[0];
-      if (!f) return;
-      attachedFileName = f.name;
-      attachedMime = f.type || "application/octet-stream";
-      attachedPdfText = "";
-      attachLabel.textContent = "Reading " + f.name + "...";
-      attachBar.classList.add("show");
-
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const res = reader.result;
-        attachedBase64 = res.split(",")[1];
-        if (f.type.startsWith("image/")) {
-          attachedPreviewUrl = res;
-          attachThumb.src = res;
-          attachThumb.style.display = "block";
-          attachLabel.textContent = f.name;
-        } else {
-          attachedPreviewUrl = "";
-          attachThumb.style.display = "none";
-          if (f.name.toLowerCase().endsWith(".pdf") || f.type === "application/pdf") {
-            try {
-              attachedPdfText = await extractPdfTextFromDataUrl(res);
-              attachLabel.textContent = f.name + (attachedPdfText ? " (PDF text ready)" : " (Scanned PDF)");
-            } catch (_) {
-              attachLabel.textContent = f.name;
-            }
-          } else {
-            attachLabel.textContent = f.name;
-          }
-        }
-      };
-      reader.readAsDataURL(f);
-    });
-
-    function renderCleanHtml(raw) {
-      let cleaned = raw
-        .replace(/\[GRAPH_JSON:[\s\S]*?\]/g, "")
-        .replace(/\[IMAGE_PROMPT:[\s\S]*?\]/g, "")
-        .trim();
-
-      const mathStore = [];
-      cleaned = cleaned.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]+?\$/g, (m) => {
-        const tok = "%%MATH" + mathStore.length + "%%";
-        mathStore.push(m);
-        return tok;
-      });
-
-      const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      cleaned = esc(cleaned)
-        .replace(/^###\s*(.+)$/gm, "<h3>$1</h3>")
-        .replace(/^##\s*(.+)$/gm, "<h2>$1</h2>")
-        .replace(/^#\s*(.+)$/gm, "<h1>$1</h1>")
-        .replace(/^\s*---+\s*$/gm, "<hr>")
-        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-        .replace(/`([^`\n]+)`/g, "<code>$1</code>");
-
-      const lines = cleaned.split("\n");
-      const out = [];
-      let inList = false;
-
-      for (const ln of lines) {
-        const bullet = ln.match(/^\s*[\*\-]\s+(.*)$/);
-        if (bullet) {
-          if (!inList) { out.push("<ul>"); inList = true; }
-          out.push("<li>" + bullet[1] + "</li>");
-        } else {
-          if (inList) { out.push("</ul>"); inList = false; }
-          if (ln.trim() === "") out.push("<br>");
-          else if (/^<(h1|h2|h3|hr)/.test(ln.trim())) out.push(ln.trim());
-          else out.push("<p>" + ln + "</p>");
-        }
-      }
-      if (inList) out.push("</ul>");
-
-      let html = out.join("\n").replace(/(<br>\s*){2,}/g, "<br>").replace(/<p>\s*<\/p>/g, "");
-      mathStore.forEach((m, i) => { html = html.replace("%%MATH" + i + "%%", m); });
-      return html;
-    }
-
-    function downloadReplyPdf(titleText, htmlBody) {
-      const win = window.open("", "_blank", "width=800,height=900");
-      if (!win) return;
-      win.document.write(
-        "<!DOCTYPE html><html><head><title>" + CONFIG.aiName + " — PDF</title>" +
-        "<style>body{font-family:Segoe UI,Arial,sans-serif;padding:36px;color:#111;line-height:1.65;max-width:760px;margin:auto;}" +
-        "h1{font-size:20px;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:16px;}</style></head><body>" +
-        "<h1>" + CONFIG.aiName + " — Solution Sheet</h1>" +
-        "<p style='font-size:12px;color:#555;'>Prompt: " + titleText.replace(/</g, "&lt;") + "</p>" +
-        "<div>" + htmlBody + "</div>" +
-        "<script>window.onload=function(){window.print();};<\/script></body></html>"
-      );
-      win.document.close();
-    }
-
-    function getLiveDateTimeContext() {
-      const now = new Date();
-      return "Current Live Date & Time: " + now.toLocaleString("en-IN", { dateStyle: "full", timeStyle: "short" });
-    }
-
-    function getGujaratiRule(userPrompt) {
-      if (/gujarati|gujrati|ગુજરાતી/i.test(userPrompt) || /[\u0A80-\u0AFF]/.test(userPrompt)) {
-        return "Respond strictly in clear, natural Gujarati script (ગુજરાતી).";
-      }
-      return "Respond clearly in the user's language.";
-    }
-
-    async function streamOpenAICompatible(endpoint, apiKey, model, messages, onUpdate) {
-      const headers = { "Content-Type": "application/json" };
-      if (apiKey) headers["Authorization"] = "Bearer " + apiKey;
-
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers,
-        body: JSON.stringify({ model, messages, stream: true })
-      });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let buf = "", full = "";
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buf += decoder.decode(value, { stream: true });
-        const lines = buf.split("\n");
-        buf = lines.pop() || "";
-        for (const line of lines) {
-          const t = line.trim();
-          if (!t.startsWith("data:")) continue;
-          const payload = t.slice(5).trim();
-          if (!payload || payload === "[DONE]") continue;
-          try {
-            const obj = JSON.parse(payload);
-            const delta = obj.choices?.[0]?.delta?.content || "";
-            if (delta) { full += delta; onUpdate(full, false); }
-          } catch (_) {}
-        }
-      }
-      if (!full) throw new Error("Empty stream");
-      return full;
-    }
-
-    async function streamGeminiPool(userPrompt, b64, mime, systemGuide, onUpdate) {
-      const keys = [
-        localStorage.getItem("tw11_g1"),
-        localStorage.getItem("tw11_g2"),
-        localStorage.getItem("tw11_g3"),
-        localStorage.getItem("tw11_g4"),
-        localStorage.getItem("tw11_key_1"),
-        localStorage.getItem("tw11_key_2")
-      ].map((k) => (k || "").trim()).filter((k, i, a) => k && a.indexOf(k) === i);
-
-      if (!keys.length) return null;
-
-      const models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
-      const parts = [{ text: systemGuide + "\n\nUser: " + userPrompt }];
-      if (b64 && mime) parts.push({ inline_data: { mime_type: mime, data: b64 } });
-
-      for (const key of keys) {
-        for (const model of models) {
-          try {
-            const url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":streamGenerateContent?alt=sse&key=" + encodeURIComponent(key);
-            const res = await fetch(url, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ contents: [{ parts }] })
-            });
-            if (!res.ok) continue;
-
-            const reader = res.body.getReader();
-            const decoder = new TextDecoder();
-            let buf = "", full = "";
-
-            while (true) {
-              const { done, value } = await reader.read();
-              if (done) break;
-              buf += decoder.decode(value, { stream: true });
-              const chunks = buf.split("\n\n");
-              buf = chunks.pop() || "";
-              for (const c of chunks) {
-                for (const line of c.split("\n")) {
-                  if (line.startsWith("data: ")) {
-                    const payload = line.slice(6).trim();
-                    if (!payload || payload === "[DONE]") continue;
-                    try {
-                      const obj = JSON.parse(payload);
-                      const txt = obj.candidates?.[0]?.content?.parts?.[0]?.text || "";
-                      if (txt) { full += txt; onUpdate(full, false); }
-                    } catch (_) {}
-                  }
-                }
-              }
-            }
-            if (full) return full;
-          } catch (_) {}
-        }
-      }
-      return null;
-    }
-
-    async function generateAIResponse(userPrompt, b64, mime, pdfText, onUpdate) {
-      const augmentedPrompt = pdfText
-        ? userPrompt + "\n\nExtracted PDF Content:\n" + pdfText
-        : userPrompt;
-
-      const systemGuide =
-        "You are " + CONFIG.aiName + ", created by " + CONFIG.creatorName + ". " +
-        getLiveDateTimeContext() + ". " +
-        getGujaratiRule(userPrompt) + " " +
-        "When introducing yourself, give a direct, confident self-introduction without asking a follow-up question unless explicitly requested. " +
-        "If asked for a graph/chart, include one line: [GRAPH_JSON:{\"type\":\"line\",\"title\":\"Chart\",\"labels\":[\"A\",\"B\"],\"values\":[10,20]}] " +
-        "If asked for a diagram/image, include: [IMAGE_PROMPT:clean educational diagram of ...]";
-
-      if (b64 && mime && mime.startsWith("image/")) {
-        const vReply = await streamGeminiPool(augmentedPrompt, b64, mime, systemGuide, onUpdate);
-        if (vReply) { onUpdate(vReply, true); return vReply; }
-        const msg = "Photo solve karne ke liye **V(X.yz) ⚙** mein Gemini API key save karo.";
-        onUpdate(msg, true);
-        return msg;
-      }
-
-      const msgs = [
-        { role: "system", content: systemGuide },
-        ...conversationHistory.slice(-8),
-        { role: "user", content: augmentedPrompt }
-      ];
-
-      const providerPool = [
-        { key: (localStorage.getItem("tw11_groq1") || localStorage.getItem("tw11_groq") || "").trim(), url: "https://api.groq.com/openai/v1/chat/completions", model: "llama-3.3-70b-versatile" },
-        { key: (localStorage.getItem("tw11_groq2") || "").trim(), url: "https://api.groq.com/openai/v1/chat/completions", model: "llama-3.1-8b-instant" },
-        { key: (localStorage.getItem("tw11_or1") || localStorage.getItem("tw11_or") || "").trim(), url: "https://openrouter.ai/api/v1/chat/completions", model: "meta-llama/llama-3.3-70b-instruct:free" },
-        { key: (localStorage.getItem("tw11_or2") || "").trim(), url: "https://openrouter.ai/api/v1/chat/completions", model: "mistralai/mistral-7b-instruct:free" },
-        { key: (localStorage.getItem("tw11_mistral") || "").trim(), url: "https://api.mistral.ai/v1/chat/completions", model: "mistral-small-latest" },
-        { key: (localStorage.getItem("tw11_cerebras") || "").trim(), url: "https://api.cerebras.ai/v1/chat/completions", model: "llama3.1-8b" },
-        { key: (localStorage.getItem("tw11_together") || "").trim(), url: "https://api.together.xyz/v1/chat/completions", model: "meta-llama/Llama-3.3-70B-Instruct-Turbo" },
-        { key: (localStorage.getItem("tw11_custom_key") || "").trim(), url: (localStorage.getItem("tw11_custom_url") || "").trim(), model: (localStorage.getItem("tw11_custom_model") || "gpt-4o-mini").trim() }
-      ].filter((p) => p.key && p.url);
-
-      for (const p of providerPool) {
-        try {
-          const out = await streamOpenAICompatible(p.url, p.key, p.model, msgs, onUpdate);
-          if (out) { onUpdate(out, true); return out; }
-        } catch (_) {}
-      }
-
-      const gemOut = await streamGeminiPool(augmentedPrompt, "", "", systemGuide, onUpdate);
-      if (gemOut) { onUpdate(gemOut, true); return gemOut; }
-
-      try {
-        const fastOut = await streamOpenAICompatible("https://text.pollinations.ai/openai", "", "openai", msgs, onUpdate);
-        if (fastOut) { onUpdate(fastOut, true); return fastOut; }
-      } catch (_) {}
-
-      const errMsg = "Connection slow hai. Kripya internet check karke dobara try karo.";
-      onUpdate(errMsg, true);
-      return errMsg;
-    }
-
-    function attachExtras(container, rawText, promptUsed) {
-      const graphMatch = rawText.match(/\[GRAPH_JSON:(\{[\s\S]*?\})\]/);
-      if (graphMatch && window.Chart) {
-        try {
-          const cfg = JSON.parse(graphMatch[1]);
-          const box = document.createElement("div");
-          box.className = "chart-box";
-          const canvas = document.createElement("canvas");
-          box.appendChild(canvas);
-          container.appendChild(box);
-          new Chart(canvas, {
-            type: cfg.type || "line",
-            data: {
-              labels: cfg.labels || [],
-              datasets: [{ label: cfg.title || "Data", data: cfg.values || [], borderColor: "#ffffff", backgroundColor: "rgba(255,255,255,0.18)", borderWidth: 2, tension: 0.3 }]
-            },
-            options: {
-              responsive: true,
-              plugins: { legend: { labels: { color: "#e5e5e5" } } },
-              scales: {
-                x: { ticks: { color: "#a3a3a3" }, grid: { color: "#222" } },
-                y: { ticks: { color: "#a3a3a3" }, grid: { color: "#222" } }
-              }
-            }
-          });
-        } catch (_) {}
-      }
-
-      const imgMatch = rawText.match(/\[IMAGE_PROMPT:([^\]]+)\]/);
-      if (imgMatch) {
-        const img = document.createElement("img");
-        img.className = "gen-img";
-        img.alt = imgMatch[1].trim();
-        img.src = "https://image.pollinations.ai/prompt/" + encodeURIComponent(imgMatch[1].trim()) + "?width=768&height=512&nologo=true";
-        container.appendChild(img);
-      }
-
-      const actions = document.createElement("div");
-      actions.className = "msg-actions";
-
-      const speakBtn = document.createElement("button");
-      speakBtn.type = "button";
-      speakBtn.className = "mini-btn";
-      speakBtn.textContent = "🔊 Read Aloud";
-      speakBtn.onclick = () => speakText(rawText);
-
-      const pdfBtn = document.createElement("button");
-      pdfBtn.type = "button";
-      pdfBtn.className = "mini-btn";
-      pdfBtn.textContent = "📄 Download PDF";
-      pdfBtn.onclick = () => downloadReplyPdf(promptUsed, container.querySelector(".rich").innerHTML);
-
-      actions.appendChild(speakBtn);
-      actions.appendChild(pdfBtn);
-      container.appendChild(actions);
-    }
-
-    async function sendMessage(textInput) {
-      const b64 = attachedBase64;
-      const mime = attachedMime;
-      const prevUrl = attachedPreviewUrl;
-      const fName = attachedFileName;
-      const pdfTxt = attachedPdfText;
-      const finalPrompt = textInput || (fName ? "Read and solve " + fName + " clearly and step by step." : "");
-      if (!finalPrompt && !b64 && !pdfTxt) return;
-
-      clearAttachment();
-      centerHero.style.display = "none";
-      chatStream.classList.add("active");
-
-      ensureThreadForPrompt(finalPrompt);
-      appendUserBubble(finalPrompt, prevUrl, fName);
-
-      const aiDiv = document.createElement("div");
-      aiDiv.className = "msg ai streaming";
-      const richBody = document.createElement("div");
-      richBody.className = "rich";
-      richBody.innerHTML = '<div class="thinking-wave"><span></span><span></span><span></span><span>Thinking...</span></div>';
-      aiDiv.appendChild(richBody);
-      chatStream.appendChild(aiDiv);
-      aiDiv.scrollIntoView({ behavior: "smooth" });
-
-      const finalAnswer = await generateAIResponse(finalPrompt, b64, mime, pdfTxt, (partial, done) => {
-        richBody.innerHTML = renderCleanHtml(partial);
-        if (done) {
-          aiDiv.classList.remove("streaming");
-          if (window.MathJax && window.MathJax.typesetPromise) {
-            window.MathJax.typesetPromise([richBody]).catch(() => {});
-          }
-          attachExtras(aiDiv, partial, finalPrompt);
-          speakText(partial);
-        }
-      });
-
-      conversationHistory.push({ role: "user", content: finalPrompt });
-      conversationHistory.push({ role: "assistant", content: finalAnswer });
-
-      appendToActiveThread(
-        { role: "user", text: finalPrompt, previewUrl: prevUrl || "", fileName: fName || "" },
-        { role: "ai", text: finalAnswer, promptUsed: finalPrompt }
-      );
-    }
-
-    document.getElementById("chatForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const q = askInput.value.trim();
-      askInput.value = "";
-      await sendMessage(q);
-    });
-
-    // Study Tools Modal
-    const toolModal = document.getElementById("toolModal");
-    const toolTitle = document.getElementById("toolTitle");
-    const toolBody = document.getElementById("toolBody");
-    document.getElementById("closeToolBtn").onclick = () => toolModal.classList.remove("open");
-
-    document.querySelectorAll("[data-tool]").forEach((btn) => {
-      btn.onclick = () => {
-        document.getElementById("morePanel").classList.remove("open");
-        const type = btn.dataset.tool;
-        toolModal.classList.add("open");
-
-        if (type === "weak") {
-          toolTitle.textContent = "Weak Topics Log";
-          const render = () => {
-            const items = loadArr("tw11_weak");
-            toolBody.innerHTML =
-              '<div style="display:flex;gap:8px;margin-bottom:10px;"><input class="field" id="wInp" placeholder="Topic name..." /><button class="primary-btn" id="wAdd" type="button">Add</button></div>' +
-              '<div class="tool-list">' +
-              items.map((t, i) => '<div class="tool-row"><span>' + t + '</span><button class="mini-btn" data-i="' + i + '" type="button">Remove</button></div>').join("") +
-              "</div>";
-            toolBody.querySelector("#wAdd").onclick = () => {
-              const v = toolBody.querySelector("#wInp").value.trim();
-              if (!v) return;
-              items.push(v); saveArr("tw11_weak", items); render();
-            };
-            toolBody.querySelectorAll("[data-i]").forEach((b) => {
-              b.onclick = () => { items.splice(Number(b.dataset.i), 1); saveArr("tw11_weak", items); render(); };
-            });
-          };
-          render();
-        } else if (type === "cards") {
-          toolTitle.textContent = "Active Recall Flashcards";
-          const render = () => {
-            const items = loadArr("tw11_cards");
-            toolBody.innerHTML =
-              '<input class="field" id="cQ" placeholder="Question..." style="margin-bottom:6px;" />' +
-              '<input class="field" id="cA" placeholder="Answer..." style="margin-bottom:8px;" />' +
-              '<button class="primary-btn" id="cAdd" type="button" style="margin-bottom:10px;">Save Card</button>' +
-              '<div class="tool-list">' +
-              items.map((c, i) => '<div class="tool-row"><div><strong>Q:</strong> ' + c.q + '<br><span style="color:#9e9e9e"><strong>A:</strong> ' + c.a + '</span></div><button class="mini-btn" data-i="' + i + '" type="button">Del</button></div>').join("") +
-              "</div>";
-            toolBody.querySelector("#cAdd").onclick = () => {
-              const q = toolBody.querySelector("#cQ").value.trim(), a = toolBody.querySelector("#cA").value.trim();
-              if (!q || !a) return;
-              items.push({ q, a }); saveArr("tw11_cards", items); render();
-            };
-            toolBody.querySelectorAll("[data-i]").forEach((b) => {
-              b.onclick = () => { items.splice(Number(b.dataset.i), 1); saveArr("tw11_cards", items); render(); };
-            });
-          };
-          render();
-        } else if (type === "habits") {
-          toolTitle.textContent = "Daily Study & Habit";
-          const render = () => {
-            const items = loadArr("tw11_habits");
-            toolBody.innerHTML =
-              '<div style="display:flex;gap:8px;margin-bottom:10px;"><input class="field" id="hInp" placeholder="Daily study goal..." /><button class="primary-btn" id="hAdd" type="button">Add</button></div>' +
-              '<div class="tool-list">' +
-              items.map((h, i) => '<div class="tool-row"><label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" data-chk="' + i + '" ' + (h.done ? "checked" : "") + ' /><span>' + h.text + '</span></label><button class="mini-btn" data-i="' + i + '" type="button">Del</button></div>').join("") +
-              "</div>";
-            toolBody.querySelector("#hAdd").onclick = () => {
-              const v = toolBody.querySelector("#hInp").value.trim();
-              if (!v) return;
-              items.push({ text: v, done: false }); saveArr("tw11_habits", items); render();
-            };
-            toolBody.querySelectorAll("[data-chk]").forEach((cb) => {
-              cb.onchange = () => { items[Number(cb.dataset.chk)].done = cb.checked; saveArr("tw11_habits", items); };
-            });
-            toolBody.querySelectorAll("[data-i]").forEach((b) => {
-              b.onclick = () => { items.splice(Number(b.dataset.i), 1); saveArr("tw11_habits", items); render(); };
-            });
-          };
-          render();
-        }
-      };
-    });
-  </script>
-</body>
-</html>
+    document.getElementById("hindiIntroBtn").onclick = () => {
+      document.getElementById("
