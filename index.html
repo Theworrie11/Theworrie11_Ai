@@ -388,7 +388,7 @@
       background: #0d0d0d;
       border: 1px solid #202020;
       color: #f2f2f2;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s ease;
     }
 
     .msg.ai.streaming {
@@ -401,7 +401,6 @@
       animation: blinkCursor 0.8s infinite;
     }
 
-    /* Clean Thinking Indicator (No overlapping dots) */
     .thinking-wave {
       display: inline-flex;
       align-items: center;
@@ -833,7 +832,6 @@
     </main>
   </div>
 
-  <!-- Settings, Version, Auto-Update & All Free AI Keys Modal -->
   <div class="modal-bg" id="settingsModal">
     <div class="modal">
       <h3>Theworrie11 Settings, Update &amp; API Vault</h3>
@@ -885,7 +883,6 @@
     </div>
   </div>
 
-  <!-- Study Tools Modal -->
   <div class="modal-bg" id="toolModal">
     <div class="modal">
       <h3 id="toolTitle">Study Tool</h3>
@@ -897,409 +894,1085 @@
   </div>
 
   <script>
-    if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-    }
-
-    const CONFIG = {
-      aiName: "Theworrie11",
-      creatorName: "Kush Chauhan"
-    };
-
-    document.getElementById("sidebarBrand").textContent = CONFIG.aiName;
-    document.getElementById("heroBrand").textContent = CONFIG.aiName;
-    document.getElementById("userName").textContent = CONFIG.creatorName;
-
-    let voiceEnabled = true;
-    let attachedBase64 = "";
-    let attachedMime = "";
-    let attachedPreviewUrl = "";
-    let attachedFileName = "";
-    let attachedPdfText = "";
-    let conversationHistory = [];
-    let activeThreadId = null;
-    let pendingUpdateVersion = "";
-    let pendingUpdateHtmlUrl = "";
-
-    const loadArr = (k) => JSON.parse(localStorage.getItem(k) || "[]");
-    const saveArr = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-
-    // Version Label
-    const versionLabelEl = document.getElementById("versionLabel");
-    function getCurrentVersion() {
-      return (localStorage.getItem("tw11_version") || "V1.2").trim() || "V1.2";
-    }
-    function applyVersionLabel() {
-      versionLabelEl.textContent = getCurrentVersion();
-    }
-    applyVersionLabel();
-
-    // Seamless Online Update Fetcher & Installer
-    const updateAvailableBtn = document.getElementById("updateAvailableBtn");
-    const updateStatusText = document.getElementById("updateStatusText");
-
-    async function applyRemoteUpdate() {
-      const htmlUrl = (pendingUpdateHtmlUrl || localStorage.getItem("tw11_update_html_url") || "").trim();
-      if (!htmlUrl) {
-        settingsModal.classList.add("open");
-        if (updateStatusText) updateStatusText.textContent = "Paste Latest Build HTML URL first.";
-        return;
-      }
-      updateAvailableBtn.textContent = "⏳ Updating...";
+    document.addEventListener("DOMContentLoaded", () => {
       try {
-        const res = await fetch(htmlUrl + (htmlUrl.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const newHtml = await res.text();
-        if (!newHtml || !newHtml.includes("<html")) throw new Error("Invalid HTML");
-
-        if (pendingUpdateVersion) {
-          localStorage.setItem("tw11_version", pendingUpdateVersion);
-          applyVersionLabel();
+        if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
         }
+      } catch (_) {}
 
-        const blob = new Blob([newHtml], { type: "text/html;charset=utf-8" });
-        const dlUrl = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = dlUrl;
-        a.download = "index.html";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(dlUrl), 1500);
-
-        document.open();
-        document.write(newHtml);
-        document.close();
-      } catch (_) {
-        updateAvailableBtn.textContent = "⬆ Update Now";
-        if (updateStatusText) updateStatusText.textContent = "Update fetch failed. Check HTML URL.";
-      }
-    }
-
-    updateAvailableBtn.onclick = applyRemoteUpdate;
-
-    async function checkOnlineUpdate(manual = false) {
-      const url = (localStorage.getItem("tw11_update_url") || "").trim();
-      if (!url) {
-        if (manual && updateStatusText) updateStatusText.textContent = "Add version.json URL above to check updates.";
-        return;
-      }
-      if (!navigator.onLine) {
-        if (manual && updateStatusText) updateStatusText.textContent = "Offline right now. Will check when online.";
-        return;
-      }
-      try {
-        const res = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        const remoteVer = String(data.version || "").trim();
-        const remoteHtmlUrl = String(data.htmlUrl || data.url || localStorage.getItem("tw11_update_html_url") || "").trim();
-        const localVer = getCurrentVersion();
-
-        if (remoteVer && remoteVer !== localVer) {
-          pendingUpdateVersion = remoteVer;
-          pendingUpdateHtmlUrl = remoteHtmlUrl;
-          if (remoteHtmlUrl) localStorage.setItem("tw11_update_html_url", remoteHtmlUrl);
-          updateAvailableBtn.textContent = "⬆ Update " + remoteVer;
-          updateAvailableBtn.classList.add("show");
-          if (updateStatusText) updateStatusText.textContent = "Update ready: " + remoteVer;
-        } else {
-          pendingUpdateVersion = "";
-          updateAvailableBtn.classList.remove("show");
-          if (manual && updateStatusText) updateStatusText.textContent = "Up to date (" + localVer + ").";
-        }
-      } catch (_) {
-        if (manual && updateStatusText) updateStatusText.textContent = "Could not check update URL.";
-      }
-    }
-
-    window.addEventListener("online", () => checkOnlineUpdate(false));
-    setTimeout(() => checkOnlineUpdate(false), 1200);
-
-    // Multi-Message Thread Storage
-    const recentListEl = document.getElementById("recentList");
-    const chatStream = document.getElementById("chatStream");
-    const centerHero = document.getElementById("centerHero");
-
-    function getThreads() {
-      const raw = JSON.parse(localStorage.getItem("tw11_threads") || "[]");
-      return raw.map((t, idx) => {
-        if (Array.isArray(t.messages)) return t;
-        const msgs = [];
-        if (t.prompt) msgs.push({ role: "user", text: t.prompt, previewUrl: "" });
-        if (t.answer) msgs.push({ role: "ai", text: t.answer, promptUsed: t.prompt || "" });
-        return {
-          id: t.id || ("th_" + idx + "_" + (t.updatedAt || Date.now())),
-          title: t.title || t.prompt || "Chat",
-          messages: msgs,
-          updatedAt: t.updatedAt || Date.now()
-        };
-      });
-    }
-
-    function saveThreads(list) {
-      localStorage.setItem("tw11_threads", JSON.stringify(list.slice(0, 25)));
-    }
-
-    function appendUserBubble(text, prevUrl, fName) {
-      const uDiv = document.createElement("div");
-      uDiv.className = "msg user";
-      if (prevUrl) {
-        const im = document.createElement("img");
-        im.src = prevUrl;
-        uDiv.appendChild(im);
-      } else if (fName) {
-        const tag = document.createElement("div");
-        tag.style.fontSize = "0.8rem";
-        tag.style.color = "#bdbdbd";
-        tag.style.marginBottom = "4px";
-        tag.textContent = "📎 " + fName;
-        uDiv.appendChild(tag);
-      }
-      const uTxt = document.createElement("div");
-      uTxt.textContent = text;
-      uDiv.appendChild(uTxt);
-      chatStream.appendChild(uDiv);
-    }
-
-    function appendCompletedAiBubble(rawText, promptUsed) {
-      const aiDiv = document.createElement("div");
-      aiDiv.className = "msg ai";
-      const richBody = document.createElement("div");
-      richBody.className = "rich";
-      richBody.innerHTML = renderCleanHtml(rawText || "");
-      aiDiv.appendChild(richBody);
-      if (window.MathJax && window.MathJax.typesetPromise) {
-        window.MathJax.typesetPromise([richBody]).catch(() => {});
-      }
-      attachExtras(aiDiv, rawText || "", promptUsed || "");
-      chatStream.appendChild(aiDiv);
-    }
-
-    function openSavedThread(threadId) {
-      const list = getThreads();
-      const th = list.find((x) => x.id === threadId);
-      if (!th) return;
-
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
-      activeThreadId = th.id;
-      centerHero.style.display = "none";
-      chatStream.classList.add("active");
-      chatStream.innerHTML = "";
-
-      conversationHistory = [];
-      let lastUserPrompt = th.title || "";
-
-      (th.messages || []).forEach((m) => {
-        if (m.role === "user") {
-          lastUserPrompt = m.text || lastUserPrompt;
-          appendUserBubble(m.text || "", m.previewUrl || "", m.fileName || "");
-          conversationHistory.push({ role: "user", content: m.text || "" });
-        } else if (m.role === "ai") {
-          appendCompletedAiBubble(m.text || "", m.promptUsed || lastUserPrompt);
-          conversationHistory.push({ role: "assistant", content: m.text || "" });
-        }
-      });
-
-      renderRecent();
-      chatStream.scrollTop = chatStream.scrollHeight;
-    }
-
-    function ensureThreadForPrompt(promptText) {
-      const list = getThreads();
-      if (activeThreadId) {
-        const existing = list.find((x) => x.id === activeThreadId);
-        if (existing) return existing;
-      }
-      const newThread = {
-        id: "th_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        title: (promptText || "Attachment Chat").slice(0, 55),
-        messages: [],
-        updatedAt: Date.now()
+      const CONFIG = {
+        aiName: "Theworrie11",
+        creatorName: "Kush Chauhan"
       };
-      activeThreadId = newThread.id;
-      list.unshift(newThread);
-      saveThreads(list);
-      return newThread;
-    }
 
-    function appendToActiveThread(userMsgObj, aiMsgObj) {
-      const list = getThreads();
-      const idx = list.findIndex((x) => x.id === activeThreadId);
-      if (idx === -1) return;
-      if (userMsgObj) list[idx].messages.push(userMsgObj);
-      if (aiMsgObj) list[idx].messages.push(aiMsgObj);
-      list[idx].updatedAt = Date.now();
-      const [current] = list.splice(idx, 1);
-      list.unshift(current);
-      saveThreads(list);
+      const $ = (id) => document.getElementById(id);
+      if ($("sidebarBrand")) $("sidebarBrand").textContent = CONFIG.aiName;
+      if ($("heroBrand")) $("heroBrand").textContent = CONFIG.aiName;
+      if ($("userName")) $("userName").textContent = CONFIG.creatorName;
+
+      let voiceEnabled = true;
+      let attachedBase64 = "";
+      let attachedMime = "";
+      let attachedPreviewUrl = "";
+      let attachedFileName = "";
+      let attachedPdfText = "";
+      let conversationHistory = [];
+      let activeThreadId = null;
+      let pendingUpdateVersion = "";
+      let pendingUpdateHtmlUrl = "";
+
+      const loadArr = (k) => {
+        try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (_) { return []; }
+      };
+      const saveArr = (k, v) => {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+      };
+
+      function getCurrentVersion() {
+        return (localStorage.getItem("tw11_version") || "V1.2").trim() || "V1.2";
+      }
+      function applyVersionLabel() {
+        if ($("versionLabel")) $("versionLabel").textContent = getCurrentVersion();
+      }
+      applyVersionLabel();
+
+      const updateAvailableBtn = $("updateAvailableBtn");
+      const updateStatusText = $("updateStatusText");
+      const settingsModal = $("settingsModal");
+      const toolModal = $("toolModal");
+      const toolTitle = $("toolTitle");
+      const toolBody = $("toolBody");
+      const recentListEl = $("recentList");
+      const chatStream = $("chatStream");
+      const centerHero = $("centerHero");
+      const voiceToggleBtn = $("voiceToggleBtn");
+      const micBtn = $("micBtn");
+      const askInput = $("askInput");
+      const plusMenu = $("plusMenu");
+      const fileInput = $("fileInput");
+      const attachBar = $("attachBar");
+      const attachThumb = $("attachThumb");
+      const attachLabel = $("attachLabel");
+
+      async function applyRemoteUpdate() {
+        const htmlUrl = (pendingUpdateHtmlUrl || localStorage.getItem("tw11_update_html_url") || "").trim();
+        if (!htmlUrl) {
+          if (settingsModal) settingsModal.classList.add("open");
+          if (updateStatusText) updateStatusText.textContent = "Paste Latest Build HTML URL first.";
+          return;
+        }
+        if (updateAvailableBtn) updateAvailableBtn.textContent = "⏳ Updating...";
+        try {
+          const res = await fetch(htmlUrl + (htmlUrl.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const newHtml = await res.text();
+          if (!newHtml || !newHtml.toLowerCase().includes("<html")) throw new Error("Invalid HTML");
+          if (pendingUpdateVersion) {
+            localStorage.setItem("tw11_version", pendingUpdateVersion);
+            applyVersionLabel();
+          }
+          document.open();
+          document.write(newHtml);
+          document.close();
+        } catch (_) {
+          if (updateAvailableBtn) updateAvailableBtn.textContent = "⬆ Update Now";
+          if (updateStatusText) updateStatusText.textContent = "Update fetch failed. Check HTML URL.";
+        }
+      }
+
+      if (updateAvailableBtn) updateAvailableBtn.addEventListener("click", applyRemoteUpdate);
+
+      async function checkOnlineUpdate(manual = false) {
+        const url = (localStorage.getItem("tw11_update_url") || "").trim();
+        if (!url) {
+          if (manual && updateStatusText) updateStatusText.textContent = "Add version.json URL above to check updates.";
+          return;
+        }
+        if (!navigator.onLine) {
+          if (manual && updateStatusText) updateStatusText.textContent = "Offline right now. Will check when online.";
+          return;
+        }
+        try {
+          const res = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          const remoteVer = String(data.version || "").trim();
+          const remoteHtmlUrl = String(data.htmlUrl || data.url || localStorage.getItem("tw11_update_html_url") || "").trim();
+          const localVer = getCurrentVersion();
+
+          if (remoteVer && remoteVer !== localVer) {
+            pendingUpdateVersion = remoteVer;
+            pendingUpdateHtmlUrl = remoteHtmlUrl;
+            if (remoteHtmlUrl) localStorage.setItem("tw11_update_html_url", remoteHtmlUrl);
+            if (updateAvailableBtn) {
+              updateAvailableBtn.textContent = "⬆ Update " + remoteVer;
+              updateAvailableBtn.classList.add("show");
+            }
+            if (updateStatusText) updateStatusText.textContent = "Update ready: " + remoteVer;
+          } else {
+            pendingUpdateVersion = "";
+            if (updateAvailableBtn) updateAvailableBtn.classList.remove("show");
+            if (manual && updateStatusText) updateStatusText.textContent = "Up to date (" + localVer + ").";
+          }
+        } catch (_) {
+          if (manual && updateStatusText) updateStatusText.textContent = "Could not check update URL.";
+        }
+      }
+
+      window.addEventListener("online", () => checkOnlineUpdate(false));
+      setTimeout(() => checkOnlineUpdate(false), 1200);
+
+      function getThreads() {
+        const raw = loadArr("tw11_threads");
+        return raw.map((t, idx) => {
+          if (Array.isArray(t.messages)) return t;
+          const msgs = [];
+          if (t.prompt) msgs.push({ role: "user", text: t.prompt, previewUrl: "" });
+          if (t.answer) msgs.push({ role: "ai", text: t.answer, promptUsed: t.prompt || "" });
+          return {
+            id: t.id || ("th_" + idx + "_" + (t.updatedAt || Date.now())),
+            title: t.title || t.prompt || "Chat",
+            messages: msgs,
+            updatedAt: t.updatedAt || Date.now()
+          };
+        });
+      }
+
+      function saveThreads(list) {
+        saveArr("tw11_threads", list.slice(0, 25));
+      }
+
+      function appendUserBubble(text, prevUrl, fName) {
+        if (!chatStream) return;
+        const uDiv = document.createElement("div");
+        uDiv.className = "msg user";
+        if (prevUrl) {
+          const im = document.createElement("img");
+          im.src = prevUrl;
+          uDiv.appendChild(im);
+        } else if (fName) {
+          const tag = document.createElement("div");
+          tag.style.fontSize = "0.8rem";
+          tag.style.color = "#bdbdbd";
+          tag.style.marginBottom = "4px";
+          tag.textContent = "📎 " + fName;
+          uDiv.appendChild(tag);
+        }
+        const uTxt = document.createElement("div");
+        uTxt.textContent = text;
+        uDiv.appendChild(uTxt);
+        chatStream.appendChild(uDiv);
+      }
+
+      function appendCompletedAiBubble(rawText, promptUsed) {
+        if (!chatStream) return;
+        const aiDiv = document.createElement("div");
+        aiDiv.className = "msg ai";
+        const richBody = document.createElement("div");
+        richBody.className = "rich";
+        richBody.innerHTML = renderCleanHtml(rawText || "");
+        aiDiv.appendChild(richBody);
+        if (window.MathJax && window.MathJax.typesetPromise) {
+          window.MathJax.typesetPromise([richBody]).catch(() => {});
+        }
+        attachExtras(aiDiv, rawText || "", promptUsed || "");
+        chatStream.appendChild(aiDiv);
+      }
+
+      function openSavedThread(threadId) {
+        const th = getThreads().find((x) => x.id === threadId);
+        if (!th || !chatStream || !centerHero) return;
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        activeThreadId = th.id;
+        centerHero.style.display = "none";
+        chatStream.classList.add("active");
+        chatStream.innerHTML = "";
+        conversationHistory = [];
+        let lastUserPrompt = th.title || "";
+        (th.messages || []).forEach((m) => {
+          if (m.role === "user") {
+            lastUserPrompt = m.text || lastUserPrompt;
+            appendUserBubble(m.text || "", m.previewUrl || "", m.fileName || "");
+            conversationHistory.push({ role: "user", content: m.text || "" });
+          } else if (m.role === "ai") {
+            appendCompletedAiBubble(m.text || "", m.promptUsed || lastUserPrompt);
+            conversationHistory.push({ role: "assistant", content: m.text || "" });
+          }
+        });
+        renderRecent();
+        chatStream.scrollTop = chatStream.scrollHeight;
+      }
+
+      function ensureThreadForPrompt(promptText) {
+        const list = getThreads();
+        if (activeThreadId) {
+          const existing = list.find((x) => x.id === activeThreadId);
+          if (existing) return existing;
+        }
+        const newThread = {
+          id: "th_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          title: (promptText || "Attachment Chat").slice(0, 55),
+          messages: [],
+          updatedAt: Date.now()
+        };
+        activeThreadId = newThread.id;
+        list.unshift(newThread);
+        saveThreads(list);
+        return newThread;
+      }
+
+      function appendToActiveThread(userMsgObj, aiMsgObj) {
+        const list = getThreads();
+        const idx = list.findIndex((x) => x.id === activeThreadId);
+        if (idx === -1) return;
+        if (userMsgObj) list[idx].messages.push(userMsgObj);
+        if (aiMsgObj) list[idx].messages.push(aiMsgObj);
+        list[idx].updatedAt = Date.now();
+        const [current] = list.splice(idx, 1);
+        list.unshift(current);
+        saveThreads(list);
+        renderRecent();
+      }
+
+      function renderRecent() {
+        if (!recentListEl) return;
+        recentListEl.innerHTML = "";
+        getThreads().slice(0, 15).forEach((th) => {
+          const row = document.createElement("div");
+          row.className = "recent-row" + (th.id === activeThreadId ? " active" : "");
+
+          const label = document.createElement("div");
+          label.className = "recent-item";
+          label.textContent = th.title || "Untitled Chat";
+          label.title = th.title || "Untitled Chat";
+          label.addEventListener("click", () => openSavedThread(th.id));
+
+          const acts = document.createElement("div");
+          acts.className = "recent-acts";
+
+          const renBtn = document.createElement("button");
+          renBtn.type = "button";
+          renBtn.className = "rec-act-btn";
+          renBtn.title = "Rename Topic";
+          renBtn.textContent = "✎";
+          renBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const nextName = prompt("Topic name:", th.title || "");
+            if (nextName && nextName.trim()) {
+              const list = getThreads();
+              const found = list.find((x) => x.id === th.id);
+              if (found) {
+                found.title = nextName.trim();
+                saveThreads(list);
+                renderRecent();
+              }
+            }
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "rec-act-btn";
+          delBtn.title = "Delete Chat";
+          delBtn.textContent = "✕";
+          delBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const filtered = getThreads().filter((x) => x.id !== th.id);
+            saveThreads(filtered);
+            if (activeThreadId === th.id) {
+              activeThreadId = null;
+              conversationHistory = [];
+              if (chatStream) { chatStream.innerHTML = ""; chatStream.classList.remove("active"); }
+              if (centerHero) centerHero.style.display = "flex";
+            }
+            renderRecent();
+          });
+
+          acts.appendChild(renBtn);
+          acts.appendChild(delBtn);
+          row.appendChild(label);
+          row.appendChild(acts);
+          recentListEl.appendChild(row);
+        });
+      }
+
       renderRecent();
-    }
 
-    function renderRecent() {
-      recentListEl.innerHTML = "";
-      getThreads().slice(0, 15).forEach((th) => {
-        const row = document.createElement("div");
-        row.className = "recent-row" + (th.id === activeThreadId ? " active" : "");
+      if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
 
-        const label = document.createElement("div");
-        label.className = "recent-item";
-        label.textContent = th.title || "Untitled Chat";
-        label.title = th.title || "Untitled Chat";
-        label.onclick = () => openSavedThread(th.id);
+      if (voiceToggleBtn) {
+        voiceToggleBtn.addEventListener("click", () => {
+          voiceEnabled = !voiceEnabled;
+          voiceToggleBtn.classList.toggle("on", voiceEnabled);
+          voiceToggleBtn.textContent = voiceEnabled ? "🔊 Voice Reply: ON" : "🔇 Voice Reply: OFF";
+          if (!voiceEnabled && window.speechSynthesis) window.speechSynthesis.cancel();
+        });
+      }
 
-        const acts = document.createElement("div");
-        acts.className = "recent-acts";
+      function pickVoiceForLang(voices, prefix) {
+        return voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix)) || null;
+      }
 
-        const renBtn = document.createElement("button");
-        renBtn.type = "button";
-        renBtn.className = "rec-act-btn";
-        renBtn.title = "Rename Topic";
-        renBtn.textContent = "✎";
-        renBtn.onclick = (e) => {
+      function speakText(rawText) {
+        if (!voiceEnabled || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const clean = rawText
+            .replace(/\[GRAPH_JSON:[\s\S]*?\]/g, "")
+            .replace(/\[IMAGE_PROMPT:[\s\S]*?\]/g, "")
+            .replace(/```[\s\S]*?```/g, "")
+            .replace(/[#*`>$_]/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
+          if (!clean) return;
+
+          const hasGujarati = /[\u0A80-\u0AFF]/.test(clean);
+          const hasHindi = /[\u0900-\u097F]/.test(clean);
+          const utter = new SpeechSynthesisUtterance(clean.slice(0, 800));
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+
+          if (hasGujarati) {
+            utter.lang = "gu-IN";
+            const guV = pickVoiceForLang(voices, "gu");
+            const hiV = pickVoiceForLang(voices, "hi");
+            if (guV) utter.voice = guV;
+            else if (hiV) { utter.voice = hiV; utter.lang = "hi-IN"; }
+          } else if (hasHindi) {
+            utter.lang = "hi-IN";
+            const hiV = pickVoiceForLang(voices, "hi");
+            if (hiV) utter.voice = hiV;
+          } else {
+            utter.lang = "en-IN";
+            const enV = pickVoiceForLang(voices, "en-in") || pickVoiceForLang(voices, "en");
+            if (enV) utter.voice = enV;
+          }
+
+          utter.rate = 1.02;
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
+      }
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRec && micBtn && askInput) {
+        try {
+          const recognition = new SpeechRec();
+          recognition.lang = "en-IN";
+          recognition.interimResults = false;
+          micBtn.addEventListener("click", () => {
+            try { micBtn.classList.add("listening"); recognition.start(); } catch (_) { micBtn.classList.remove("listening"); }
+          });
+          recognition.addEventListener("result", (event) => {
+            askInput.value = event.results[0][0].transcript;
+            micBtn.classList.remove("listening");
+            if ($("chatForm")) $("chatForm").requestSubmit();
+          });
+          recognition.addEventListener("error", () => micBtn.classList.remove("listening"));
+          recognition.addEventListener("end", () => micBtn.classList.remove("listening"));
+        } catch (_) {}
+      }
+
+      if ($("newChatBtn")) {
+        $("newChatBtn").addEventListener("click", () => {
+          if (window.speechSynthesis) window.speechSynthesis.cancel();
+          activeThreadId = null;
+          conversationHistory = [];
+          if (chatStream) { chatStream.innerHTML = ""; chatStream.classList.remove("active"); }
+          if (centerHero) centerHero.style.display = "flex";
+          clearAttachment();
+          renderRecent();
+        });
+      }
+
+      if ($("moreBtn") && $("morePanel")) {
+        $("moreBtn").addEventListener("click", () => {
+          $("morePanel").classList.toggle("open");
+        });
+      }
+
+      if ($("introActionBtn")) {
+        $("introActionBtn").addEventListener("click", () => {
+          if ($("morePanel")) $("morePanel").classList.remove("open");
+          sendMessage("Give a crisp, confident self-introduction as Theworrie11 created by Kush Chauhan. Do NOT ask me a question at the end.");
+        });
+      }
+
+      if ($("gujaratiIntroBtn")) {
+        $("gujaratiIntroBtn").addEventListener("click", () => {
+          if ($("morePanel")) $("morePanel").classList.remove("open");
+          sendMessage("ગુજરાતીમાં તમારો સ્પષ્ટ અને આત્મવિશ્વાસભર પરિચય આપો. અંતમાં કોઈ પ્રશ્ન પૂછશો નહીં.");
+        });
+      }
+
+      if ($("hindiIntroBtn")) {
+        $("hindiIntroBtn").addEventListener("click", () => {
+          if ($("morePanel")) $("morePanel").classList.remove("open");
+          sendMessage("हिंदी में अपना स्पष्ट और आत्मविश्वासपूर्ण परिचय दें। अंत में कोई प्रश्न न पूछें।");
+        });
+      }
+
+      const vaultFields = {
+        versionInput: "tw11_version",
+        updateUrlInput: "tw11_update_url",
+        updateHtmlUrlInput: "tw11_update_html_url",
+        gKey1: "tw11_g1",
+        gKey2: "tw11_g2",
+        gKey3: "tw11_g3",
+        gKey4: "tw11_g4",
+        openaiKey: "tw11_openai",
+        grokAiKey: "tw11_grok_ai",
+        groqKey1: "tw11_groq1",
+        groqKey2: "tw11_groq2",
+        orKey1: "tw11_or1",
+        orKey2: "tw11_or2",
+        mistralKey: "tw11_mistral",
+        cerebrasKey: "tw11_cerebras",
+        togetherKey: "tw11_together",
+        customUrl: "tw11_custom_url",
+        customKey: "tw11_custom_key",
+        customModel: "tw11_custom_model"
+      };
+
+      if ($("settingsBtn") && settingsModal) {
+        $("settingsBtn").addEventListener("click", () => {
+          Object.entries(vaultFields).forEach(([elId, storageKey]) => {
+            const el = $(elId);
+            if (!el) return;
+            if (elId === "versionInput") el.value = getCurrentVersion();
+            else if (elId === "gKey1") el.value = localStorage.getItem("tw11_g1") || localStorage.getItem("tw11_key_1") || "";
+            else if (elId === "gKey2") el.value = localStorage.getItem("tw11_g2") || localStorage.getItem("tw11_key_2") || "";
+            else if (elId === "groqKey1") el.value = localStorage.getItem("tw11_groq1") || localStorage.getItem("tw11_groq") || "";
+            else if (elId === "orKey1") el.value = localStorage.getItem("tw11_or1") || localStorage.getItem("tw11_or") || "";
+            else el.value = localStorage.getItem(storageKey) || "";
+          });
+          if (updateStatusText) updateStatusText.textContent = "";
+          settingsModal.classList.add("open");
+        });
+      }
+
+      if ($("checkUpdateNowBtn")) {
+        $("checkUpdateNowBtn").addEventListener("click", () => {
+          if ($("updateUrlInput")) localStorage.setItem("tw11_update_url", $("updateUrlInput").value.trim());
+          if ($("updateHtmlUrlInput")) localStorage.setItem("tw11_update_html_url", $("updateHtmlUrlInput").value.trim());
+          checkOnlineUpdate(true);
+        });
+      }
+
+      if ($("closeSettingsBtn") && settingsModal) {
+        $("closeSettingsBtn").addEventListener("click", () => settingsModal.classList.remove("open"));
+      }
+
+      if ($("saveSettingsBtn") && settingsModal) {
+        $("saveSettingsBtn").addEventListener("click", () => {
+          Object.entries(vaultFields).forEach(([elId, storageKey]) => {
+            const el = $(elId);
+            if (el) localStorage.setItem(storageKey, el.value.trim());
+          });
+          if (!localStorage.getItem("tw11_version")) localStorage.setItem("tw11_version", "V1.2");
+          applyVersionLabel();
+          settingsModal.classList.remove("open");
+          checkOnlineUpdate(false);
+        });
+      }
+
+      if ($("plusBtn") && plusMenu) {
+        $("plusBtn").addEventListener("click", (e) => {
           e.stopPropagation();
-          const nextName = prompt("Topic name:", th.title || "");
-          if (nextName && nextName.trim()) {
-            const list = getThreads();
-            const found = list.find((x) => x.id === th.id);
-            if (found) {
-              found.title = nextName.trim();
-              saveThreads(list);
-              renderRecent();
+          plusMenu.classList.toggle("open");
+        });
+      }
+
+      document.addEventListener("click", (e) => {
+        if (plusMenu && !plusMenu.contains(e.target) && e.target.id !== "plusBtn") {
+          plusMenu.classList.remove("open");
+        }
+      });
+
+      if ($("uploadPhotoPdfBtn") && fileInput) {
+        $("uploadPhotoPdfBtn").addEventListener("click", () => {
+          if (plusMenu) plusMenu.classList.remove("open");
+          fileInput.click();
+        });
+      }
+
+      if ($("makeGraphBtn") && askInput) {
+        $("makeGraphBtn").addEventListener("click", () => {
+          if (plusMenu) plusMenu.classList.remove("open");
+          askInput.value = "Create a graph for: ";
+          askInput.focus();
+        });
+      }
+
+      if ($("makeImageBtn") && askInput) {
+        $("makeImageBtn").addEventListener("click", () => {
+          if (plusMenu) plusMenu.classList.remove("open");
+          askInput.value = "Create an educational diagram/image of: ";
+          askInput.focus();
+        });
+      }
+
+      if ($("quizMeBtn")) {
+        $("quizMeBtn").addEventListener("click", () => {
+          if (plusMenu) plusMenu.classList.remove("open");
+          sendMessage("Ask me 1 smart exam question right now and wait for my answer!");
+        });
+      }
+
+      function clearAttachment() {
+        attachedBase64 = "";
+        attachedMime = "";
+        attachedPreviewUrl = "";
+        attachedFileName = "";
+        attachedPdfText = "";
+        if (fileInput) fileInput.value = "";
+        if (attachBar) attachBar.classList.remove("show");
+        if (attachThumb) attachThumb.style.display = "none";
+      }
+
+      if ($("removeAttachBtn")) $("removeAttachBtn").addEventListener("click", clearAttachment);
+
+      async function extractPdfTextFromDataUrl(dataUrl) {
+        if (!window.pdfjsLib) return "";
+        const base64 = dataUrl.split(",")[1];
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        const pdf = await window.pdfjsLib.getDocument({ data: bytes }).promise;
+        let text = "";
+        const maxPages = Math.min(pdf.numPages, 15);
+        for (let p = 1; p <= maxPages; p++) {
+          const page = await pdf.getPage(p);
+          const content = await page.getTextContent();
+          text += "\n--- Page " + p + " ---\n" + content.items.map((it) => it.str).join(" ");
+        }
+        return text.trim().slice(0, 16000);
+      }
+
+      if (fileInput) {
+        fileInput.addEventListener("change", async (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          attachedFileName = f.name;
+          attachedMime = f.type || "application/octet-stream";
+          attachedPdfText = "";
+          if (attachLabel) attachLabel.textContent = "Reading " + f.name + "...";
+          if (attachBar) attachBar.classList.add("show");
+
+          const reader = new FileReader();
+          reader.onload = async () => {
+            const res = reader.result;
+            attachedBase64 = res.split(",")[1];
+            if (f.type.startsWith("image/")) {
+              attachedPreviewUrl = res;
+              if (attachThumb) { attachThumb.src = res; attachThumb.style.display = "block"; }
+              if (attachLabel) attachLabel.textContent = f.name;
+            } else {
+              attachedPreviewUrl = "";
+              if (attachThumb) attachThumb.style.display = "none";
+              if (f.name.toLowerCase().endsWith(".pdf") || f.type === "application/pdf") {
+                try {
+                  attachedPdfText = await extractPdfTextFromDataUrl(res);
+                  if (attachLabel) attachLabel.textContent = f.name + (attachedPdfText ? " (PDF text ready)" : " (Scanned PDF)");
+                } catch (_) {
+                  if (attachLabel) attachLabel.textContent = f.name;
+                }
+              } else if (attachLabel) {
+                attachLabel.textContent = f.name;
+              }
+            }
+          };
+          reader.readAsDataURL(f);
+        });
+      }
+
+      function renderCleanHtml(raw) {
+        let cleaned = raw
+          .replace(/\[GRAPH_JSON:[\s\S]*?\]/g, "")
+          .replace(/\[IMAGE_PROMPT:[\s\S]*?\]/g, "")
+          .trim();
+
+        const mathStore = [];
+        cleaned = cleaned.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]+?\$/g, (m) => {
+          const tok = "%%MATH" + mathStore.length + "%%";
+          mathStore.push(m);
+          return tok;
+        });
+
+        const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        cleaned = esc(cleaned)
+          .replace(/^###\s*(.+)$/gm, "<h3>$1</h3>")
+          .replace(/^##\s*(.+)$/gm, "<h2>$1</h2>")
+          .replace(/^#\s*(.+)$/gm, "<h1>$1</h1>")
+          .replace(/^\s*---+\s*$/gm, "<hr>")
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/`([^`\n]+)`/g, "<code>$1</code>");
+
+        const lines = cleaned.split("\n");
+        const out = [];
+        let inList = false;
+
+        for (const ln of lines) {
+          const bullet = ln.match(/^\s*[\*\-]\s+(.*)$/);
+          if (bullet) {
+            if (!inList) { out.push("<ul>"); inList = true; }
+            out.push("<li>" + bullet[1] + "</li>");
+          } else {
+            if (inList) { out.push("</ul>"); inList = false; }
+            if (ln.trim() === "") out.push("<br>");
+            else if (/^<(h1|h2|h3|hr)/.test(ln.trim())) out.push(ln.trim());
+            else out.push("<p>" + ln + "</p>");
+          }
+        }
+        if (inList) out.push("</ul>");
+
+        let html = out.join("\n").replace(/(<br>\s*){2,}/g, "<br>").replace(/<p>\s*<\/p>/g, "");
+        mathStore.forEach((m, i) => { html = html.replace("%%MATH" + i + "%%", m); });
+        return html;
+      }
+
+      function downloadReplyPdf(titleText, htmlBody) {
+        const win = window.open("", "_blank", "width=800,height=900");
+        if (!win) return;
+        win.document.write(
+          "<!DOCTYPE html><html><head><title>" + CONFIG.aiName + " — PDF</title>" +
+          "<style>body{font-family:Segoe UI,Arial,sans-serif;padding:36px;color:#111;line-height:1.65;max-width:760px;margin:auto;}" +
+          "h1{font-size:20px;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:16px;}</style></head><body>" +
+          "<h1>" + CONFIG.aiName + " — Solution Sheet</h1>" +
+          "<p style='font-size:12px;color:#555;'>Prompt: " + titleText.replace(/</g, "&lt;") + "</p>" +
+          "<div>" + htmlBody + "</div>" +
+          "<script>window.onload=function(){window.print();};<\/script></body></html>"
+        );
+        win.document.close();
+      }
+
+      function getLiveDateTimeContext() {
+        const now = new Date();
+        return "Current Live Date & Time: " + now.toLocaleString("en-IN", { dateStyle: "full", timeStyle: "short" });
+      }
+
+      function getLanguageRule(userPrompt) {
+        if (/gujarati|gujrati|ગુજરાતી/i.test(userPrompt) || /[\u0A80-\u0AFF]/.test(userPrompt)) {
+          return "Respond strictly in clear, natural Gujarati script (ગુજરાતી).";
+        }
+        if (/hindi|हिंदी/i.test(userPrompt) || /[\u0900-\u097F]/.test(userPrompt)) {
+          return "Respond strictly in clear, natural Hindi script (हिंदी).";
+        }
+        return "Respond concisely, accurately, and quickly in the user's language.";
+      }
+
+      function fetchWithTimeout(url, options = {}, ms = 7500) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), ms);
+        return fetch(url, { ...options, signal: ctrl.signal }).finally(() => clearTimeout(timer));
+      }
+
+      async function streamOpenAICompatible(endpoint, apiKey, model, messages, onUpdate) {
+        const headers = { "Content-Type": "application/json" };
+        if (apiKey) headers["Authorization"] = "Bearer " + apiKey;
+
+        const res = await fetchWithTimeout(endpoint, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ model, messages, stream: true })
+        }, 7500);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buf = "", full = "";
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buf += decoder.decode(value, { stream: true });
+          const lines = buf.split("\n");
+          buf = lines.pop() || "";
+          for (const line of lines) {
+            const t = line.trim();
+            if (!t.startsWith("data:")) continue;
+            const payload = t.slice(5).trim();
+            if (!payload || payload === "[DONE]") continue;
+            try {
+              const obj = JSON.parse(payload);
+              const delta = obj.choices?.[0]?.delta?.content || "";
+              if (delta) { full += delta; onUpdate(full, false); }
+            } catch (_) {}
+          }
+        }
+        if (!full) throw new Error("Empty stream");
+        return full;
+      }
+
+      async function streamGeminiPool(userPrompt, b64, mime, systemGuide, onUpdate) {
+        const keys = [
+          localStorage.getItem("tw11_g1"),
+          localStorage.getItem("tw11_g2"),
+          localStorage.getItem("tw11_g3"),
+          localStorage.getItem("tw11_g4"),
+          localStorage.getItem("tw11_key_1"),
+          localStorage.getItem("tw11_key_2")
+        ].map((k) => (k || "").trim()).filter((k, i, a) => k && a.indexOf(k) === i);
+
+        if (!keys.length) return null;
+
+        const endpoints = [
+          { ver: "v1beta", models: ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"] },
+          { ver: "v1", models: ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"] }
+        ];
+        const parts = [{ text: systemGuide + "\n\nUser: " + userPrompt }];
+        if (b64 && mime) parts.push({ inline_data: { mime_type: mime, data: b64 } });
+
+        for (const key of keys) {
+          const useBearer = key.startsWith("AQ.");
+          for (const ep of endpoints) {
+            for (const model of ep.models) {
+              try {
+                const baseUrl = `https://generativelanguage.googleapis.com/${ep.ver}/models/${model}:streamGenerateContent?alt=sse`;
+                const url = useBearer ? baseUrl : `${baseUrl}&key=${encodeURIComponent(key)}`;
+                const headers = { "Content-Type": "application/json" };
+                if (useBearer) headers["Authorization"] = `Bearer ${key}`;
+
+                const res = await fetchWithTimeout(url, {
+                  method: "POST",
+                  headers,
+                  body: JSON.stringify({ contents: [{ parts }] })
+                }, 7000);
+                if (!res.ok) continue;
+
+                const reader = res.body.getReader();
+                const decoder = new TextDecoder();
+                let buf = "", full = "";
+
+                while (true) {
+                  const { done, value } = await reader.read();
+                  if (done) break;
+                  buf += decoder.decode(value, { stream: true });
+                  const chunks = buf.split("\n\n");
+                  buf = chunks.pop() || "";
+                  for (const c of chunks) {
+                    for (const line of c.split("\n")) {
+                      if (line.startsWith("data: ")) {
+                        const payload = line.slice(6).trim();
+                        if (!payload || payload === "[DONE]") continue;
+                        try {
+                          const obj = JSON.parse(payload);
+                          const txt = obj.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                          if (txt) { full += txt; onUpdate(full, false); }
+                        } catch (_) {}
+                      }
+                    }
+                  }
+                }
+                if (full) return full;
+              } catch (_) {}
             }
           }
-        };
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "rec-act-btn";
-        delBtn.title = "Delete Chat";
-        delBtn.textContent = "✕";
-        delBtn.onclick = (e) => {
-          e.stopPropagation();
-          const filtered = getThreads().filter((x) => x.id !== th.id);
-          saveThreads(filtered);
-          if (activeThreadId === th.id) {
-            activeThreadId = null;
-            conversationHistory = [];
-            chatStream.innerHTML = "";
-            chatStream.classList.remove("active");
-            centerHero.style.display = "flex";
-          }
-          renderRecent();
-        };
-
-        acts.appendChild(renBtn);
-        acts.appendChild(delBtn);
-        row.appendChild(label);
-        row.appendChild(acts);
-        recentListEl.appendChild(row);
-      });
-    }
-
-    renderRecent();
-
-    // Voice Output (Gujarati + Hindi + English)
-    if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
-      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-    }
-
-    const voiceToggleBtn = document.getElementById("voiceToggleBtn");
-    voiceToggleBtn.onclick = () => {
-      voiceEnabled = !voiceEnabled;
-      voiceToggleBtn.classList.toggle("on", voiceEnabled);
-      voiceToggleBtn.textContent = voiceEnabled ? "🔊 Voice Reply: ON" : "🔇 Voice Reply: OFF";
-      if (!voiceEnabled && window.speechSynthesis) window.speechSynthesis.cancel();
-    };
-
-    function pickVoiceForLang(voices, prefix) {
-      return voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix)) || null;
-    }
-
-    function speakText(rawText) {
-      if (!voiceEnabled || !("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const clean = rawText
-        .replace(/\[GRAPH_JSON:[\s\S]*?\]/g, "")
-        .replace(/\[IMAGE_PROMPT:[\s\S]*?\]/g, "")
-        .replace(/```[\s\S]*?```/g, "")
-        .replace(/[#*`>$_]/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
-      if (!clean) return;
-
-      const hasGujarati = /[\u0A80-\u0AFF]/.test(clean);
-      const hasHindi = /[\u0900-\u097F]/.test(clean);
-
-      const utter = new SpeechSynthesisUtterance(clean.slice(0, 800));
-      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-
-      if (hasGujarati) {
-        utter.lang = "gu-IN";
-        const guV = pickVoiceForLang(voices, "gu");
-        const hiV = pickVoiceForLang(voices, "hi");
-        if (guV) utter.voice = guV;
-        else if (hiV) { utter.voice = hiV; utter.lang = "hi-IN"; }
-      } else if (hasHindi) {
-        utter.lang = "hi-IN";
-        const hiV = pickVoiceForLang(voices, "hi");
-        if (hiV) utter.voice = hiV;
-      } else {
-        utter.lang = "en-IN";
-        const enV = pickVoiceForLang(voices, "en-in") || pickVoiceForLang(voices, "en");
-        if (enV) utter.voice = enV;
+        }
+        return null;
       }
 
-      utter.rate = 1.02;
-      window.speechSynthesis.speak(utter);
-    }
+      async function tryVisionFallback(userPrompt, b64, mime, systemGuide, onUpdate) {
+        const openaiKey = (localStorage.getItem("tw11_openai") || "").trim();
+        if (openaiKey) {
+          try {
+            const visionMsgs = [
+              { role: "system", content: systemGuide },
+              {
+                role: "user",
+                content: [
+                  { type: "text", text: userPrompt },
+                  { type: "image_url", image_url: { url: `data:${mime};base64,${b64}` } }
+                ]
+              }
+            ];
+            const out = await streamOpenAICompatible("https://api.openai.com/v1/chat/completions", openaiKey, "gpt-4o-mini", visionMsgs, onUpdate);
+            if (out) return out;
+          } catch (_) {}
+        }
 
-    // Mic Input
-    const micBtn = document.getElementById("micBtn");
-    const askInput = document.getElementById("askInput");
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRec) {
-      const recognition = new SpeechRec();
-      recognition.lang = "en-IN";
-      recognition.interimResults = false;
-      micBtn.onclick = () => {
-        try { micBtn.classList.add("listening"); recognition.start(); } catch (_) {}
-      };
-      recognition.onresult = (event) => {
-        askInput.value = event.results[0][0].transcript;
-        micBtn.classList.remove("listening");
-        document.getElementById("chatForm").requestSubmit();
-      };
-      recognition.onerror = () => micBtn.classList.remove("listening");
-      recognition.onend = () => micBtn.classList.remove("listening");
-    }
+        const orKeys = [localStorage.getItem("tw11_or1") || localStorage.getItem("tw11_or") || "", localStorage.getItem("tw11_or2") || ""]
+          .map((k) => k.trim()).filter(Boolean);
+        for (const k of orKeys) {
+          try {
+            const visionMsgs = [
+              { role: "system", content: systemGuide },
+              {
+                role: "user",
+                content: [
+                  { type: "text", text: userPrompt },
+                  { type: "image_url", image_url: { url: `data:${mime};base64,${b64}` } }
+                ]
+              }
+            ];
+            const out = await streamOpenAICompatible("https://openrouter.ai/api/v1/chat/completions", k, "qwen/qwen2.5-vl-72b-instruct:free", visionMsgs, onUpdate);
+            if (out) return out;
+          } catch (_) {}
+        }
+        return null;
+      }
 
-    // Sidebar Actions
-    document.getElementById("newChatBtn").onclick = () => {
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
-      activeThreadId = null;
-      conversationHistory = [];
-      chatStream.innerHTML = "";
-      chatStream.classList.remove("active");
-      centerHero.style.display = "flex";
-      clearAttachment();
-      renderRecent();
-    };
+      async function generateAIResponse(userPrompt, b64, mime, pdfText, onUpdate) {
+        const augmentedPrompt = pdfText
+          ? userPrompt + "\n\nExtracted PDF Content:\n" + pdfText
+          : userPrompt;
 
-    document.getElementById("moreBtn").onclick = () => {
-      document.getElementById("morePanel").classList.toggle("open");
-    };
+        const systemGuide =
+          "You are " + CONFIG.aiName + ", created by " + CONFIG.creatorName + ". " +
+          getLiveDateTimeContext() + ". " +
+          getLanguageRule(userPrompt) + " " +
+          "Give fast, clear, well-structured answers. When introducing yourself, give a direct self-introduction without asking a follow-up question unless requested. " +
+          "If asked for a graph/chart, include one line: [GRAPH_JSON:{\"type\":\"line\",\"title\":\"Chart\",\"labels\":[\"A\",\"B\"],\"values\":[10,20]}] " +
+          "If asked for a diagram/image, include: [IMAGE_PROMPT:clean educational diagram of ...]";
 
-    document.getElementById("introActionBtn").onclick = () => {
-      document.getElementById("morePanel").classList.remove("open");
-      sendMessage("Give a crisp, confident self-introduction as Theworrie11 created by Kush Chauhan. Do NOT ask me a question at the end.");
-    };
+        if (b64 && mime && mime.startsWith("image/")) {
+          const vReply = await streamGeminiPool(augmentedPrompt, b64, mime, systemGuide, onUpdate);
+          if (vReply) { onUpdate(vReply, true); return vReply; }
+          const altVision = await tryVisionFallback(augmentedPrompt, b64, mime, systemGuide, onUpdate);
+          if (altVision) { onUpdate(altVision, true); return altVision; }
+          const msg = "Photo solve karne ke liye **V1.2 ⚙** mein Gemini API key (ya OpenAI/OpenRouter key) save karo.";
+          onUpdate(msg, true);
+          return msg;
+        }
 
-    document.getElementById("gujaratiIntroBtn").onclick = () => {
-      document.getElementById("morePanel").classList.remove("open");
-      sendMessage("ગુજરાતીમાં તમારો સ્પષ્ટ અને આત્મવિશ્વાસભર પરિચય આપો. અંતમાં કોઈ પ્રશ્ન પૂછશો નહીં.");
-    };
+        const msgs = [
+          { role: "system", content: systemGuide },
+          ...conversationHistory.slice(-6),
+          { role: "user", content: augmentedPrompt }
+        ];
 
-    document.getElementById("hindiIntroBtn").onclick = () => {
-      document.getElementById("
+        const providerPool = [
+          { key: (localStorage.getItem("tw11_groq1") || localStorage.getItem("tw11_groq") || "").trim(), url: "https://api.groq.com/openai/v1/chat/completions", model: "llama-3.3-70b-versatile" },
+          { key: (localStorage.getItem("tw11_groq2") || "").trim(), url: "https://api.groq.com/openai/v1/chat/completions", model: "llama-3.1-8b-instant" },
+          { key: (localStorage.getItem("tw11_openai") || "").trim(), url: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini" },
+          { key: (localStorage.getItem("tw11_grok_ai") || "").trim(), url: "https://api.x.ai/v1/chat/completions", model: "grok-3-mini" },
+          { key: (localStorage.getItem("tw11_cerebras") || "").trim(), url: "https://api.cerebras.ai/v1/chat/completions", model: "llama3.1-8b" },
+          { key: (localStorage.getItem("tw11_or1") || localStorage.getItem("tw11_or") || "").trim(), url: "https://openrouter.ai/api/v1/chat/completions", model: "meta-llama/llama-3.3-70b-instruct:free" },
+          { key: (localStorage.getItem("tw11_or2") || "").trim(), url: "https://openrouter.ai/api/v1/chat/completions", model: "mistralai/mistral-7b-instruct:free" },
+          { key: (localStorage.getItem("tw11_mistral") || "").trim(), url: "https://api.mistral.ai/v1/chat/completions", model: "mistral-small-latest" },
+          { key: (localStorage.getItem("tw11_together") || "").trim(), url: "https://api.together.xyz/v1/chat/completions", model: "meta-llama/Llama-3.3-70B-Instruct-Turbo" },
+          { key: (localStorage.getItem("tw11_custom_key") || "").trim(), url: (localStorage.getItem("tw11_custom_url") || "").trim(), model: (localStorage.getItem("tw11_custom_model") || "gpt-4o-mini").trim() }
+        ].filter((p) => p.key && p.url);
+
+        for (const p of providerPool) {
+          try {
+            const out = await streamOpenAICompatible(p.url, p.key, p.model, msgs, onUpdate);
+            if (out) { onUpdate(out, true); return out; }
+          } catch (_) {}
+        }
+
+        const gemOut = await streamGeminiPool(augmentedPrompt, "", "", systemGuide, onUpdate);
+        if (gemOut) { onUpdate(gemOut, true); return gemOut; }
+
+        try {
+          const fastOut = await streamOpenAICompatible("https://text.pollinations.ai/openai", "", "openai", msgs, onUpdate);
+          if (fastOut) { onUpdate(fastOut, true); return fastOut; }
+        } catch (_) {}
+
+        const errMsg = "Quick reply nahi mil paya. Kripya API key ya internet check karke dobara try karo.";
+        onUpdate(errMsg, true);
+        return errMsg;
+      }
+
+      function attachExtras(container, rawText, promptUsed) {
+        const graphMatch = rawText.match(/\[GRAPH_JSON:(\{[\s\S]*?\})\]/);
+        if (graphMatch && window.Chart) {
+          try {
+            const cfg = JSON.parse(graphMatch[1]);
+            const box = document.createElement("div");
+            box.className = "chart-box";
+            const canvas = document.createElement("canvas");
+            box.appendChild(canvas);
+            container.appendChild(box);
+            new Chart(canvas, {
+              type: cfg.type || "line",
+              data: {
+                labels: cfg.labels || [],
+                datasets: [{ label: cfg.title || "Data", data: cfg.values || [], borderColor: "#ffffff", backgroundColor: "rgba(255,255,255,0.18)", borderWidth: 2, tension: 0.3 }]
+              },
+              options: {
+                responsive: true,
+                plugins: { legend: { labels: { color: "#e5e5e5" } } },
+                scales: {
+                  x: { ticks: { color: "#a3a3a3" }, grid: { color: "#222" } },
+                  y: { ticks: { color: "#a3a3a3" }, grid: { color: "#222" } }
+                }
+              }
+            });
+          } catch (_) {}
+        }
+
+        const imgMatch = rawText.match(/\[IMAGE_PROMPT:([^\]]+)\]/);
+        if (imgMatch) {
+          const img = document.createElement("img");
+          img.className = "gen-img";
+          img.alt = imgMatch[1].trim();
+          img.src = "https://image.pollinations.ai/prompt/" + encodeURIComponent(imgMatch[1].trim()) + "?width=768&height=512&nologo=true";
+          container.appendChild(img);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "msg-actions";
+
+        const speakBtn = document.createElement("button");
+        speakBtn.type = "button";
+        speakBtn.className = "mini-btn";
+        speakBtn.textContent = "🔊 Read Aloud";
+        speakBtn.addEventListener("click", () => speakText(rawText));
+
+        const pdfBtn = document.createElement("button");
+        pdfBtn.type = "button";
+        pdfBtn.className = "mini-btn";
+        pdfBtn.textContent = "📄 Download PDF";
+        pdfBtn.addEventListener("click", () => downloadReplyPdf(promptUsed, container.querySelector(".rich").innerHTML));
+
+        actions.appendChild(speakBtn);
+        actions.appendChild(pdfBtn);
+        container.appendChild(actions);
+      }
+
+      async function sendMessage(textInput) {
+        const b64 = attachedBase64;
+        const mime = attachedMime;
+        const prevUrl = attachedPreviewUrl;
+        const fName = attachedFileName;
+        const pdfTxt = attachedPdfText;
+        const finalPrompt = textInput || (fName ? "Read and solve " + fName + " clearly and step by step." : "");
+        if (!finalPrompt && !b64 && !pdfTxt) return;
+
+        clearAttachment();
+        if (centerHero) centerHero.style.display = "none";
+        if (chatStream) chatStream.classList.add("active");
+
+        ensureThreadForPrompt(finalPrompt);
+        appendUserBubble(finalPrompt, prevUrl, fName);
+
+        const aiDiv = document.createElement("div");
+        aiDiv.className = "msg ai streaming";
+        const richBody = document.createElement("div");
+        richBody.className = "rich";
+        richBody.innerHTML =
+          '<div class="thinking-wave">' +
+            '<div class="thinking-dots"><span></span><span></span><span></span></div>' +
+            '<span class="thinking-label">Thinking...</span>' +
+          '</div>';
+        aiDiv.appendChild(richBody);
+        if (chatStream) {
+          chatStream.appendChild(aiDiv);
+          aiDiv.scrollIntoView({ behavior: "smooth" });
+        }
+
+        const finalAnswer = await generateAIResponse(finalPrompt, b64, mime, pdfTxt, (partial, done) => {
+          richBody.innerHTML = renderCleanHtml(partial);
+          if (done) {
+            aiDiv.classList.remove("streaming");
+            if (window.MathJax && window.MathJax.typesetPromise) {
+              window.MathJax.typesetPromise([richBody]).catch(() => {});
+            }
+            attachExtras(aiDiv, partial, finalPrompt);
+            speakText(partial);
+          }
+        });
+
+        conversationHistory.push({ role: "user", content: finalPrompt });
+        conversationHistory.push({ role: "assistant", content: finalAnswer });
+
+        appendToActiveThread(
+          { role: "user", text: finalPrompt, previewUrl: prevUrl || "", fileName: fName || "" },
+          { role: "ai", text: finalAnswer, promptUsed: finalPrompt }
+        );
+      }
+
+      if ($("chatForm") && askInput) {
+        $("chatForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const q = askInput.value.trim();
+          askInput.value = "";
+          await sendMessage(q);
+        });
+      }
+
+      if ($("closeToolBtn") && toolModal) {
+        $("closeToolBtn").addEventListener("click", () => toolModal.classList.remove("open"));
+      }
+
+      document.querySelectorAll("[data-tool]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if ($("morePanel")) $("morePanel").classList.remove("open");
+          if (!toolModal || !toolTitle || !toolBody) return;
+          const type = btn.dataset.tool;
+          toolModal.classList.add("open");
+
+          if (type === "weak") {
+            toolTitle.textContent = "Weak Topics Log";
+            const render = () => {
+              const items = loadArr("tw11_weak");
+              toolBody.innerHTML =
+                '<div style="display:flex;gap:8px;margin-bottom:10px;"><input class="field" id="wInp" placeholder="Topic name..." /><button class="primary-btn" id="wAdd" type="button">Add</button></div>' +
+                '<div class="tool-list">' +
+                items.map((t, i) => '<div class="tool-row"><span>' + t + '</span><button class="mini-btn" data-i="' + i + '" type="button">Remove</button></div>').join("") +
+                "</div>";
+              const wAdd = toolBody.querySelector("#wAdd");
+              if (wAdd) wAdd.addEventListener("click", () => {
+                const v = toolBody.querySelector("#wInp").value.trim();
+                if (!v) return;
+                items.push(v); saveArr("tw11_weak", items); render();
+              });
+              toolBody.querySelectorAll("[data-i]").forEach((b) => {
+                b.addEventListener("click", () => { items.splice(Number(b.dataset.i), 1); saveArr("tw11_weak", items); render(); });
+              });
+            };
+            render();
+          } else if (type === "cards") {
+            toolTitle.textContent = "Active Recall Flashcards";
+            const render = () => {
+              const items = loadArr("tw11_cards");
+              toolBody.innerHTML =
+                '<input class="field" id="cQ" placeholder="Question..." style="margin-bottom:6px;" />' +
+                '<input class="field" id="cA" placeholder="Answer..." style="margin-bottom:8px;" />' +
+                '<button class="primary-btn" id="cAdd" type="button" style="margin-bottom:10px;">Save Card</button>' +
+                '<div class="tool-list">' +
+                items.map((c, i) => '<div class="tool-row"><div><strong>Q:</strong> ' + c.q + '<br><span style="color:#9e9e9e"><strong>A:</strong> ' + c.a + '</span></div><button class="mini-btn" data-i="' + i + '" type="button">Del</button></div>').join("") +
+                "</div>";
+              const cAdd = toolBody.querySelector("#cAdd");
+              if (cAdd) cAdd.addEventListener("click", () => {
+                const q = toolBody.querySelector("#cQ").value.trim(), a = toolBody.querySelector("#cA").value.trim();
+                if (!q || !a) return;
+                items.push({ q, a }); saveArr("tw11_cards", items); render();
+              });
+              toolBody.querySelectorAll("[data-i]").forEach((b) => {
+                b.addEventListener("click", () => { items.splice(Number(b.dataset.i), 1); saveArr("tw11_cards", items); render(); });
+              });
+            };
+            render();
+          } else if (type === "habits") {
+            toolTitle.textContent = "Daily Study & Habit";
+            const render = () => {
+              const items = loadArr("tw11_habits");
+              toolBody.innerHTML =
+                '<div style="display:flex;gap:8px;margin-bottom:10px;"><input class="field" id="hInp" placeholder="Daily study goal..." /><button class="primary-btn" id="hAdd" type="button">Add</button></div>' +
+                '<div class="tool-list">' +
+                items.map((h, i) => '<div class="tool-row"><label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" data-chk="' + i + '" ' + (h.done ? "checked" : "") + ' /><span>' + h.text + '</span></label><button class="mini-btn" data-i="' + i + '" type="button">Del</button></div>').join("") +
+                "</div>";
+              const hAdd = toolBody.querySelector("#hAdd");
+              if (hAdd) hAdd.addEventListener("click", () => {
+                const v = toolBody.querySelector("#hInp").value.trim();
+                if (!v) return;
+                items.push({ text: v, done: false }); saveArr("tw11_habits", items); render();
+              });
+              toolBody.querySelectorAll("[data-chk]").forEach((cb) => {
+                cb.addEventListener("change", () => { items[Number(cb.dataset.chk)].done = cb.checked; saveArr("tw11_habits", items); });
+              });
+              toolBody.querySelectorAll("[data-i]").forEach((b) => {
+                b.addEventListener("click", () => { items.splice(Number(b.dataset.i), 1); saveArr("tw11_habits", items); render(); });
+              });
+            };
+            render();
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
