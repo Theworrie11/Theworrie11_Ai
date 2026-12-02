@@ -162,14 +162,8 @@
       padding-right: 4px;
     }
 
-    .recent-row:hover {
-      background: #1f1f1f;
-    }
-
-    .recent-row.active {
-      background: #242424;
-      border: 1px solid #343434;
-    }
+    .recent-row:hover { background: #1f1f1f; }
+    .recent-row.active { background: #242424; border: 1px solid #343434; }
 
     .recent-item {
       flex: 1;
@@ -183,9 +177,7 @@
     }
 
     .recent-row:hover .recent-item,
-    .recent-row.active .recent-item {
-      color: #ffffff;
-    }
+    .recent-row.active .recent-item { color: #ffffff; }
 
     .recent-acts {
       display: none;
@@ -194,9 +186,7 @@
     }
 
     .recent-row:hover .recent-acts,
-    .recent-row.active .recent-acts {
-      display: flex;
-    }
+    .recent-row.active .recent-acts { display: flex; }
 
     .rec-act-btn {
       background: transparent;
@@ -208,10 +198,7 @@
       cursor: pointer;
     }
 
-    .rec-act-btn:hover {
-      background: #333333;
-      color: #ffffff;
-    }
+    .rec-act-btn:hover { background: #333333; color: #ffffff; }
 
     .profile-row {
       display: flex;
@@ -280,26 +267,7 @@
       transition: all 0.15s ease;
     }
 
-    .voice-chip.on {
-      border-color: #ffffff;
-      color: #ffffff;
-    }
-
-    .update-pill {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      background: #ffffff;
-      color: #000000;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .update-pill.show { display: inline-flex; }
+    .voice-chip.on { border-color: #ffffff; color: #ffffff; }
 
     .version-btn {
       display: inline-flex;
@@ -388,12 +356,9 @@
       background: #0d0d0d;
       border: 1px solid #202020;
       color: #f2f2f2;
-      transition: border-color 0.2s ease;
     }
 
-    .msg.ai.streaming {
-      border-color: #3a3a3a;
-    }
+    .msg.ai.streaming { border-color: #3a3a3a; }
 
     .msg.ai.streaming .rich::after {
       content: " ▍";
@@ -429,10 +394,7 @@
     .thinking-dots span:nth-child(2) { animation-delay: 0.16s; }
     .thinking-dots span:nth-child(3) { animation-delay: 0.32s; }
 
-    .thinking-label {
-      white-space: nowrap;
-      letter-spacing: 0.01em;
-    }
+    .thinking-label { white-space: nowrap; }
 
     .msg-actions {
       display: flex;
@@ -453,10 +415,7 @@
       cursor: pointer;
     }
 
-    .mini-btn:hover {
-      background: #282828;
-      color: #ffffff;
-    }
+    .mini-btn:hover { background: #282828; color: #ffffff; }
 
     .rich h1, .rich h2, .rich h3 { margin: 10px 0 6px; color: #ffffff; }
     .rich p { margin: 6px 0; }
@@ -562,7 +521,6 @@
       border: 1px solid #2b2b2b;
       border-radius: 999px;
       padding: 10px 16px;
-      transition: border-color 0.16s ease;
     }
 
     .pill-bar:focus-within { border-color: #525252; }
@@ -776,10 +734,9 @@
       <div class="topbar">
         <div class="top-left">
           <button class="voice-chip on" id="voiceToggleBtn" type="button">🔊 Voice Reply: ON</button>
-          <button class="update-pill" id="updateAvailableBtn" type="button">⬆ Update Now</button>
         </div>
-        <button class="version-btn" id="settingsBtn" type="button" title="Version, Auto-Update & All API Keys">
-          <span id="versionLabel">V1.2</span>
+        <button class="version-btn" id="settingsBtn" type="button" title="Gemini API Key Settings">
+          <span id="versionLabel">V1.8</span>
           <span style="font-size:1.25rem;">⚙</span>
         </button>
       </div>
@@ -834,51 +791,14 @@
 
   <div class="modal-bg" id="settingsModal">
     <div class="modal">
-      <h3>Theworrie11 Settings, Update &amp; API Vault</h3>
+      <h3>Theworrie11 Settings</h3>
+      <div class="sec-label">Google Gemini API Key</div>
+      <input class="field" id="gKey1" type="password" placeholder="Paste your Gemini API key here" />
+      <div style="font-size:0.78rem; color:#9e9e9e;">Key paste karke Save Key dabayein.</div>
 
-      <div class="sec-label">Version Label (Editable — Updates Top-Right)</div>
-      <input class="field" id="versionInput" type="text" placeholder="e.g. V1.2" />
-
-      <div class="sec-label">Auto-Update Manifest URL (JSON: {"version":"V1.3","htmlUrl":"..."})</div>
-      <div style="display:flex; gap:6px;">
-        <input class="field" id="updateUrlInput" type="text" placeholder="https://raw.githubusercontent.com/.../version.json" />
-        <button class="mini-btn" id="checkUpdateNowBtn" type="button">Check</button>
-      </div>
-      <div class="sec-label">Latest Build HTML URL (Auto-Fetches When Update Found)</div>
-      <input class="field" id="updateHtmlUrlInput" type="text" placeholder="https://raw.githubusercontent.com/.../index.html" />
-      <div id="updateStatusText" style="font-size:0.78rem; color:#9e9e9e;"></div>
-
-      <div class="sec-label">Google Gemini API Keys (Up to 4 Keys — Vision &amp; Fast Fallback)</div>
-      <input class="field" id="gKey1" type="password" placeholder="Gemini API Key 1" />
-      <input class="field" id="gKey2" type="password" placeholder="Gemini API Key 2" />
-      <input class="field" id="gKey3" type="password" placeholder="Gemini API Key 3" />
-      <input class="field" id="gKey4" type="password" placeholder="Gemini API Key 4" />
-
-      <div class="sec-label">OpenAI API Key (sk-...) &amp; Grok / xAI Key (xai-...)</div>
-      <input class="field" id="openaiKey" type="password" placeholder="OpenAI API Key (sk-...)" />
-      <input class="field" id="grokAiKey" type="password" placeholder="Grok / xAI API Key (xai-...)" />
-
-      <div class="sec-label">Groq Keys (2 Slots — Ultra-Fast Text)</div>
-      <input class="field" id="groqKey1" type="password" placeholder="Groq API Key 1 (gsk_...)" />
-      <input class="field" id="groqKey2" type="password" placeholder="Groq API Key 2 (Backup)" />
-
-      <div class="sec-label">OpenRouter Keys (2 Slots)</div>
-      <input class="field" id="orKey1" type="password" placeholder="OpenRouter API Key 1 (sk-or-...)" />
-      <input class="field" id="orKey2" type="password" placeholder="OpenRouter API Key 2 (Backup)" />
-
-      <div class="sec-label">Mistral / Cerebras / Together Keys</div>
-      <input class="field" id="mistralKey" type="password" placeholder="Mistral API Key" />
-      <input class="field" id="cerebrasKey" type="password" placeholder="Cerebras API Key" />
-      <input class="field" id="togetherKey" type="password" placeholder="Together AI API Key" />
-
-      <div class="sec-label">Custom OpenAI-Compatible Endpoint</div>
-      <input class="field" id="customUrl" type="text" placeholder="https://.../v1/chat/completions" />
-      <input class="field" id="customKey" type="password" placeholder="Custom Endpoint Key" />
-      <input class="field" id="customModel" type="text" placeholder="Custom Model ID" />
-
-      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px;">
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
         <button class="mini-btn" id="closeSettingsBtn" type="button">Close</button>
-        <button class="primary-btn" id="saveSettingsBtn" type="button">Save All</button>
+        <button class="primary-btn" id="saveSettingsBtn" type="button">Save Key</button>
       </div>
     </div>
   </div>
@@ -908,9 +828,6 @@
       };
 
       const $ = (id) => document.getElementById(id);
-      if ($("sidebarBrand")) $("sidebarBrand").textContent = CONFIG.aiName;
-      if ($("heroBrand")) $("heroBrand").textContent = CONFIG.aiName;
-      if ($("userName")) $("userName").textContent = CONFIG.creatorName;
 
       let voiceEnabled = true;
       let attachedBase64 = "";
@@ -920,8 +837,6 @@
       let attachedPdfText = "";
       let conversationHistory = [];
       let activeThreadId = null;
-      let pendingUpdateVersion = "";
-      let pendingUpdateHtmlUrl = "";
 
       const loadArr = (k) => {
         try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (_) { return []; }
@@ -930,16 +845,10 @@
         try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
       };
 
-      function getCurrentVersion() {
-        return (localStorage.getItem("tw11_version") || "V1.2").trim() || "V1.2";
+      function getPrimaryGeminiKey() {
+        return (localStorage.getItem("tw11_g1") || localStorage.getItem("tw11_key_1") || "").trim();
       }
-      function applyVersionLabel() {
-        if ($("versionLabel")) $("versionLabel").textContent = getCurrentVersion();
-      }
-      applyVersionLabel();
 
-      const updateAvailableBtn = $("updateAvailableBtn");
-      const updateStatusText = $("updateStatusText");
       const settingsModal = $("settingsModal");
       const toolModal = $("toolModal");
       const toolTitle = $("toolTitle");
@@ -956,88 +865,8 @@
       const attachThumb = $("attachThumb");
       const attachLabel = $("attachLabel");
 
-      async function applyRemoteUpdate() {
-        const htmlUrl = (pendingUpdateHtmlUrl || localStorage.getItem("tw11_update_html_url") || "").trim();
-        if (!htmlUrl) {
-          if (settingsModal) settingsModal.classList.add("open");
-          if (updateStatusText) updateStatusText.textContent = "Paste Latest Build HTML URL first.";
-          return;
-        }
-        if (updateAvailableBtn) updateAvailableBtn.textContent = "⏳ Updating...";
-        try {
-          const res = await fetch(htmlUrl + (htmlUrl.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          const newHtml = await res.text();
-          if (!newHtml || !newHtml.toLowerCase().includes("<html")) throw new Error("Invalid HTML");
-          if (pendingUpdateVersion) {
-            localStorage.setItem("tw11_version", pendingUpdateVersion);
-            applyVersionLabel();
-          }
-          document.open();
-          document.write(newHtml);
-          document.close();
-        } catch (_) {
-          if (updateAvailableBtn) updateAvailableBtn.textContent = "⬆ Update Now";
-          if (updateStatusText) updateStatusText.textContent = "Update fetch failed. Check HTML URL.";
-        }
-      }
-
-      if (updateAvailableBtn) updateAvailableBtn.addEventListener("click", applyRemoteUpdate);
-
-      async function checkOnlineUpdate(manual = false) {
-        const url = (localStorage.getItem("tw11_update_url") || "").trim();
-        if (!url) {
-          if (manual && updateStatusText) updateStatusText.textContent = "Add version.json URL above to check updates.";
-          return;
-        }
-        if (!navigator.onLine) {
-          if (manual && updateStatusText) updateStatusText.textContent = "Offline right now. Will check when online.";
-          return;
-        }
-        try {
-          const res = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          const data = await res.json();
-          const remoteVer = String(data.version || "").trim();
-          const remoteHtmlUrl = String(data.htmlUrl || data.url || localStorage.getItem("tw11_update_html_url") || "").trim();
-          const localVer = getCurrentVersion();
-
-          if (remoteVer && remoteVer !== localVer) {
-            pendingUpdateVersion = remoteVer;
-            pendingUpdateHtmlUrl = remoteHtmlUrl;
-            if (remoteHtmlUrl) localStorage.setItem("tw11_update_html_url", remoteHtmlUrl);
-            if (updateAvailableBtn) {
-              updateAvailableBtn.textContent = "⬆ Update " + remoteVer;
-              updateAvailableBtn.classList.add("show");
-            }
-            if (updateStatusText) updateStatusText.textContent = "Update ready: " + remoteVer;
-          } else {
-            pendingUpdateVersion = "";
-            if (updateAvailableBtn) updateAvailableBtn.classList.remove("show");
-            if (manual && updateStatusText) updateStatusText.textContent = "Up to date (" + localVer + ").";
-          }
-        } catch (_) {
-          if (manual && updateStatusText) updateStatusText.textContent = "Could not check update URL.";
-        }
-      }
-
-      window.addEventListener("online", () => checkOnlineUpdate(false));
-      setTimeout(() => checkOnlineUpdate(false), 1200);
-
       function getThreads() {
-        const raw = loadArr("tw11_threads");
-        return raw.map((t, idx) => {
-          if (Array.isArray(t.messages)) return t;
-          const msgs = [];
-          if (t.prompt) msgs.push({ role: "user", text: t.prompt, previewUrl: "" });
-          if (t.answer) msgs.push({ role: "ai", text: t.answer, promptUsed: t.prompt || "" });
-          return {
-            id: t.id || ("th_" + idx + "_" + (t.updatedAt || Date.now())),
-            title: t.title || t.prompt || "Chat",
-            messages: msgs,
-            updatedAt: t.updatedAt || Date.now()
-          };
-        });
+        return loadArr("tw11_threads");
       }
 
       function saveThreads(list) {
@@ -1146,35 +975,14 @@
           const label = document.createElement("div");
           label.className = "recent-item";
           label.textContent = th.title || "Untitled Chat";
-          label.title = th.title || "Untitled Chat";
           label.addEventListener("click", () => openSavedThread(th.id));
 
           const acts = document.createElement("div");
           acts.className = "recent-acts";
 
-          const renBtn = document.createElement("button");
-          renBtn.type = "button";
-          renBtn.className = "rec-act-btn";
-          renBtn.title = "Rename Topic";
-          renBtn.textContent = "✎";
-          renBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            const nextName = prompt("Topic name:", th.title || "");
-            if (nextName && nextName.trim()) {
-              const list = getThreads();
-              const found = list.find((x) => x.id === th.id);
-              if (found) {
-                found.title = nextName.trim();
-                saveThreads(list);
-                renderRecent();
-              }
-            }
-          });
-
           const delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "rec-act-btn";
-          delBtn.title = "Delete Chat";
           delBtn.textContent = "✕";
           delBtn.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -1189,7 +997,6 @@
             renderRecent();
           });
 
-          acts.appendChild(renBtn);
           acts.appendChild(delBtn);
           row.appendChild(label);
           row.appendChild(acts);
@@ -1198,10 +1005,6 @@
       }
 
       renderRecent();
-
-      if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
-        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-      }
 
       if (voiceToggleBtn) {
         voiceToggleBtn.addEventListener("click", () => {
@@ -1287,76 +1090,34 @@
       }
 
       if ($("moreBtn") && $("morePanel")) {
-        $("moreBtn").addEventListener("click", () => {
-          $("morePanel").classList.toggle("open");
-        });
+        $("moreBtn").addEventListener("click", () => $("morePanel").classList.toggle("open"));
       }
 
       if ($("introActionBtn")) {
         $("introActionBtn").addEventListener("click", () => {
           if ($("morePanel")) $("morePanel").classList.remove("open");
-          sendMessage("Give a crisp, confident self-introduction as Theworrie11 created by Kush Chauhan. Do NOT ask me a question at the end.");
+          sendMessage("Give a crisp, confident self-introduction as Theworrie11 created by Kush Chauhan.");
         });
       }
 
       if ($("gujaratiIntroBtn")) {
         $("gujaratiIntroBtn").addEventListener("click", () => {
           if ($("morePanel")) $("morePanel").classList.remove("open");
-          sendMessage("ગુજરાતીમાં તમારો સ્પષ્ટ અને આત્મવિશ્વાસભર પરિચય આપો. અંતમાં કોઈ પ્રશ્ન પૂછશો નહીં.");
+          sendMessage("ગુજરાતીમાં તમારો સ્પષ્ટ પરિચય આપો.");
         });
       }
 
       if ($("hindiIntroBtn")) {
         $("hindiIntroBtn").addEventListener("click", () => {
           if ($("morePanel")) $("morePanel").classList.remove("open");
-          sendMessage("हिंदी में अपना स्पष्ट और आत्मविश्वासपूर्ण परिचय दें। अंत में कोई प्रश्न न पूछें।");
+          sendMessage("हिंदी में अपना स्पष्ट परिचय दें।");
         });
       }
-
-      const vaultFields = {
-        versionInput: "tw11_version",
-        updateUrlInput: "tw11_update_url",
-        updateHtmlUrlInput: "tw11_update_html_url",
-        gKey1: "tw11_g1",
-        gKey2: "tw11_g2",
-        gKey3: "tw11_g3",
-        gKey4: "tw11_g4",
-        openaiKey: "tw11_openai",
-        grokAiKey: "tw11_grok_ai",
-        groqKey1: "tw11_groq1",
-        groqKey2: "tw11_groq2",
-        orKey1: "tw11_or1",
-        orKey2: "tw11_or2",
-        mistralKey: "tw11_mistral",
-        cerebrasKey: "tw11_cerebras",
-        togetherKey: "tw11_together",
-        customUrl: "tw11_custom_url",
-        customKey: "tw11_custom_key",
-        customModel: "tw11_custom_model"
-      };
 
       if ($("settingsBtn") && settingsModal) {
         $("settingsBtn").addEventListener("click", () => {
-          Object.entries(vaultFields).forEach(([elId, storageKey]) => {
-            const el = $(elId);
-            if (!el) return;
-            if (elId === "versionInput") el.value = getCurrentVersion();
-            else if (elId === "gKey1") el.value = localStorage.getItem("tw11_g1") || localStorage.getItem("tw11_key_1") || "";
-            else if (elId === "gKey2") el.value = localStorage.getItem("tw11_g2") || localStorage.getItem("tw11_key_2") || "";
-            else if (elId === "groqKey1") el.value = localStorage.getItem("tw11_groq1") || localStorage.getItem("tw11_groq") || "";
-            else if (elId === "orKey1") el.value = localStorage.getItem("tw11_or1") || localStorage.getItem("tw11_or") || "";
-            else el.value = localStorage.getItem(storageKey) || "";
-          });
-          if (updateStatusText) updateStatusText.textContent = "";
+          if ($("gKey1")) $("gKey1").value = getPrimaryGeminiKey();
           settingsModal.classList.add("open");
-        });
-      }
-
-      if ($("checkUpdateNowBtn")) {
-        $("checkUpdateNowBtn").addEventListener("click", () => {
-          if ($("updateUrlInput")) localStorage.setItem("tw11_update_url", $("updateUrlInput").value.trim());
-          if ($("updateHtmlUrlInput")) localStorage.setItem("tw11_update_html_url", $("updateHtmlUrlInput").value.trim());
-          checkOnlineUpdate(true);
         });
       }
 
@@ -1366,14 +1127,10 @@
 
       if ($("saveSettingsBtn") && settingsModal) {
         $("saveSettingsBtn").addEventListener("click", () => {
-          Object.entries(vaultFields).forEach(([elId, storageKey]) => {
-            const el = $(elId);
-            if (el) localStorage.setItem(storageKey, el.value.trim());
-          });
-          if (!localStorage.getItem("tw11_version")) localStorage.setItem("tw11_version", "V1.2");
-          applyVersionLabel();
+          const keyVal = $("gKey1") ? $("gKey1").value.trim() : "";
+          localStorage.setItem("tw11_g1", keyVal);
+          localStorage.setItem("tw11_key_1", keyVal);
           settingsModal.classList.remove("open");
-          checkOnlineUpdate(false);
         });
       }
 
@@ -1474,7 +1231,7 @@
               if (f.name.toLowerCase().endsWith(".pdf") || f.type === "application/pdf") {
                 try {
                   attachedPdfText = await extractPdfTextFromDataUrl(res);
-                  if (attachLabel) attachLabel.textContent = f.name + (attachedPdfText ? " (PDF text ready)" : " (Scanned PDF)");
+                  if (attachLabel) attachLabel.textContent = f.name + (attachedPdfText ? " (PDF ready)" : " (Scanned PDF)");
                 } catch (_) {
                   if (attachLabel) attachLabel.textContent = f.name;
                 }
@@ -1532,26 +1289,6 @@
         return html;
       }
 
-      function downloadReplyPdf(titleText, htmlBody) {
-        const win = window.open("", "_blank", "width=800,height=900");
-        if (!win) return;
-        win.document.write(
-          "<!DOCTYPE html><html><head><title>" + CONFIG.aiName + " — PDF</title>" +
-          "<style>body{font-family:Segoe UI,Arial,sans-serif;padding:36px;color:#111;line-height:1.65;max-width:760px;margin:auto;}" +
-          "h1{font-size:20px;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:16px;}</style></head><body>" +
-          "<h1>" + CONFIG.aiName + " — Solution Sheet</h1>" +
-          "<p style='font-size:12px;color:#555;'>Prompt: " + titleText.replace(/</g, "&lt;") + "</p>" +
-          "<div>" + htmlBody + "</div>" +
-          "<script>window.onload=function(){window.print();};<\/script></body></html>"
-        );
-        win.document.close();
-      }
-
-      function getLiveDateTimeContext() {
-        const now = new Date();
-        return "Current Live Date & Time: " + now.toLocaleString("en-IN", { dateStyle: "full", timeStyle: "short" });
-      }
-
       function getLanguageRule(userPrompt) {
         if (/gujarati|gujrati|ગુજરાતી/i.test(userPrompt) || /[\u0A80-\u0AFF]/.test(userPrompt)) {
           return "Respond strictly in clear, natural Gujarati script (ગુજરાતી).";
@@ -1559,158 +1296,112 @@
         if (/hindi|हिंदी/i.test(userPrompt) || /[\u0900-\u097F]/.test(userPrompt)) {
           return "Respond strictly in clear, natural Hindi script (हिंदी).";
         }
-        return "Respond concisely, accurately, and quickly in the user's language.";
+        return "Respond fast, clearly, and concisely in the user's language.";
       }
 
-      function fetchWithTimeout(url, options = {}, ms = 7500) {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), ms);
-        return fetch(url, { ...options, signal: ctrl.signal }).finally(() => clearTimeout(timer));
-      }
-
-      async function streamOpenAICompatible(endpoint, apiKey, model, messages, onUpdate) {
-        const headers = { "Content-Type": "application/json" };
-        if (apiKey) headers["Authorization"] = "Bearer " + apiKey;
-
-        const res = await fetchWithTimeout(endpoint, {
-          method: "POST",
-          headers,
-          body: JSON.stringify({ model, messages, stream: true })
-        }, 7500);
-        if (!res.ok) throw new Error("HTTP " + res.status);
-
-        const reader = res.body.getReader();
-        const decoder = new TextDecoder();
-        let buf = "", full = "";
-
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          buf += decoder.decode(value, { stream: true });
-          const lines = buf.split("\n");
-          buf = lines.pop() || "";
-          for (const line of lines) {
-            const t = line.trim();
-            if (!t.startsWith("data:")) continue;
-            const payload = t.slice(5).trim();
-            if (!payload || payload === "[DONE]") continue;
-            try {
-              const obj = JSON.parse(payload);
-              const delta = obj.choices?.[0]?.delta?.content || "";
-              if (delta) { full += delta; onUpdate(full, false); }
-            } catch (_) {}
-          }
+      function extractInteractionText(data) {
+        if (!data || typeof data !== "object") return "";
+        if (Array.isArray(data.steps)) {
+          const stepText = data.steps
+            .filter((st) => st && st.type === "model_output")
+            .flatMap((st) => {
+              if (typeof st.text === "string") return [st.text];
+              if (Array.isArray(st.content)) {
+                return st.content.map((part) => (typeof part === "string" ? part : part?.text || ""));
+              }
+              if (typeof st.content === "string") return [st.content];
+              return [];
+            })
+            .filter(Boolean)
+            .join("\n")
+            .trim();
+          if (stepText) return stepText;
         }
-        if (!full) throw new Error("Empty stream");
-        return full;
+
+        if (Array.isArray(data.outputs)) {
+          const outText = data.outputs
+            .map((item) => item?.text || item?.content || "")
+            .filter(Boolean)
+            .join("\n")
+            .trim();
+          if (outText) return outText;
+        }
+
+        return typeof data.output_text === "string" ? data.output_text.trim() : "";
       }
 
-      async function streamGeminiPool(userPrompt, b64, mime, systemGuide, onUpdate) {
-        const keys = [
-          localStorage.getItem("tw11_g1"),
-          localStorage.getItem("tw11_g2"),
-          localStorage.getItem("tw11_g3"),
-          localStorage.getItem("tw11_g4"),
-          localStorage.getItem("tw11_key_1"),
-          localStorage.getItem("tw11_key_2")
-        ].map((k) => (k || "").trim()).filter((k, i, a) => k && a.indexOf(k) === i);
+      async function streamSingleGemini(userPrompt, b64, mime, systemGuide, onUpdate) {
+        const apiKey = getPrimaryGeminiKey();
+        if (!apiKey) {
+          return { text: null, reason: "Koi Gemini API key save nahi hai. Top-right V1.8 ⚙ par click karke key save karein." };
+        }
 
-        if (!keys.length) return null;
+        const historyText = conversationHistory
+          .slice(-4)
+          .map((m) => `${m.role === "assistant" ? "Assistant" : "User"}: ${m.content}`)
+          .join("\n");
 
-        const endpoints = [
-          { ver: "v1beta", models: ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"] },
-          { ver: "v1", models: ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"] }
-        ];
-        const parts = [{ text: systemGuide + "\n\nUser: " + userPrompt }];
-        if (b64 && mime) parts.push({ inline_data: { mime_type: mime, data: b64 } });
+        const promptWithContext = [
+          systemGuide,
+          historyText ? `Recent Chat:\n${historyText}` : "",
+          `User Request: ${userPrompt || "Answer clearly and accurately."}`
+        ].filter(Boolean).join("\n\n");
 
-        for (const key of keys) {
-          const useBearer = key.startsWith("AQ.");
-          for (const ep of endpoints) {
-            for (const model of ep.models) {
-              try {
-                const baseUrl = `https://generativelanguage.googleapis.com/${ep.ver}/models/${model}:streamGenerateContent?alt=sse`;
-                const url = useBearer ? baseUrl : `${baseUrl}&key=${encodeURIComponent(key)}`;
-                const headers = { "Content-Type": "application/json" };
-                if (useBearer) headers["Authorization"] = `Bearer ${key}`;
+        let inputPayload = promptWithContext;
+        if (b64 && mime) {
+          const mediaType = mime.startsWith("image/")
+            ? "image"
+            : mime.startsWith("audio/")
+              ? "audio"
+              : mime.startsWith("video/")
+                ? "video"
+                : "document";
+          inputPayload = [
+            { type: "text", text: promptWithContext },
+            { type: mediaType, mime_type: mime, data: b64 }
+          ];
+        }
 
-                const res = await fetchWithTimeout(url, {
-                  method: "POST",
-                  headers,
-                  body: JSON.stringify({ contents: [{ parts }] })
-                }, 7000);
-                if (!res.ok) continue;
+        const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+        let lastError = "";
 
-                const reader = res.body.getReader();
-                const decoder = new TextDecoder();
-                let buf = "", full = "";
+        for (const model of models) {
+          try {
+            const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "x-goog-api-key": apiKey
+              },
+              body: JSON.stringify({
+                model,
+                input: inputPayload,
+                store: false
+              })
+            });
 
-                while (true) {
-                  const { done, value } = await reader.read();
-                  if (done) break;
-                  buf += decoder.decode(value, { stream: true });
-                  const chunks = buf.split("\n\n");
-                  buf = chunks.pop() || "";
-                  for (const c of chunks) {
-                    for (const line of c.split("\n")) {
-                      if (line.startsWith("data: ")) {
-                        const payload = line.slice(6).trim();
-                        if (!payload || payload === "[DONE]") continue;
-                        try {
-                          const obj = JSON.parse(payload);
-                          const txt = obj.candidates?.[0]?.content?.parts?.[0]?.text || "";
-                          if (txt) { full += txt; onUpdate(full, false); }
-                        } catch (_) {}
-                      }
-                    }
-                  }
-                }
-                if (full) return full;
-              } catch (_) {}
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              lastError = data?.error?.message || `HTTP ${res.status}`;
+              if (res.status === 429 || res.status === 503 || /high demand|overloaded|capacity/i.test(lastError)) {
+                continue;
+              }
+              return { text: null, reason: lastError };
             }
+
+            const text = extractInteractionText(data);
+            if (text) {
+              onUpdate(text, true);
+              return { text, reason: "ok" };
+            }
+
+            lastError = data?.error?.message || "Interactions API ne empty response bheja.";
+          } catch (_) {
+            lastError = "Network error — internet ya browser extension check karein.";
           }
         }
-        return null;
-      }
 
-      async function tryVisionFallback(userPrompt, b64, mime, systemGuide, onUpdate) {
-        const openaiKey = (localStorage.getItem("tw11_openai") || "").trim();
-        if (openaiKey) {
-          try {
-            const visionMsgs = [
-              { role: "system", content: systemGuide },
-              {
-                role: "user",
-                content: [
-                  { type: "text", text: userPrompt },
-                  { type: "image_url", image_url: { url: `data:${mime};base64,${b64}` } }
-                ]
-              }
-            ];
-            const out = await streamOpenAICompatible("https://api.openai.com/v1/chat/completions", openaiKey, "gpt-4o-mini", visionMsgs, onUpdate);
-            if (out) return out;
-          } catch (_) {}
-        }
-
-        const orKeys = [localStorage.getItem("tw11_or1") || localStorage.getItem("tw11_or") || "", localStorage.getItem("tw11_or2") || ""]
-          .map((k) => k.trim()).filter(Boolean);
-        for (const k of orKeys) {
-          try {
-            const visionMsgs = [
-              { role: "system", content: systemGuide },
-              {
-                role: "user",
-                content: [
-                  { type: "text", text: userPrompt },
-                  { type: "image_url", image_url: { url: `data:${mime};base64,${b64}` } }
-                ]
-              }
-            ];
-            const out = await streamOpenAICompatible("https://openrouter.ai/api/v1/chat/completions", k, "qwen/qwen2.5-vl-72b-instruct:free", visionMsgs, onUpdate);
-            if (out) return out;
-          } catch (_) {}
-        }
-        return null;
+        return { text: null, reason: lastError };
       }
 
       async function generateAIResponse(userPrompt, b64, mime, pdfText, onUpdate) {
@@ -1720,59 +1411,20 @@
 
         const systemGuide =
           "You are " + CONFIG.aiName + ", created by " + CONFIG.creatorName + ". " +
-          getLiveDateTimeContext() + ". " +
           getLanguageRule(userPrompt) + " " +
-          "Give fast, clear, well-structured answers. When introducing yourself, give a direct self-introduction without asking a follow-up question unless requested. " +
+          "Give fast, clear, well-structured answers. " +
           "If asked for a graph/chart, include one line: [GRAPH_JSON:{\"type\":\"line\",\"title\":\"Chart\",\"labels\":[\"A\",\"B\"],\"values\":[10,20]}] " +
           "If asked for a diagram/image, include: [IMAGE_PROMPT:clean educational diagram of ...]";
 
-        if (b64 && mime && mime.startsWith("image/")) {
-          const vReply = await streamGeminiPool(augmentedPrompt, b64, mime, systemGuide, onUpdate);
-          if (vReply) { onUpdate(vReply, true); return vReply; }
-          const altVision = await tryVisionFallback(augmentedPrompt, b64, mime, systemGuide, onUpdate);
-          if (altVision) { onUpdate(altVision, true); return altVision; }
-          const msg = "Photo solve karne ke liye **V1.2 ⚙** mein Gemini API key (ya OpenAI/OpenRouter key) save karo.";
-          onUpdate(msg, true);
-          return msg;
+        const res = await streamSingleGemini(augmentedPrompt, b64, mime, systemGuide, onUpdate);
+        if (res && res.text) {
+          onUpdate(res.text, true);
+          return res.text;
         }
 
-        const msgs = [
-          { role: "system", content: systemGuide },
-          ...conversationHistory.slice(-6),
-          { role: "user", content: augmentedPrompt }
-        ];
-
-        const providerPool = [
-          { key: (localStorage.getItem("tw11_groq1") || localStorage.getItem("tw11_groq") || "").trim(), url: "https://api.groq.com/openai/v1/chat/completions", model: "llama-3.3-70b-versatile" },
-          { key: (localStorage.getItem("tw11_groq2") || "").trim(), url: "https://api.groq.com/openai/v1/chat/completions", model: "llama-3.1-8b-instant" },
-          { key: (localStorage.getItem("tw11_openai") || "").trim(), url: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini" },
-          { key: (localStorage.getItem("tw11_grok_ai") || "").trim(), url: "https://api.x.ai/v1/chat/completions", model: "grok-3-mini" },
-          { key: (localStorage.getItem("tw11_cerebras") || "").trim(), url: "https://api.cerebras.ai/v1/chat/completions", model: "llama3.1-8b" },
-          { key: (localStorage.getItem("tw11_or1") || localStorage.getItem("tw11_or") || "").trim(), url: "https://openrouter.ai/api/v1/chat/completions", model: "meta-llama/llama-3.3-70b-instruct:free" },
-          { key: (localStorage.getItem("tw11_or2") || "").trim(), url: "https://openrouter.ai/api/v1/chat/completions", model: "mistralai/mistral-7b-instruct:free" },
-          { key: (localStorage.getItem("tw11_mistral") || "").trim(), url: "https://api.mistral.ai/v1/chat/completions", model: "mistral-small-latest" },
-          { key: (localStorage.getItem("tw11_together") || "").trim(), url: "https://api.together.xyz/v1/chat/completions", model: "meta-llama/Llama-3.3-70B-Instruct-Turbo" },
-          { key: (localStorage.getItem("tw11_custom_key") || "").trim(), url: (localStorage.getItem("tw11_custom_url") || "").trim(), model: (localStorage.getItem("tw11_custom_model") || "gpt-4o-mini").trim() }
-        ].filter((p) => p.key && p.url);
-
-        for (const p of providerPool) {
-          try {
-            const out = await streamOpenAICompatible(p.url, p.key, p.model, msgs, onUpdate);
-            if (out) { onUpdate(out, true); return out; }
-          } catch (_) {}
-        }
-
-        const gemOut = await streamGeminiPool(augmentedPrompt, "", "", systemGuide, onUpdate);
-        if (gemOut) { onUpdate(gemOut, true); return gemOut; }
-
-        try {
-          const fastOut = await streamOpenAICompatible("https://text.pollinations.ai/openai", "", "openai", msgs, onUpdate);
-          if (fastOut) { onUpdate(fastOut, true); return fastOut; }
-        } catch (_) {}
-
-        const errMsg = "Quick reply nahi mil paya. Kripya API key ya internet check karke dobara try karo.";
-        onUpdate(errMsg, true);
-        return errMsg;
+        const errText = "**Error:** " + (res?.reason || "Jawab nahi aa saka.");
+        onUpdate(errText, true);
+        return errText;
       }
 
       function attachExtras(container, rawText, promptUsed) {
@@ -1807,7 +1459,6 @@
         if (imgMatch) {
           const img = document.createElement("img");
           img.className = "gen-img";
-          img.alt = imgMatch[1].trim();
           img.src = "https://image.pollinations.ai/prompt/" + encodeURIComponent(imgMatch[1].trim()) + "?width=768&height=512&nologo=true";
           container.appendChild(img);
         }
@@ -1821,14 +1472,7 @@
         speakBtn.textContent = "🔊 Read Aloud";
         speakBtn.addEventListener("click", () => speakText(rawText));
 
-        const pdfBtn = document.createElement("button");
-        pdfBtn.type = "button";
-        pdfBtn.className = "mini-btn";
-        pdfBtn.textContent = "📄 Download PDF";
-        pdfBtn.addEventListener("click", () => downloadReplyPdf(promptUsed, container.querySelector(".rich").innerHTML));
-
         actions.appendChild(speakBtn);
-        actions.appendChild(pdfBtn);
         container.appendChild(actions);
       }
 
@@ -1913,8 +1557,7 @@
                 '<div class="tool-list">' +
                 items.map((t, i) => '<div class="tool-row"><span>' + t + '</span><button class="mini-btn" data-i="' + i + '" type="button">Remove</button></div>').join("") +
                 "</div>";
-              const wAdd = toolBody.querySelector("#wAdd");
-              if (wAdd) wAdd.addEventListener("click", () => {
+              toolBody.querySelector("#wAdd").addEventListener("click", () => {
                 const v = toolBody.querySelector("#wInp").value.trim();
                 if (!v) return;
                 items.push(v); saveArr("tw11_weak", items); render();
@@ -1935,8 +1578,7 @@
                 '<div class="tool-list">' +
                 items.map((c, i) => '<div class="tool-row"><div><strong>Q:</strong> ' + c.q + '<br><span style="color:#9e9e9e"><strong>A:</strong> ' + c.a + '</span></div><button class="mini-btn" data-i="' + i + '" type="button">Del</button></div>').join("") +
                 "</div>";
-              const cAdd = toolBody.querySelector("#cAdd");
-              if (cAdd) cAdd.addEventListener("click", () => {
+              toolBody.querySelector("#cAdd").addEventListener("click", () => {
                 const q = toolBody.querySelector("#cQ").value.trim(), a = toolBody.querySelector("#cA").value.trim();
                 if (!q || !a) return;
                 items.push({ q, a }); saveArr("tw11_cards", items); render();
@@ -1955,8 +1597,7 @@
                 '<div class="tool-list">' +
                 items.map((h, i) => '<div class="tool-row"><label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" data-chk="' + i + '" ' + (h.done ? "checked" : "") + ' /><span>' + h.text + '</span></label><button class="mini-btn" data-i="' + i + '" type="button">Del</button></div>').join("") +
                 "</div>";
-              const hAdd = toolBody.querySelector("#hAdd");
-              if (hAdd) hAdd.addEventListener("click", () => {
+              toolBody.querySelector("#hAdd").addEventListener("click", () => {
                 const v = toolBody.querySelector("#hInp").value.trim();
                 if (!v) return;
                 items.push({ text: v, done: false }); saveArr("tw11_habits", items); render();
