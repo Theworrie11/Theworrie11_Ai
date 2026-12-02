@@ -293,6 +293,35 @@
       font-weight: 600;
     }
 
+    .think-group {
+      display: inline-flex;
+      align-items: center;
+      background: #141414;
+      border: 1px solid #252525;
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .think-btn {
+      background: transparent;
+      border: none;
+      color: #9e9e9e;
+      font-size: 0.73rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .think-btn:hover { color: #ffffff; }
+
+    .think-btn.active {
+      background: #ffffff;
+      color: #000000;
+      font-weight: 600;
+    }
+
     .version-btn {
       display: inline-flex;
       align-items: center;
@@ -617,7 +646,7 @@
     .pill-bar {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       background: var(--pill);
       border: 1px solid #2b2b2b;
       border-radius: 999px;
@@ -634,7 +663,7 @@
       background: transparent;
       border: none;
       color: #ffffff;
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       line-height: 1;
       cursor: pointer;
       display: flex;
@@ -662,6 +691,7 @@
       color: #ffffff;
       font-size: 0.96rem;
       font-family: Georgia, "Times New Roman", serif;
+      min-width: 0;
     }
 
     .ask-input::placeholder { color: #7a7a7a; }
@@ -698,6 +728,15 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
+    }
+
+    .cam-video {
+      width: 100%;
+      max-height: 280px;
+      border-radius: 14px;
+      background: #050505;
+      border: 1px solid #282828;
+      object-fit: cover;
     }
 
     .sec-label {
@@ -842,9 +881,14 @@
         <div class="top-left">
           <button class="voice-chip on" id="voiceToggleBtn" type="button">🔊 Voice Reply: ON</button>
           <button class="voice-chip" id="callModeBtn" type="button">📞 Call Mode: OFF</button>
+          <div class="think-group" title="Thinking Depth">
+            <button class="think-btn" type="button" data-think="low">Low</button>
+            <button class="think-btn active" type="button" data-think="medium">Medium</button>
+            <button class="think-btn" type="button" data-think="high">High</button>
+          </div>
         </div>
         <button class="version-btn" id="settingsBtn" type="button" title="Gemini API Key Settings">
-          <span id="versionLabel">V2.1</span>
+          <span id="versionLabel">V2.2</span>
           <span style="font-size:1.25rem;">⚙</span>
         </button>
       </div>
@@ -881,7 +925,7 @@
         <div class="plus-menu" id="plusMenu">
           <button class="plus-item" type="button" id="uploadPhotoPdfBtn">📎 Upload Photo / PDF</button>
           <button class="plus-item" type="button" id="makeGraphBtn">📊 Create Graph / Chart</button>
-          <button class="plus-item" type="button" id="makeImageBtn">🎨 Generate Diagram / Image</button>
+          <button class="plus-item" type="button" id="makeImageBtn">🎨 Generate Diagram / Art</button>
           <button class="plus-item" type="button" id="quizMeBtn">🧠 Ask Me Exam Questions</button>
         </div>
 
@@ -896,6 +940,7 @@
         <form class="pill-bar" id="chatForm">
           <button class="icon-btn" id="plusBtn" type="button" title="Attach or Create">+</button>
           <input class="ask-input" id="askInput" type="text" placeholder="Ask Theworrie11...." autocomplete="off" />
+          <button class="icon-btn" id="camBtn" type="button" title="Show Object / Live Camera">📷</button>
           <button class="icon-btn" id="micBtn" type="button" title="Speak with Mic">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
@@ -909,6 +954,20 @@
         <div class="disclaimer">Theworrie11 is AI and can make mistakes.</div>
       </div>
     </main>
+  </div>
+
+  <div class="modal-bg" id="cameraModal">
+    <div class="modal">
+      <h3>Show Object / Live Camera</h3>
+      <video class="cam-video" id="camVideo" autoplay playsinline muted></video>
+      <canvas id="camCanvas" style="display:none;"></canvas>
+      <input class="field" id="camPromptInput" type="text" placeholder="What should Theworrie11 check in this view? (optional)" />
+      <div style="font-size:0.76rem; color:#9e9e9e;" id="camStatusText">Camera pointing at subject...</div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px;">
+        <button class="mini-btn" id="closeCamBtn" type="button">Close</button>
+        <button class="primary-btn" id="captureCamBtn" type="button">📸 Capture &amp; Ask</button>
+      </div>
+    </div>
   </div>
 
   <div class="modal-bg" id="settingsModal">
@@ -953,6 +1012,8 @@
 
       let voiceEnabled = true;
       let callModeActive = false;
+      let thinkingLevel = "medium";
+      let allowArtGeneration = false;
       let isSpeakingActive = false;
       let activeSpeakBtn = null;
       let attachedBase64 = "";
@@ -962,6 +1023,7 @@
       let attachedPdfText = "";
       let conversationHistory = [];
       let activeThreadId = null;
+      let cameraStream = null;
 
       const loadArr = (k) => {
         try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (_) { return []; }
@@ -975,6 +1037,7 @@
       }
 
       const settingsModal = $("settingsModal");
+      const cameraModal = $("cameraModal");
       const toolModal = $("toolModal");
       const toolTitle = $("toolTitle");
       const toolBody = $("toolBody");
@@ -990,6 +1053,90 @@
       const attachBar = $("attachBar");
       const attachThumb = $("attachThumb");
       const attachLabel = $("attachLabel");
+
+      document.querySelectorAll("[data-think]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          thinkingLevel = btn.dataset.think || "medium";
+          document.querySelectorAll("[data-think]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+
+      function stopCameraStream() {
+        if (cameraStream) {
+          cameraStream.getTracks().forEach((t) => {
+            try { t.stop(); } catch (_) {}
+          });
+          cameraStream = null;
+        }
+        const vid = $("camVideo");
+        if (vid) vid.srcObject = null;
+      }
+
+      async function openCameraView() {
+        if (!cameraModal || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+        cameraModal.classList.add("open");
+        const statusEl = $("camStatusText");
+        if (statusEl) statusEl.textContent = "Starting camera...";
+        try {
+          stopCameraStream();
+          cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: "environment" } },
+            audio: false
+          });
+          const vid = $("camVideo");
+          if (vid) {
+            vid.srcObject = cameraStream;
+            await vid.play().catch(() => {});
+          }
+          if (statusEl) statusEl.textContent = "Camera live — point at what you want to show.";
+        } catch (_) {
+          if (statusEl) statusEl.textContent = "Camera access denied or unavailable.";
+        }
+      }
+
+      if ($("camBtn")) {
+        $("camBtn").addEventListener("click", openCameraView);
+      }
+
+      if ($("closeCamBtn")) {
+        $("closeCamBtn").addEventListener("click", () => {
+          stopCameraStream();
+          if (cameraModal) cameraModal.classList.remove("open");
+        });
+      }
+
+      if ($("captureCamBtn")) {
+        $("captureCamBtn").addEventListener("click", async () => {
+          const vid = $("camVideo");
+          const canvas = $("camCanvas");
+          const promptBox = $("camPromptInput");
+          if (!vid || !canvas || !vid.videoWidth || !vid.videoHeight) return;
+
+          canvas.width = vid.videoWidth;
+          canvas.height = vid.videoHeight;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+          const b64 = dataUrl.split(",")[1];
+          const customQ = promptBox ? promptBox.value.trim() : "";
+          if (promptBox) promptBox.value = "";
+
+          stopCameraStream();
+          if (cameraModal) cameraModal.classList.remove("open");
+
+          attachedBase64 = b64;
+          attachedMime = "image/jpeg";
+          attachedPreviewUrl = dataUrl;
+          attachedFileName = "camera-view.jpg";
+          attachedPdfText = "";
+
+          await sendMessage(
+            customQ || "Look closely at what I am showing in this camera frame and explain what it is clearly."
+          );
+        });
+      }
 
       function resetSpeakButtons() {
         isSpeakingActive = false;
@@ -1461,7 +1608,8 @@
       if ($("makeImageBtn") && askInput) {
         $("makeImageBtn").addEventListener("click", () => {
           if (plusMenu) plusMenu.classList.remove("open");
-          askInput.value = "Create an educational diagram/image of: ";
+          allowArtGeneration = true;
+          askInput.value = "Create a clean diagram/illustration of: ";
           askInput.focus();
         });
       }
@@ -1604,7 +1752,25 @@
         if (/hindi|हिंदी/i.test(userPrompt) || /[\u0900-\u097F]/.test(userPrompt)) {
           return "Respond strictly in clear, natural Hindi script (हिंदी).";
         }
-        return "Respond fast, clearly, and concisely in the user's language.";
+        return "Respond clearly in the user's language.";
+      }
+
+      function getThinkingInstruction(level, isCallMode) {
+        if (isCallMode) {
+          return "Keep the spoken reply natural, conversational, and easy to listen to.";
+        }
+        if (level === "low") {
+          return "Thinking depth: LOW. Give a direct, brief, crisp answer without fluff.";
+        }
+        if (level === "high") {
+          return "Thinking depth: HIGH. Provide a thorough, detailed, well-structured explanation with clear reasoning, step-by-step points, and helpful examples.";
+        }
+        return "Thinking depth: MEDIUM. Give a clear, balanced answer with helpful structure.";
+      }
+
+      function shouldAllowDiagramTag(userPrompt) {
+        if (!allowArtGeneration) return false;
+        return /\b(diagram|illustration|flowchart|sketch|drawing|chart|art)\b/i.test(userPrompt);
       }
 
       function extractInteractionText(data) {
@@ -1641,7 +1807,7 @@
       async function streamSingleGemini(userPrompt, b64, mime, systemGuide) {
         const apiKey = getPrimaryGeminiKey();
         if (!apiKey) {
-          return { text: null, reason: "Koi Gemini API key save nahi hai. Top-right V2.1 ⚙ par click karke key save karein." };
+          return { text: null, reason: "Koi Gemini API key save nahi hai. Top-right V2.2 ⚙ par click karke key save karein." };
         }
 
         const historyText = conversationHistory
@@ -1716,12 +1882,18 @@
           ? userPrompt + "\n\nExtracted PDF Content:\n" + pdfText
           : userPrompt;
 
+        const canDiagram = shouldAllowDiagramTag(userPrompt);
+        allowArtGeneration = false;
+
         const systemGuide =
           "You are " + CONFIG.aiName + ", created by " + CONFIG.creatorName + ". " +
           getLanguageRule(userPrompt) + " " +
-          (isCallMode ? "Keep the spoken reply natural, brief, and easy to listen to. " : "Give fast, clear, well-structured answers. ") +
+          getThinkingInstruction(thinkingLevel, isCallMode) + " " +
+          "Do not generate fake or random images for real people or factual queries. " +
           "If asked for a graph/chart, include one line: [GRAPH_JSON:{\"type\":\"line\",\"title\":\"Chart\",\"labels\":[\"A\",\"B\"],\"values\":[10,20]}] " +
-          "If asked for a diagram/image, include: [IMAGE_PROMPT:clean educational diagram of ...]";
+          (canDiagram
+            ? "If explicitly asked for a diagram or illustration, include one line: [IMAGE_PROMPT:clean educational diagram of ...]"
+            : "Do not include [IMAGE_PROMPT:...] tags.");
 
         const res = await streamSingleGemini(augmentedPrompt, b64, mime, systemGuide);
         if (res && res.text) {
@@ -1760,7 +1932,7 @@
         }
 
         const imgMatch = rawText.match(/\[IMAGE_PROMPT:([^\]]+)\]/);
-        if (imgMatch) {
+        if (imgMatch && /\b(diagram|illustration|flowchart|sketch|drawing|chart)\b/i.test(promptUsed || "")) {
           const img = document.createElement("img");
           img.className = "gen-img";
           img.src = "https://image.pollinations.ai/prompt/" + encodeURIComponent(imgMatch[1].trim()) + "?width=768&height=512&nologo=true";
@@ -1840,7 +2012,7 @@
         richBody.innerHTML =
           '<div class="thinking-wave">' +
             '<div class="thinking-dots"><span></span><span></span><span></span></div>' +
-            '<span class="thinking-label">Thinking...</span>' +
+            '<span class="thinking-label">Thinking (' + thinkingLevel.toUpperCase() + ')...</span>' +
           '</div>';
         aiDiv.appendChild(richBody);
         if (chatStream) {
