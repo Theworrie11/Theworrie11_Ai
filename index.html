@@ -18,12 +18,12 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
-      --bg: #000000;
-      --sidebar: #141414;
-      --pill: #1f1f1f;
-      --pill-hover: #2a2a2a;
-      --surface: #121212;
-      --border: #262626;
+      --bg: #050505;
+      --sidebar: #111111;
+      --pill: #1b1b1b;
+      --pill-hover: #262626;
+      --surface: #0e0e0e;
+      --border: #232323;
       --text: #ffffff;
       --muted: #8e8e8e;
     }
@@ -32,7 +32,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top, #101010 0%, var(--bg) 60%);
       color: var(--text);
       height: 100vh;
       overflow: hidden;
@@ -55,6 +55,7 @@
       justify-content: space-between;
       overflow: hidden;
       border: 1px solid #1e1e1e;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
     .brand-row {
@@ -96,12 +97,13 @@
       font-size: 0.94rem;
       font-family: Georgia, "Times New Roman", serif;
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.14s ease;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
       margin-bottom: 10px;
     }
 
     .side-btn:hover {
       background: var(--pill-hover);
+      border-color: #3a3a3a;
       transform: translateX(2px);
     }
 
@@ -109,7 +111,7 @@
       display: none;
       flex-direction: column;
       gap: 6px;
-      background: #0d0d0d;
+      background: #0b0b0b;
       border: 1px solid #222222;
       border-radius: 16px;
       padding: 8px;
@@ -131,10 +133,11 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      transition: background 0.14s ease, color 0.14s ease;
     }
 
     .more-item:hover {
-      background: #1f1f1f;
+      background: #1c1c1c;
       color: #ffffff;
     }
 
@@ -160,10 +163,11 @@
       gap: 4px;
       border-radius: 12px;
       padding-right: 4px;
+      transition: background 0.14s ease;
     }
 
-    .recent-row:hover { background: #1f1f1f; }
-    .recent-row.active { background: #242424; border: 1px solid #343434; }
+    .recent-row:hover { background: #1c1c1c; }
+    .recent-row.active { background: #222222; border: 1px solid #343434; }
 
     .recent-item {
       flex: 1;
@@ -235,15 +239,19 @@
       height: calc(100vh - 24px);
       position: relative;
       overflow: hidden;
+      background: rgba(12, 12, 12, 0.55);
+      border: 1px solid #1a1a1a;
+      border-radius: 26px;
     }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 10px;
+      padding: 10px 14px 6px;
       gap: 8px;
       flex-wrap: wrap;
+      border-bottom: 1px solid #181818;
     }
 
     .top-left {
@@ -257,17 +265,33 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #121212;
-      border: 1px solid #242424;
+      background: #141414;
+      border: 1px solid #252525;
       color: #bdbdbd;
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
 
-    .voice-chip.on { border-color: #ffffff; color: #ffffff; }
+    .voice-chip:hover {
+      border-color: #3d3d3d;
+      color: #ffffff;
+    }
+
+    .voice-chip.on {
+      border-color: #ffffff;
+      color: #ffffff;
+      background: #1c1c1c;
+    }
+
+    .voice-chip.call-active {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      font-weight: 600;
+    }
 
     .version-btn {
       display: inline-flex;
@@ -281,9 +305,10 @@
       cursor: pointer;
       padding: 6px 8px;
       border-radius: 10px;
+      transition: background 0.15s ease;
     }
 
-    .version-btn:hover { background: #141414; }
+    .version-btn:hover { background: #181818; }
 
     .center-hero {
       flex: 1;
@@ -293,6 +318,7 @@
       justify-content: center;
       text-align: center;
       gap: 14px;
+      padding: 16px;
       animation: floatIn 0.45s ease;
     }
 
@@ -312,13 +338,40 @@
       color: #ffffff;
     }
 
+    .starter-grid {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 620px;
+      margin-top: 6px;
+    }
+
+    .starter-card {
+      background: #141414;
+      border: 1px solid #262626;
+      color: #d8d8d8;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .starter-card:hover {
+      background: #202020;
+      border-color: #3f3f3f;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
     .chat-stream {
       display: none;
       flex: 1;
       overflow-y: auto;
-      padding: 16px 24px 20px;
+      padding: 20px 24px 24px;
       flex-direction: column;
-      gap: 18px;
+      gap: 22px;
       max-width: 860px;
       width: 100%;
       margin: 0 auto;
@@ -327,20 +380,24 @@
     .chat-stream.active { display: flex; }
 
     .msg {
-      border-radius: 18px;
-      padding: 14px 18px;
+      border-radius: 20px;
+      padding: 15px 19px;
       font-size: 0.95rem;
-      line-height: 1.65;
+      line-height: 1.68;
       animation: fadeSlide 0.2s ease;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .msg.user {
       align-self: flex-end;
-      max-width: 80%;
-      background: #1f1f1f;
-      border: 1px solid #2f2f2f;
+      max-width: 78%;
+      background: linear-gradient(145deg, #232323, #191919);
+      border: 1px solid #343434;
       color: #ffffff;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
+
+    .msg.user:hover { border-color: #464646; }
 
     .msg.user img {
       display: block;
@@ -353,12 +410,18 @@
     .msg.ai {
       align-self: flex-start;
       width: 100%;
-      background: #0d0d0d;
-      border: 1px solid #202020;
+      background: linear-gradient(180deg, #111111 0%, #0b0b0b 100%);
+      border: 1px solid #222222;
       color: #f2f2f2;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
-    .msg.ai.streaming { border-color: #3a3a3a; }
+    .msg.ai:hover {
+      border-color: #323232;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .msg.ai.streaming { border-color: #3d3d3d; }
 
     .msg.ai.streaming .rich::after {
       content: " ▍";
@@ -400,22 +463,35 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid #1f1f1f;
+      margin-top: 13px;
+      padding-top: 11px;
+      border-top: 1px solid #1e1e1e;
     }
 
     .mini-btn {
-      background: #1a1a1a;
+      background: #171717;
       color: #d4d4d4;
-      border: 1px solid #2b2b2b;
-      padding: 5px 11px;
+      border: 1px solid #2a2a2a;
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.76rem;
       cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
     }
 
-    .mini-btn:hover { background: #282828; color: #ffffff; }
+    .mini-btn:hover {
+      background: #262626;
+      border-color: #3d3d3d;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .mini-btn.speaking-now {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      font-weight: 600;
+    }
 
     .rich h1, .rich h2, .rich h3 { margin: 10px 0 6px; color: #ffffff; }
     .rich p { margin: 6px 0; }
@@ -452,14 +528,39 @@
       max-width: 860px;
       width: 100%;
       margin: 0 auto;
-      padding: 6px 14px 4px;
+      padding: 8px 16px 8px;
       position: relative;
+    }
+
+    .quick-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .quick-pill {
+      background: #121212;
+      color: #c7c7c7;
+      border: 1px solid #262626;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .quick-pill:hover {
+      background: #222222;
+      color: #ffffff;
+      border-color: #3a3a3a;
     }
 
     .attach-bar {
       display: none;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
       background: #161616;
       border: 1px solid #2b2b2b;
       padding: 8px 12px;
@@ -481,8 +582,8 @@
     .plus-menu {
       display: none;
       position: absolute;
-      bottom: 78px;
-      left: 16px;
+      bottom: 84px;
+      left: 18px;
       background: #161616;
       border: 1px solid #2c2c2c;
       border-radius: 16px;
@@ -521,9 +622,13 @@
       border: 1px solid #2b2b2b;
       border-radius: 999px;
       padding: 10px 16px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .pill-bar:focus-within { border-color: #525252; }
+    .pill-bar:focus-within {
+      border-color: #525252;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.04);
+    }
 
     .icon-btn {
       background: transparent;
@@ -538,6 +643,7 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
 
     .icon-btn:hover { background: #2d2d2d; }
@@ -678,7 +784,7 @@
       .app { grid-template-columns: 1fr; height: auto; min-height: 100vh; padding: 8px; }
       .sidebar { border-radius: 18px; padding: 12px; }
       .recent-wrap { display: none; }
-      .main { height: auto; min-height: calc(100vh - 190px); }
+      .main { height: auto; min-height: calc(100vh - 190px); border-radius: 18px; }
       .hero-title { font-size: 1.8rem; }
       .msg.user { max-width: 92%; }
     }
@@ -713,6 +819,7 @@
           <button class="more-item" type="button" id="introActionBtn">🎙️ Self Introduction</button>
           <button class="more-item" type="button" id="gujaratiIntroBtn">🗣️ Gujarati Intro &amp; Voice</button>
           <button class="more-item" type="button" id="hindiIntroBtn">🗣️ Hindi Intro &amp; Voice</button>
+          <button class="more-item" type="button" id="exportChatBtn">💾 Export Chat (.txt)</button>
           <button class="more-item" type="button" data-tool="weak">🎯 Weak Topics Log</button>
           <button class="more-item" type="button" data-tool="cards">🗂️ Active Recall Cards</button>
           <button class="more-item" type="button" data-tool="habits">📈 Daily Study &amp; Habit</button>
@@ -734,9 +841,10 @@
       <div class="topbar">
         <div class="top-left">
           <button class="voice-chip on" id="voiceToggleBtn" type="button">🔊 Voice Reply: ON</button>
+          <button class="voice-chip" id="callModeBtn" type="button">📞 Call Mode: OFF</button>
         </div>
         <button class="version-btn" id="settingsBtn" type="button" title="Gemini API Key Settings">
-          <span id="versionLabel">V1.8</span>
+          <span id="versionLabel">V2.1</span>
           <span style="font-size:1.25rem;">⚙</span>
         </button>
       </div>
@@ -751,12 +859,24 @@
           </svg>
         </div>
         <div class="hero-title" id="heroBrand">Theworrie11</div>
+        <div class="starter-grid">
+          <button class="starter-card" type="button" data-starter="Solve this question step by step: ">🪜 Solve Question</button>
+          <button class="starter-card" type="button" data-starter="Make crisp revision notes on: ">📝 Revision Notes</button>
+          <button class="starter-card" type="button" data-starter="Ask me 1 smart exam question right now and wait for my answer!">🧠 Quick Quiz</button>
+          <button class="starter-card" type="button" data-starter="Explain this concept simply with a clear example: ">✨ Explain Simply</button>
+        </div>
       </div>
 
       <div class="chat-stream" id="chatStream"></div>
 
       <div class="bottom-area">
         <input type="file" id="fileInput" accept="image/*,.pdf" style="display:none;" />
+
+        <div class="quick-pills" id="quickPills">
+          <button class="quick-pill" type="button" data-quick="Explain this simply and clearly: ">✨ Explain Simply</button>
+          <button class="quick-pill" type="button" data-quick="Solve this step by step: ">🪜 Step-by-Step</button>
+          <button class="quick-pill" type="button" data-quick="Create concise study notes for: ">📝 Make Notes</button>
+        </div>
 
         <div class="plus-menu" id="plusMenu">
           <button class="plus-item" type="button" id="uploadPhotoPdfBtn">📎 Upload Photo / PDF</button>
@@ -767,7 +887,9 @@
 
         <div class="attach-bar" id="attachBar">
           <img id="attachThumb" src="" alt="Preview" style="display:none;" />
-          <span id="attachLabel" style="flex:1;">File attached</span>
+          <span id="attachLabel" style="flex:1; min-width:140px;">File attached</span>
+          <button type="button" class="mini-btn" id="quickSolveAttachBtn">⚡ Solve Now</button>
+          <button type="button" class="mini-btn" id="quickSummaryAttachBtn">📌 Summarize</button>
           <button type="button" class="mini-btn" id="removeAttachBtn">Remove</button>
         </div>
 
@@ -830,6 +952,9 @@
       const $ = (id) => document.getElementById(id);
 
       let voiceEnabled = true;
+      let callModeActive = false;
+      let isSpeakingActive = false;
+      let activeSpeakBtn = null;
       let attachedBase64 = "";
       let attachedMime = "";
       let attachedPreviewUrl = "";
@@ -857,6 +982,7 @@
       const chatStream = $("chatStream");
       const centerHero = $("centerHero");
       const voiceToggleBtn = $("voiceToggleBtn");
+      const callModeBtn = $("callModeBtn");
       const micBtn = $("micBtn");
       const askInput = $("askInput");
       const plusMenu = $("plusMenu");
@@ -864,6 +990,26 @@
       const attachBar = $("attachBar");
       const attachThumb = $("attachThumb");
       const attachLabel = $("attachLabel");
+
+      function resetSpeakButtons() {
+        isSpeakingActive = false;
+        if (activeSpeakBtn) {
+          activeSpeakBtn.textContent = "🔊 Read Aloud";
+          activeSpeakBtn.classList.remove("speaking-now");
+          activeSpeakBtn = null;
+        }
+        document.querySelectorAll(".mini-btn.speaking-now").forEach((b) => {
+          b.textContent = "🔊 Read Aloud";
+          b.classList.remove("speaking-now");
+        });
+      }
+
+      function stopSpeaking() {
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+        resetSpeakButtons();
+      }
 
       function getThreads() {
         return loadArr("tw11_threads");
@@ -913,7 +1059,7 @@
       function openSavedThread(threadId) {
         const th = getThreads().find((x) => x.id === threadId);
         if (!th || !chatStream || !centerHero) return;
-        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        stopSpeaking();
         activeThreadId = th.id;
         centerHero.style.display = "none";
         chatStream.classList.add("active");
@@ -1006,12 +1152,51 @@
 
       renderRecent();
 
+      function openQuickPdf(titleText, rawContent) {
+        const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const cleanBody = esc(
+          String(rawContent || "")
+            .replace(/\[GRAPH_JSON:[\s\S]*?\]/g, "")
+            .replace(/\[IMAGE_PROMPT:[\s\S]*?\]/g, "")
+        ).replace(/\n/g, "<br>");
+
+        const win = window.open("", "_blank");
+        if (!win) return;
+        win.document.write(
+          "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>" +
+          esc(titleText || "Theworrie11 Note") +
+          "</title><style>body{font-family:Arial,sans-serif;padding:32px;line-height:1.65;color:#111;max-width:780px;margin:0 auto;}h1{font-size:20px;margin-bottom:6px;}.meta{font-size:12px;color:#666;margin-bottom:20px;border-bottom:1px solid #ddd;padding-bottom:10px;}</style></head><body>" +
+          "<h1>" + esc(titleText || "Theworrie11 Study Note") + "</h1>" +
+          "<div class='meta'>Generated by Theworrie11 • Created by Kush Chauhan</div>" +
+          "<div>" + cleanBody + "</div>" +
+          "<script>window.onload=function(){window.print();};<\/script></body></html>"
+        );
+        win.document.close();
+      }
+
+      if ($("exportChatBtn")) {
+        $("exportChatBtn").addEventListener("click", () => {
+          if ($("morePanel")) $("morePanel").classList.remove("open");
+          const lines = conversationHistory.map((m) =>
+            (m.role === "assistant" ? CONFIG.aiName : CONFIG.creatorName) + ": " + m.content
+          );
+          if (!lines.length) return;
+          const blob = new Blob([lines.join("\n\n---\n\n")], { type: "text/plain;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "Theworrie11-chat.txt";
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+      }
+
       if (voiceToggleBtn) {
         voiceToggleBtn.addEventListener("click", () => {
           voiceEnabled = !voiceEnabled;
           voiceToggleBtn.classList.toggle("on", voiceEnabled);
           voiceToggleBtn.textContent = voiceEnabled ? "🔊 Voice Reply: ON" : "🔇 Voice Reply: OFF";
-          if (!voiceEnabled && window.speechSynthesis) window.speechSynthesis.cancel();
+          if (!voiceEnabled) stopSpeaking();
         });
       }
 
@@ -1019,10 +1204,13 @@
         return voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix)) || null;
       }
 
-      function speakText(rawText) {
-        if (!voiceEnabled || !("speechSynthesis" in window)) return;
+      function speakText(rawText, triggerBtn, onDoneCallback) {
+        if (!voiceEnabled || !("speechSynthesis" in window)) {
+          if (typeof onDoneCallback === "function") onDoneCallback();
+          return;
+        }
         try {
-          window.speechSynthesis.cancel();
+          stopSpeaking();
           const clean = rawText
             .replace(/\[GRAPH_JSON:[\s\S]*?\]/g, "")
             .replace(/\[IMAGE_PROMPT:[\s\S]*?\]/g, "")
@@ -1030,11 +1218,14 @@
             .replace(/[#*`>$_]/g, "")
             .replace(/\s+/g, " ")
             .trim();
-          if (!clean) return;
+          if (!clean) {
+            if (typeof onDoneCallback === "function") onDoneCallback();
+            return;
+          }
 
           const hasGujarati = /[\u0A80-\u0AFF]/.test(clean);
           const hasHindi = /[\u0900-\u097F]/.test(clean);
-          const utter = new SpeechSynthesisUtterance(clean.slice(0, 800));
+          const utter = new SpeechSynthesisUtterance(clean.slice(0, 900));
           const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
 
           if (hasGujarati) {
@@ -1054,11 +1245,95 @@
           }
 
           utter.rate = 1.02;
+          isSpeakingActive = true;
+          if (triggerBtn) {
+            activeSpeakBtn = triggerBtn;
+            triggerBtn.textContent = "⏹ Stop";
+            triggerBtn.classList.add("speaking-now");
+          }
+
+          utter.onend = () => {
+            resetSpeakButtons();
+            if (typeof onDoneCallback === "function") onDoneCallback();
+          };
+          utter.onerror = () => {
+            resetSpeakButtons();
+            if (typeof onDoneCallback === "function") onDoneCallback();
+          };
+
           window.speechSynthesis.speak(utter);
-        } catch (_) {}
+        } catch (_) {
+          resetSpeakButtons();
+          if (typeof onDoneCallback === "function") onDoneCallback();
+        }
       }
 
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let callRecognition = null;
+
+      function startCallListenLoop() {
+        if (!SpeechRec || !callModeActive) return;
+        try {
+          if (callRecognition) {
+            try { callRecognition.abort(); } catch (_) {}
+          }
+          const rec = new SpeechRec();
+          callRecognition = rec;
+          rec.lang = "en-IN";
+          rec.interimResults = false;
+          if (micBtn) micBtn.classList.add("listening");
+
+          rec.onresult = async (event) => {
+            const spoken = event.results?.[0]?.[0]?.transcript?.trim() || "";
+            if (micBtn) micBtn.classList.remove("listening");
+            if (spoken && callModeActive) {
+              await sendMessage(spoken, { fromCallMode: true });
+            } else if (callModeActive) {
+              startCallListenLoop();
+            }
+          };
+
+          rec.onerror = () => {
+            if (micBtn) micBtn.classList.remove("listening");
+            if (callModeActive) {
+              setTimeout(() => { if (callModeActive) startCallListenLoop(); }, 700);
+            }
+          };
+
+          rec.onend = () => {
+            if (micBtn) micBtn.classList.remove("listening");
+          };
+
+          rec.start();
+        } catch (_) {
+          if (micBtn) micBtn.classList.remove("listening");
+        }
+      }
+
+      if (callModeBtn) {
+        callModeBtn.addEventListener("click", () => {
+          if (!SpeechRec) return;
+          callModeActive = !callModeActive;
+          callModeBtn.classList.toggle("call-active", callModeActive);
+          callModeBtn.textContent = callModeActive ? "📞 Call Mode: ON" : "📞 Call Mode: OFF";
+          if (callModeActive) {
+            voiceEnabled = true;
+            if (voiceToggleBtn) {
+              voiceToggleBtn.classList.add("on");
+              voiceToggleBtn.textContent = "🔊 Voice Reply: ON";
+            }
+            startCallListenLoop();
+          } else {
+            stopSpeaking();
+            if (callRecognition) {
+              try { callRecognition.stop(); } catch (_) {}
+              callRecognition = null;
+            }
+            if (micBtn) micBtn.classList.remove("listening");
+          }
+        });
+      }
+
       if (SpeechRec && micBtn && askInput) {
         try {
           const recognition = new SpeechRec();
@@ -1079,7 +1354,7 @@
 
       if ($("newChatBtn")) {
         $("newChatBtn").addEventListener("click", () => {
-          if (window.speechSynthesis) window.speechSynthesis.cancel();
+          stopSpeaking();
           activeThreadId = null;
           conversationHistory = [];
           if (chatStream) { chatStream.innerHTML = ""; chatStream.classList.remove("active"); }
@@ -1147,6 +1422,27 @@
         }
       });
 
+      document.querySelectorAll("[data-starter]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const val = card.dataset.starter || "";
+          if (val.endsWith("!")) {
+            sendMessage(val);
+          } else if (askInput) {
+            askInput.value = val;
+            askInput.focus();
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-quick]").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          if (!askInput) return;
+          const prefix = pill.dataset.quick || "";
+          askInput.value = prefix + askInput.value;
+          askInput.focus();
+        });
+      });
+
       if ($("uploadPhotoPdfBtn") && fileInput) {
         $("uploadPhotoPdfBtn").addEventListener("click", () => {
           if (plusMenu) plusMenu.classList.remove("open");
@@ -1189,6 +1485,18 @@
       }
 
       if ($("removeAttachBtn")) $("removeAttachBtn").addEventListener("click", clearAttachment);
+
+      if ($("quickSolveAttachBtn")) {
+        $("quickSolveAttachBtn").addEventListener("click", () => {
+          sendMessage("Solve this attachment clearly and step by step.");
+        });
+      }
+
+      if ($("quickSummaryAttachBtn")) {
+        $("quickSummaryAttachBtn").addEventListener("click", () => {
+          sendMessage("Summarize the key points of this attachment concisely.");
+        });
+      }
 
       async function extractPdfTextFromDataUrl(dataUrl) {
         if (!window.pdfjsLib) return "";
@@ -1330,10 +1638,10 @@
         return typeof data.output_text === "string" ? data.output_text.trim() : "";
       }
 
-      async function streamSingleGemini(userPrompt, b64, mime, systemGuide, onUpdate) {
+      async function streamSingleGemini(userPrompt, b64, mime, systemGuide) {
         const apiKey = getPrimaryGeminiKey();
         if (!apiKey) {
-          return { text: null, reason: "Koi Gemini API key save nahi hai. Top-right V1.8 ⚙ par click karke key save karein." };
+          return { text: null, reason: "Koi Gemini API key save nahi hai. Top-right V2.1 ⚙ par click karke key save karein." };
         }
 
         const historyText = conversationHistory
@@ -1391,7 +1699,6 @@
 
             const text = extractInteractionText(data);
             if (text) {
-              onUpdate(text, true);
               return { text, reason: "ok" };
             }
 
@@ -1404,7 +1711,7 @@
         return { text: null, reason: lastError };
       }
 
-      async function generateAIResponse(userPrompt, b64, mime, pdfText, onUpdate) {
+      async function generateAIResponse(userPrompt, b64, mime, pdfText, isCallMode) {
         const augmentedPrompt = pdfText
           ? userPrompt + "\n\nExtracted PDF Content:\n" + pdfText
           : userPrompt;
@@ -1412,19 +1719,16 @@
         const systemGuide =
           "You are " + CONFIG.aiName + ", created by " + CONFIG.creatorName + ". " +
           getLanguageRule(userPrompt) + " " +
-          "Give fast, clear, well-structured answers. " +
+          (isCallMode ? "Keep the spoken reply natural, brief, and easy to listen to. " : "Give fast, clear, well-structured answers. ") +
           "If asked for a graph/chart, include one line: [GRAPH_JSON:{\"type\":\"line\",\"title\":\"Chart\",\"labels\":[\"A\",\"B\"],\"values\":[10,20]}] " +
           "If asked for a diagram/image, include: [IMAGE_PROMPT:clean educational diagram of ...]";
 
-        const res = await streamSingleGemini(augmentedPrompt, b64, mime, systemGuide, onUpdate);
+        const res = await streamSingleGemini(augmentedPrompt, b64, mime, systemGuide);
         if (res && res.text) {
-          onUpdate(res.text, true);
           return res.text;
         }
 
-        const errText = "**Error:** " + (res?.reason || "Jawab nahi aa saka.");
-        onUpdate(errText, true);
-        return errText;
+        return "**Error:** " + (res?.reason || "Jawab nahi aa saka.");
       }
 
       function attachExtras(container, rawText, promptUsed) {
@@ -1470,13 +1774,50 @@
         speakBtn.type = "button";
         speakBtn.className = "mini-btn";
         speakBtn.textContent = "🔊 Read Aloud";
-        speakBtn.addEventListener("click", () => speakText(rawText));
+        speakBtn.addEventListener("click", () => {
+          if (isSpeakingActive && activeSpeakBtn === speakBtn) {
+            stopSpeaking();
+          } else {
+            speakText(rawText, speakBtn);
+          }
+        });
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "mini-btn";
+        copyBtn.textContent = "📋 Copy";
+        copyBtn.addEventListener("click", () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(rawText).catch(() => {});
+          }
+          copyBtn.textContent = "✓ Copied";
+          setTimeout(() => { copyBtn.textContent = "📋 Copy"; }, 1200);
+        });
+
+        const pdfBtn = document.createElement("button");
+        pdfBtn.type = "button";
+        pdfBtn.className = "mini-btn";
+        pdfBtn.textContent = "📄 Quick PDF";
+        pdfBtn.addEventListener("click", () => openQuickPdf(promptUsed || "Theworrie11 Note", rawText));
+
+        const regenBtn = document.createElement("button");
+        regenBtn.type = "button";
+        regenBtn.className = "mini-btn";
+        regenBtn.textContent = "🔄 Regenerate";
+        regenBtn.addEventListener("click", () => {
+          if (promptUsed) sendMessage(promptUsed);
+        });
 
         actions.appendChild(speakBtn);
+        actions.appendChild(copyBtn);
+        actions.appendChild(pdfBtn);
+        if (promptUsed) actions.appendChild(regenBtn);
         container.appendChild(actions);
+        return speakBtn;
       }
 
-      async function sendMessage(textInput) {
+      async function sendMessage(textInput, opts = {}) {
+        const fromCall = Boolean(opts.fromCallMode);
         const b64 = attachedBase64;
         const mime = attachedMime;
         const prevUrl = attachedPreviewUrl;
@@ -1507,15 +1848,19 @@
           aiDiv.scrollIntoView({ behavior: "smooth" });
         }
 
-        const finalAnswer = await generateAIResponse(finalPrompt, b64, mime, pdfTxt, (partial, done) => {
-          richBody.innerHTML = renderCleanHtml(partial);
-          if (done) {
-            aiDiv.classList.remove("streaming");
-            if (window.MathJax && window.MathJax.typesetPromise) {
-              window.MathJax.typesetPromise([richBody]).catch(() => {});
-            }
-            attachExtras(aiDiv, partial, finalPrompt);
-            speakText(partial);
+        const finalAnswer = await generateAIResponse(finalPrompt, b64, mime, pdfTxt, fromCall);
+        richBody.innerHTML = renderCleanHtml(finalAnswer);
+        aiDiv.classList.remove("streaming");
+        if (window.MathJax && window.MathJax.typesetPromise) {
+          window.MathJax.typesetPromise([richBody]).catch(() => {});
+        }
+        const msgSpeakBtn = attachExtras(aiDiv, finalAnswer, finalPrompt);
+
+        speakText(finalAnswer, msgSpeakBtn, () => {
+          if (callModeActive) {
+            setTimeout(() => {
+              if (callModeActive) startCallListenLoop();
+            }, 300);
           }
         });
 
