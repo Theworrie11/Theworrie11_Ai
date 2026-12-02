@@ -372,7 +372,7 @@
       gap: 8px;
       flex-wrap: wrap;
       justify-content: center;
-      max-width: 620px;
+      max-width: 640px;
       margin-top: 6px;
     }
 
@@ -888,7 +888,7 @@
           </div>
         </div>
         <button class="version-btn" id="settingsBtn" type="button" title="Gemini API Key Settings">
-          <span id="versionLabel">V2.2</span>
+          <span id="versionLabel">V2.3</span>
           <span style="font-size:1.25rem;">⚙</span>
         </button>
       </div>
@@ -905,7 +905,7 @@
         <div class="hero-title" id="heroBrand">Theworrie11</div>
         <div class="starter-grid">
           <button class="starter-card" type="button" data-starter="Solve this question step by step: ">🪜 Solve Question</button>
-          <button class="starter-card" type="button" data-starter="Make crisp revision notes on: ">📝 Revision Notes</button>
+          <button class="starter-card" type="button" data-starter="Make a quick formula and concept cheat sheet for: ">⚡ Cheat Sheet</button>
           <button class="starter-card" type="button" data-starter="Ask me 1 smart exam question right now and wait for my answer!">🧠 Quick Quiz</button>
           <button class="starter-card" type="button" data-starter="Explain this concept simply with a clear example: ">✨ Explain Simply</button>
         </div>
@@ -940,7 +940,7 @@
         <form class="pill-bar" id="chatForm">
           <button class="icon-btn" id="plusBtn" type="button" title="Attach or Create">+</button>
           <input class="ask-input" id="askInput" type="text" placeholder="Ask Theworrie11...." autocomplete="off" />
-          <button class="icon-btn" id="camBtn" type="button" title="Show Object / Live Camera">📷</button>
+          <button class="icon-btn" id="camBtn" type="button" title="Live Camera / Watch">📷</button>
           <button class="icon-btn" id="micBtn" type="button" title="Speak with Mic">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
@@ -958,13 +958,14 @@
 
   <div class="modal-bg" id="cameraModal">
     <div class="modal">
-      <h3>Show Object / Live Camera</h3>
+      <h3>Live Camera View</h3>
       <video class="cam-video" id="camVideo" autoplay playsinline muted></video>
       <canvas id="camCanvas" style="display:none;"></canvas>
-      <input class="field" id="camPromptInput" type="text" placeholder="What should Theworrie11 check in this view? (optional)" />
+      <input class="field" id="camPromptInput" type="text" placeholder="What should Theworrie11 watch or identify?" />
       <div style="font-size:0.76rem; color:#9e9e9e;" id="camStatusText">Camera pointing at subject...</div>
-      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; margin-top:6px;">
         <button class="mini-btn" id="closeCamBtn" type="button">Close</button>
+        <button class="mini-btn" id="watchLoopBtn" type="button">👁️ Watch Live: OFF</button>
         <button class="primary-btn" id="captureCamBtn" type="button">📸 Capture &amp; Ask</button>
       </div>
     </div>
@@ -1024,6 +1025,8 @@
       let conversationHistory = [];
       let activeThreadId = null;
       let cameraStream = null;
+      let watchInterval = null;
+      let watchBusy = false;
 
       const loadArr = (k) => {
         try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (_) { return []; }
@@ -1062,7 +1065,18 @@
         });
       });
 
+      function stopWatchLoop() {
+        if (watchInterval) {
+          clearInterval(watchInterval);
+          watchInterval = null;
+        }
+        watchBusy = false;
+        const wBtn = $("watchLoopBtn");
+        if (wBtn) wBtn.textContent = "👁️ Watch Live: OFF";
+      }
+
       function stopCameraStream() {
+        stopWatchLoop();
         if (cameraStream) {
           cameraStream.getTracks().forEach((t) => {
             try { t.stop(); } catch (_) {}
@@ -1089,10 +1103,58 @@
             vid.srcObject = cameraStream;
             await vid.play().catch(() => {});
           }
-          if (statusEl) statusEl.textContent = "Camera live — point at what you want to show.";
+          if (statusEl) statusEl.textContent = "Camera live — capture once or turn on Watch Live.";
         } catch (_) {
           if (statusEl) statusEl.textContent = "Camera access denied or unavailable.";
         }
+      }
+
+      function captureCurrentFrameDataUrl() {
+        const vid = $("camVideo");
+        const canvas = $("camCanvas");
+        if (!vid || !canvas || !vid.videoWidth || !vid.videoHeight) return "";
+        const targetW = Math.min(vid.videoWidth, 640);
+        const ratio = targetW / vid.videoWidth;
+        canvas.width = targetW;
+        canvas.height = Math.round(vid.videoHeight * ratio);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+        return canvas.toDataURL("image/jpeg", 0.72);
+      }
+
+      if ($("watchLoopBtn")) {
+        $("watchLoopBtn").addEventListener("click", () => {
+          const wBtn = $("watchLoopBtn");
+          const statusEl = $("camStatusText");
+          if (watchInterval) {
+            stopWatchLoop();
+            if (statusEl) statusEl.textContent = "Watch Live stopped.";
+            return;
+          }
+          if (!cameraStream) return;
+          if (wBtn) wBtn.textContent = "👁️ Watch Live: ON";
+          if (statusEl) statusEl.textContent = "Watching live frames every 3s...";
+          const promptBox = $("camPromptInput");
+          const focusQ = (promptBox && promptBox.value.trim()) ||
+            "Look at this live camera frame and briefly tell me what is visible or changing.";
+
+          watchInterval = setInterval(async () => {
+            if (watchBusy || !cameraStream) return;
+            const frameUrl = captureCurrentFrameDataUrl();
+            if (!frameUrl) return;
+            watchBusy = true;
+            try {
+              attachedBase64 = frameUrl.split(",")[1];
+              attachedMime = "image/jpeg";
+              attachedPreviewUrl = frameUrl;
+              attachedFileName = "live-frame.jpg";
+              attachedPdfText = "";
+              await sendMessage(focusQ, { silentVoice: true });
+            } finally {
+              watchBusy = false;
+            }
+          }, 3000);
+        });
       }
 
       if ($("camBtn")) {
@@ -1108,17 +1170,10 @@
 
       if ($("captureCamBtn")) {
         $("captureCamBtn").addEventListener("click", async () => {
-          const vid = $("camVideo");
-          const canvas = $("camCanvas");
+          const dataUrl = captureCurrentFrameDataUrl();
           const promptBox = $("camPromptInput");
-          if (!vid || !canvas || !vid.videoWidth || !vid.videoHeight) return;
+          if (!dataUrl) return;
 
-          canvas.width = vid.videoWidth;
-          canvas.height = vid.videoHeight;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
-
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
           const b64 = dataUrl.split(",")[1];
           const customQ = promptBox ? promptBox.value.trim() : "";
           if (promptBox) promptBox.value = "";
@@ -1807,7 +1862,7 @@
       async function streamSingleGemini(userPrompt, b64, mime, systemGuide) {
         const apiKey = getPrimaryGeminiKey();
         if (!apiKey) {
-          return { text: null, reason: "Koi Gemini API key save nahi hai. Top-right V2.2 ⚙ par click karke key save karein." };
+          return { text: null, reason: "Koi Gemini API key save nahi hai. Top-right V2.3 ⚙ par click karke key save karein." };
         }
 
         const historyText = conversationHistory
@@ -1990,6 +2045,7 @@
 
       async function sendMessage(textInput, opts = {}) {
         const fromCall = Boolean(opts.fromCallMode);
+        const silentVoice = Boolean(opts.silentVoice);
         const b64 = attachedBase64;
         const mime = attachedMime;
         const prevUrl = attachedPreviewUrl;
@@ -2028,13 +2084,15 @@
         }
         const msgSpeakBtn = attachExtras(aiDiv, finalAnswer, finalPrompt);
 
-        speakText(finalAnswer, msgSpeakBtn, () => {
-          if (callModeActive) {
-            setTimeout(() => {
-              if (callModeActive) startCallListenLoop();
-            }, 300);
-          }
-        });
+        if (!silentVoice) {
+          speakText(finalAnswer, msgSpeakBtn, () => {
+            if (callModeActive) {
+              setTimeout(() => {
+                if (callModeActive) startCallListenLoop();
+              }, 300);
+            }
+          });
+        }
 
         conversationHistory.push({ role: "user", content: finalPrompt });
         conversationHistory.push({ role: "assistant", content: finalAnswer });
