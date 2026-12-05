@@ -19,13 +19,13 @@
   <style>
     :root {
       --bg: #05070a;
-      --sidebar: #0e1218;
-      --pill: #161c24;
-      --pill-hover: #1e2632;
-      --surface: #0c1016;
-      --border: #222b38;
-      --text: #f3f6fa;
-      --muted: #8d99ae;
+      --sidebar: #0d1218;
+      --pill: #151c26;
+      --pill-hover: #1e2836;
+      --surface: #0a0e14;
+      --border: #202937;
+      --text: #f4f7fb;
+      --muted: #8b98ab;
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.14);
       --emerald: #34d399;
@@ -36,7 +36,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.08), transparent 45%), var(--bg);
+      background: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.09), transparent 42%), var(--bg);
       color: var(--text);
       height: 100vh;
       overflow: hidden;
@@ -44,16 +44,16 @@
 
     .app {
       display: grid;
-      grid-template-columns: 270px 1fr;
+      grid-template-columns: 264px 1fr;
       height: 100vh;
-      padding: 12px;
-      gap: 12px;
+      padding: 10px;
+      gap: 10px;
     }
 
     .sidebar {
       background: var(--sidebar);
-      border-radius: 24px;
-      padding: 18px 14px;
+      border-radius: 22px;
+      padding: 16px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -64,15 +64,15 @@
     .brand-row {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 4px 6px 18px;
+      gap: 11px;
+      padding: 4px 6px 16px;
     }
 
     .crest-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #101824, #090d14);
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #111b29, #090e15);
       border: 1px solid rgba(56, 189, 248, 0.35);
       display: flex;
       align-items: center;
@@ -81,7 +81,7 @@
     }
 
     .brand-title {
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: #ffffff;
@@ -91,17 +91,17 @@
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       background: var(--pill);
-      color: #e6edf5;
+      color: #e8eff7;
       border: 1px solid var(--border);
-      padding: 11px 16px;
-      border-radius: 999px;
-      font-size: 0.94rem;
-      font-family: Georgia, "Times New Roman", serif;
+      padding: 10px 15px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: background 0.12s ease, border-color 0.12s ease;
-      margin-bottom: 10px;
+      transition: background 0.1s ease, border-color 0.1s ease;
+      margin-bottom: 8px;
     }
 
     .side-btn:hover {
@@ -112,29 +112,28 @@
     .more-panel {
       display: none;
       flex-direction: column;
-      gap: 6px;
-      background: #090d12;
+      gap: 4px;
+      background: #080c11;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 8px;
-      margin-bottom: 12px;
+      border-radius: 14px;
+      padding: 6px;
+      margin-bottom: 10px;
     }
 
     .more-panel.open { display: flex; }
 
     .more-item {
       background: transparent;
-      color: #cfd8e3;
+      color: #cfd8e4;
       border: none;
       text-align: left;
       padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 0.85rem;
+      border-radius: 9px;
+      font-size: 0.83rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 8px;
-      transition: background 0.12s ease, color 0.12s ease;
     }
 
     .more-item:hover {
@@ -145,12 +144,12 @@
     .recent-wrap {
       flex: 1;
       overflow-y: auto;
-      margin-top: 6px;
+      margin-top: 4px;
       padding-right: 2px;
     }
 
     .recent-heading {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
@@ -162,11 +161,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 4px;
-      border-radius: 12px;
+      border-radius: 10px;
       padding-right: 4px;
     }
 
-    .recent-row:hover { background: #161d27; }
+    .recent-row:hover { background: #151c26; }
     .recent-row.active {
       background: var(--accent-soft);
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -174,9 +173,9 @@
 
     .recent-item {
       flex: 1;
-      font-size: 0.83rem;
-      color: #b8c4d4;
-      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: #b7c3d3;
+      padding: 7px 10px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -210,51 +209,52 @@
     .profile-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       padding: 10px 6px 2px;
-      border-top: 1px solid #1b222d;
+      border-top: 1px solid #19202b;
     }
 
     .avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(52, 211, 153, 0.2));
       border: 1px solid rgba(56, 189, 248, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #ffffff;
       flex-shrink: 0;
     }
 
     .profile-name {
-      font-size: 1.05rem;
-      font-weight: 500;
+      font-size: 0.98rem;
+      font-weight: 600;
       color: #f5f5f5;
     }
 
     .main {
       display: flex;
       flex-direction: column;
-      height: calc(100vh - 24px);
+      height: calc(100vh - 20px);
       position: relative;
       overflow: hidden;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 22px;
     }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px 8px;
+      padding: 9px 14px;
       gap: 8px;
       flex-wrap: wrap;
-      border-bottom: 1px solid #19202a;
+      background: rgba(13, 18, 24, 0.78);
+      border-bottom: 1px solid #18202b;
     }
 
     .top-left {
@@ -271,11 +271,10 @@
       background: var(--pill);
       border: 1px solid var(--border);
       color: #c8d2df;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       cursor: pointer;
-      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
     }
 
     .voice-chip:hover {
@@ -296,6 +295,25 @@
       font-weight: 600;
     }
 
+    .timer-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pill);
+      border: 1px solid var(--border);
+      color: #e6edf5;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .timer-chip.running {
+      border-color: rgba(251, 191, 36, 0.65);
+      color: var(--amber);
+      background: rgba(251, 191, 36, 0.1);
+    }
+
     .think-group {
       display: inline-flex;
       align-items: center;
@@ -310,11 +328,10 @@
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       padding: 4px 9px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.12s ease, color 0.12s ease;
     }
 
     .think-btn:hover { color: #ffffff; }
@@ -328,16 +345,15 @@
     .version-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: var(--pill);
       border: 1px solid var(--border);
       color: #e6edf5;
-      font-size: 0.9rem;
-      font-style: italic;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
-      transition: background 0.12s ease, border-color 0.12s ease;
     }
 
     .version-btn:hover {
@@ -352,33 +368,34 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 14px;
+      gap: 12px;
       padding: 16px;
     }
 
     .hero-crest {
-      width: 112px;
-      height: 112px;
+      width: 92px;
+      height: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.14), transparent 72%);
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.14), rgba(52, 211, 153, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.25);
     }
 
     .hero-title {
-      font-size: 2.3rem;
+      font-size: 2.15rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: #ffffff;
     }
 
     .starter-grid {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(180px, 1fr));
       gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-      max-width: 680px;
+      max-width: 560px;
+      width: 100%;
       margin-top: 6px;
     }
 
@@ -386,11 +403,12 @@
       background: var(--pill);
       border: 1px solid var(--border);
       color: #dce5f0;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      text-align: left;
       cursor: pointer;
-      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      transition: background 0.1s ease, border-color 0.1s ease;
     }
 
     .starter-card:hover {
@@ -403,9 +421,9 @@
       display: none;
       flex: 1;
       overflow-y: auto;
-      padding: 20px 24px 24px;
+      padding: 18px 22px 22px;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
       max-width: 860px;
       width: 100%;
       margin: 0 auto;
@@ -414,40 +432,35 @@
     .chat-stream.active { display: flex; }
 
     .msg {
-      border-radius: 18px;
-      padding: 14px 18px;
-      font-size: 0.95rem;
-      line-height: 1.65;
-      transition: border-color 0.12s ease;
+      border-radius: 16px;
+      padding: 13px 17px;
+      font-size: 0.94rem;
+      line-height: 1.62;
     }
 
     .msg.user {
       align-self: flex-end;
-      max-width: 78%;
-      background: linear-gradient(145deg, #1b2636, #141c28);
+      max-width: 76%;
+      background: linear-gradient(145deg, #1b2838, #131c28);
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: #ffffff;
     }
 
     .msg.user img {
       display: block;
-      max-width: 240px;
-      max-height: 180px;
-      border-radius: 12px;
+      max-width: 230px;
+      max-height: 170px;
+      border-radius: 10px;
       margin-bottom: 8px;
     }
 
     .msg.ai {
       align-self: flex-start;
       width: 100%;
-      background: #0f141c;
+      background: #0e131b;
       border: 1px solid var(--border);
       color: #f0f4f8;
     }
-
-    .msg.ai:hover { border-color: #303d50; }
-
-    .msg.ai.streaming { border-color: rgba(56, 189, 248, 0.5); }
 
     .thinking-dots {
       display: inline-flex;
@@ -462,37 +475,36 @@
       border-radius: 50%;
       background: var(--accent);
       display: inline-block;
-      animation: waveDot 1s infinite ease-in-out;
+      animation: waveDot 0.9s infinite ease-in-out;
     }
 
     .thinking-dots span:nth-child(2) {
       background: var(--emerald);
-      animation-delay: 0.16s;
+      animation-delay: 0.14s;
     }
 
     .thinking-dots span:nth-child(3) {
       background: var(--amber);
-      animation-delay: 0.32s;
+      animation-delay: 0.28s;
     }
 
     .msg-actions {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid #1b222d;
+      margin-top: 11px;
+      padding-top: 9px;
+      border-top: 1px solid #19212c;
     }
 
     .mini-btn {
       background: var(--pill);
       color: #d2dce8;
       border: 1px solid var(--border);
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       cursor: pointer;
-      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
     }
 
     .mini-btn:hover {
@@ -508,11 +520,11 @@
       font-weight: 600;
     }
 
-    .rich h1, .rich h2, .rich h3 { margin: 10px 0 6px; color: #ffffff; }
-    .rich p { margin: 6px 0; }
-    .rich ul, .rich ol { margin: 6px 0 10px 22px; }
-    .rich li { margin: 4px 0; }
-    .rich hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+    .rich h1, .rich h2, .rich h3 { margin: 9px 0 5px; color: #ffffff; }
+    .rich p { margin: 5px 0; }
+    .rich ul, .rich ol { margin: 5px 0 9px 20px; }
+    .rich li { margin: 3px 0; }
+    .rich hr { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
     .rich code {
       background: #161f2c;
       border: 1px solid #293648;
@@ -521,12 +533,32 @@
       border-radius: 6px;
       font-size: 0.88em;
     }
+    .code-wrap {
+      position: relative;
+      margin: 9px 0;
+    }
+    .copy-code-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #172130;
+      color: #dce5f0;
+      border: 1px solid #2b3a4f;
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .copy-code-btn:hover {
+      border-color: var(--accent);
+      color: #ffffff;
+    }
     .rich pre {
-      background: #090d13;
-      border: 1px solid #243040;
+      background: #080c12;
+      border: 1px solid #233041;
       border-radius: 12px;
       padding: 12px;
-      margin: 10px 0;
+      padding-top: 32px;
       overflow-x: auto;
     }
     .rich pre code {
@@ -537,19 +569,19 @@
     }
 
     .chart-box {
-      margin-top: 12px;
-      background: #0d1219;
+      margin-top: 10px;
+      background: #0c1118;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      max-width: 580px;
+      border-radius: 12px;
+      padding: 12px;
+      max-width: 560px;
     }
 
     .gen-img {
-      margin-top: 12px;
-      max-width: 420px;
+      margin-top: 10px;
+      max-width: 400px;
       width: 100%;
-      border-radius: 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       display: block;
     }
@@ -558,7 +590,7 @@
       max-width: 860px;
       width: 100%;
       margin: 0 auto;
-      padding: 8px 16px 8px;
+      padding: 8px 14px 8px;
       position: relative;
     }
 
@@ -566,7 +598,7 @@
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .quick-pill {
@@ -575,9 +607,8 @@
       border: 1px solid var(--border);
       padding: 4px 11px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       cursor: pointer;
-      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
     }
 
     .quick-pill:hover {
@@ -593,34 +624,34 @@
       flex-wrap: wrap;
       background: var(--pill);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 8px 12px;
-      border-radius: 14px;
-      margin-bottom: 8px;
-      font-size: 0.82rem;
+      padding: 7px 12px;
+      border-radius: 12px;
+      margin-bottom: 7px;
+      font-size: 0.8rem;
       color: #dce5f0;
     }
 
     .attach-bar.show { display: flex; }
 
     .attach-bar img {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      border-radius: 7px;
       object-fit: cover;
     }
 
     .plus-menu {
       display: none;
       position: absolute;
-      bottom: 84px;
-      left: 18px;
-      background: #111720;
+      bottom: 82px;
+      left: 16px;
+      background: #101620;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 8px;
-      min-width: 245px;
+      border-radius: 15px;
+      padding: 7px;
+      min-width: 235px;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       z-index: 30;
     }
 
@@ -631,13 +662,13 @@
       border: none;
       color: #e6edf5;
       text-align: left;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 0.86rem;
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 0.84rem;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .plus-item:hover { background: var(--accent-soft); }
@@ -645,12 +676,11 @@
     .pill-bar {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background: var(--pill);
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 10px 16px;
-      transition: border-color 0.12s ease;
+      border-radius: 18px;
+      padding: 9px 14px;
     }
 
     .pill-bar:focus-within { border-color: var(--accent); }
@@ -659,7 +689,7 @@
       background: transparent;
       border: none;
       color: #ffffff;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       line-height: 1;
       cursor: pointer;
       display: flex;
@@ -667,8 +697,7 @@
       justify-content: center;
       width: 32px;
       height: 32px;
-      border-radius: 50%;
-      transition: background 0.12s ease;
+      border-radius: 10px;
     }
 
     .icon-btn:hover { background: var(--pill-hover); }
@@ -684,8 +713,7 @@
       border: none;
       outline: none;
       color: #ffffff;
-      font-size: 0.96rem;
-      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.95rem;
       min-width: 0;
     }
 
@@ -693,16 +721,16 @@
 
     .disclaimer {
       text-align: center;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
-      margin-top: 8px;
+      margin-top: 7px;
     }
 
     .modal-bg {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.76);
       align-items: center;
       justify-content: center;
       z-index: 60;
@@ -712,11 +740,11 @@
     .modal-bg.open { display: flex; }
 
     .modal {
-      background: #101620;
+      background: #0f151e;
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      max-width: 540px;
+      border-radius: 18px;
+      padding: 18px;
+      max-width: 530px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
@@ -727,8 +755,8 @@
 
     .cam-video {
       width: 100%;
-      max-height: 280px;
-      border-radius: 14px;
+      max-height: 270px;
+      border-radius: 12px;
       background: #070a0f;
       border: 1px solid var(--border);
       object-fit: cover;
@@ -744,7 +772,7 @@
 
     .field {
       width: 100%;
-      background: #090d13;
+      background: #080c12;
       color: #ffffff;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -759,23 +787,22 @@
       background: var(--accent);
       color: #041018;
       border: none;
-      padding: 9px 16px;
+      padding: 8px 16px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       cursor: pointer;
     }
 
     .spiral-thumbs {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
       gap: 8px;
       margin-top: 4px;
     }
 
     .spiral-thumb {
-      position: relative;
-      background: #090d13;
+      background: #080c12;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 4px;
@@ -786,7 +813,7 @@
 
     .spiral-thumb img {
       width: 100%;
-      height: 76px;
+      height: 74px;
       object-fit: cover;
       border-radius: 7px;
       display: block;
@@ -805,7 +832,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #0a0e14;
+      background: #090d13;
       border: 1px solid var(--border);
       padding: 8px 12px;
       border-radius: 10px;
@@ -820,10 +847,11 @@
     @media (max-width: 820px) {
       body { height: auto; overflow: auto; }
       .app { grid-template-columns: 1fr; height: auto; min-height: 100vh; padding: 8px; }
-      .sidebar { border-radius: 18px; padding: 12px; }
+      .sidebar { border-radius: 16px; padding: 12px; }
       .recent-wrap { display: none; }
-      .main { height: auto; min-height: calc(100vh - 190px); border-radius: 18px; }
-      .hero-title { font-size: 1.8rem; }
+      .main { height: auto; min-height: calc(100vh - 180px); border-radius: 16px; }
+      .hero-title { font-size: 1.75rem; }
+      .starter-grid { grid-template-columns: 1fr; }
       .msg.user { max-width: 92%; }
     }
   </style>
@@ -834,7 +862,7 @@
       <div>
         <div class="brand-row">
           <div class="crest-badge">
-            <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+            <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
               <path d="M12 14L32 8L52 14V34C52 46 32 56 32 56C32 56 12 46 12 34V14Z" stroke="#38bdf8" stroke-width="3.5"/>
               <path d="M18 24L25 42L32 28L39 42L46 24" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
               <text x="32" y="22" text-anchor="middle" fill="#34d399" font-size="11" font-weight="800" font-family="sans-serif">11</text>
@@ -881,6 +909,8 @@
         <div class="top-left">
           <button class="voice-chip on" id="voiceToggleBtn" type="button">🔊 Voice Reply: ON</button>
           <button class="voice-chip" id="callModeBtn" type="button">📞 Call Mode: OFF</button>
+          <button class="timer-chip" id="focusTimerBtn" type="button" title="Click to toggle Focus Timer">⏱ 25:00</button>
+          <button class="mini-btn" id="timerPresetBtn" type="button" title="Switch 25m / 50m">50m</button>
           <div class="think-group" title="Thinking Depth">
             <button class="think-btn" type="button" data-think="low">Low</button>
             <button class="think-btn active" type="button" data-think="medium">Medium</button>
@@ -888,14 +918,14 @@
           </div>
         </div>
         <button class="version-btn" id="settingsBtn" type="button" title="Settings">
-          <span id="versionLabel">V2.5</span>
-          <span style="font-size:1.2rem;">⚙</span>
+          <span id="versionLabel">V2.6</span>
+          <span>⚙</span>
         </button>
       </div>
 
       <div class="center-hero" id="centerHero">
         <div class="hero-crest">
-          <svg width="96" height="96" viewBox="0 0 64 64" fill="none">
+          <svg width="70" height="70" viewBox="0 0 64 64" fill="none">
             <path d="M10 13L32 7L54 13V34C54 47 32 58 32 58C32 58 10 47 10 34V13Z" stroke="#38bdf8" stroke-width="3.2"/>
             <path d="M16 17L32 12L48 17V33C48 43 32 52 32 52C32 52 16 43 16 33V17Z" stroke="#34d399" stroke-width="1.6"/>
             <path d="M17 24L25 43L32 28L39 43L47 24" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -941,10 +971,10 @@
 
         <form class="pill-bar" id="chatForm">
           <button class="icon-btn" id="plusBtn" type="button" title="Attach or Create">+</button>
-          <input class="ask-input" id="askInput" type="text" placeholder="Ask Theworrie11 anything — study, code, notes..." autocomplete="off" />
+          <input class="ask-input" id="askInput" type="text" placeholder="Ask Theworrie11 anything..." autocomplete="off" />
           <button class="icon-btn" id="camBtn" type="button" title="Take Photo with Camera">📷</button>
           <button class="icon-btn" id="micBtn" type="button" title="Speak with Mic">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
               <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
               <line x1="12" y1="19" x2="12" y2="22"/>
@@ -1047,6 +1077,10 @@
       let cameraStream = null;
       let spiralPhotos = [];
 
+      let timerSeconds = 25 * 60;
+      let timerInterval = null;
+      let timerPresetMinutes = 25;
+
       const loadArr = (k) => {
         try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (_) { return []; }
       };
@@ -1056,6 +1090,51 @@
 
       function getPrimaryGeminiKey() {
         return (localStorage.getItem("tw11_g1") || localStorage.getItem("tw11_key_1") || "").trim();
+      }
+
+      function updateTimerUI() {
+        const tBtn = $("focusTimerBtn");
+        if (!tBtn) return;
+        const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+        const s = String(timerSeconds % 60).padStart(2, "0");
+        tBtn.textContent = (timerInterval ? "⏸ " : "⏱ ") + m + ":" + s;
+        tBtn.classList.toggle("running", Boolean(timerInterval));
+      }
+
+      if ($("focusTimerBtn")) {
+        $("focusTimerBtn").addEventListener("click", () => {
+          if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            updateTimerUI();
+            return;
+          }
+          if (timerSeconds <= 0) timerSeconds = timerPresetMinutes * 60;
+          timerInterval = setInterval(() => {
+            if (timerSeconds > 0) {
+              timerSeconds -= 1;
+              updateTimerUI();
+            } else {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              updateTimerUI();
+            }
+          }, 1000);
+          updateTimerUI();
+        });
+      }
+
+      if ($("timerPresetBtn")) {
+        $("timerPresetBtn").addEventListener("click", () => {
+          if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+          }
+          timerPresetMinutes = timerPresetMinutes === 25 ? 50 : 25;
+          timerSeconds = timerPresetMinutes * 60;
+          $("timerPresetBtn").textContent = timerPresetMinutes === 25 ? "50m" : "25m";
+          updateTimerUI();
+        });
       }
 
       const settingsModal = $("settingsModal");
@@ -1218,9 +1297,7 @@
         return canvas.toDataURL("image/jpeg", 0.85);
       }
 
-      if ($("camBtn")) {
-        $("camBtn").addEventListener("click", openCameraView);
-      }
+      if ($("camBtn")) $("camBtn").addEventListener("click", openCameraView);
 
       if ($("closeCamBtn")) {
         $("closeCamBtn").addEventListener("click", () => {
@@ -1248,9 +1325,7 @@
           attachedFileName = "camera-photo.jpg";
           attachedPdfText = "";
 
-          await sendMessage(
-            customQ || "Identify and explain what is in this photo clearly."
-          );
+          await sendMessage(customQ || "Identify and explain what is in this photo clearly.");
         });
       }
 
@@ -1280,6 +1355,20 @@
 
       function saveThreads(list) {
         saveArr("tw11_threads", list.slice(0, 25));
+      }
+
+      function bindCopyButtons(container) {
+        container.querySelectorAll(".copy-code-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const codeEl = btn.parentElement ? btn.parentElement.querySelector("pre code") : null;
+            if (!codeEl) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(codeEl.textContent || "").catch(() => {});
+            }
+            btn.textContent = "Copied";
+            setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+          });
+        });
       }
 
       function appendUserBubble(text, prevUrl, fName) {
@@ -1312,7 +1401,8 @@
         richBody.className = "rich";
         richBody.innerHTML = renderCleanHtml(rawText || "");
         aiDiv.appendChild(richBody);
-        if (window.MathJax && window.MathJax.typesetPromise) {
+        bindCopyButtons(richBody);
+        if (window.MathJax && window.MathJax.typesetPromise && /\$|\\\(/.test(rawText || "")) {
           window.MathJax.typesetPromise([richBody]).catch(() => {});
         }
         attachExtras(aiDiv, rawText || "", promptUsed || "");
@@ -1507,7 +1597,7 @@
             if (enV) utter.voice = enV;
           }
 
-          utter.rate = 1.02;
+          utter.rate = 1.05;
           isSpeakingActive = true;
           if (triggerBtn) {
             activeSpeakBtn = triggerBtn;
@@ -1770,13 +1860,13 @@
         for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
         const pdf = await window.pdfjsLib.getDocument({ data: bytes }).promise;
         let text = "";
-        const maxPages = Math.min(pdf.numPages, 15);
+        const maxPages = Math.min(pdf.numPages, 10);
         for (let p = 1; p <= maxPages; p++) {
           const page = await pdf.getPage(p);
           const content = await page.getTextContent();
           text += "\n--- Page " + p + " ---\n" + content.items.map((it) => it.str).join(" ");
         }
-        return text.trim().slice(0, 16000);
+        return text.trim().slice(0, 10000);
       }
 
       if (fileInput) {
@@ -1867,7 +1957,7 @@
         codeBlocks.forEach((cb, i) => {
           html = html.replace(
             "%%CODEBLOCK" + i + "%%",
-            "<pre><code>" + esc(cb.body) + "</code></pre>"
+            "<div class='code-wrap'><button class='copy-code-btn' type='button'>Copy</button><pre><code>" + esc(cb.body) + "</code></pre></div>"
           );
         });
         mathStore.forEach((m, i) => { html = html.replace("%%MATH" + i + "%%", m); });
@@ -1876,25 +1966,19 @@
 
       function getLanguageRule(userPrompt) {
         if (/gujarati|gujrati|ગુજરાતી/i.test(userPrompt) || /[\u0A80-\u0AFF]/.test(userPrompt)) {
-          return "Respond strictly in clear, natural Gujarati script (ગુજરાતી).";
+          return "Reply in Gujarati (ગુજરાતી).";
         }
         if (/hindi|हिंदी/i.test(userPrompt) || /[\u0900-\u097F]/.test(userPrompt)) {
-          return "Respond strictly in clear, natural Hindi script (हिंदी).";
+          return "Reply in Hindi (हिंदी).";
         }
-        return "Respond clearly in the user's language.";
+        return "Reply clearly in the user's language.";
       }
 
       function getThinkingInstruction(level, isCallMode) {
-        if (isCallMode) {
-          return "Keep the spoken reply natural, conversational, and easy to listen to.";
-        }
-        if (level === "low") {
-          return "Thinking depth: LOW. Give a direct, brief, crisp answer without fluff.";
-        }
-        if (level === "high") {
-          return "Thinking depth: HIGH. Provide a thorough, detailed, well-structured explanation with clear reasoning, step-by-step points, and helpful examples.";
-        }
-        return "Thinking depth: MEDIUM. Give a clear, balanced answer with helpful structure.";
+        if (isCallMode) return "Keep reply short and spoken-friendly.";
+        if (level === "low") return "Direct and brief.";
+        if (level === "high") return "Clear and thorough with key steps.";
+        return "Clear and concise.";
       }
 
       function shouldAllowDiagramTag(userPrompt) {
@@ -1936,19 +2020,13 @@
       async function streamSingleGemini(userPrompt, b64, mime, systemGuide) {
         const apiKey = getPrimaryGeminiKey();
         if (!apiKey) {
-          return { text: null, reason: "Password save nahi hai. Top-right V2.5 ⚙ par click karke password save karein." };
+          return { text: null, reason: "Password save nahi hai. Top-right V2.6 ⚙ par click karke password save karein." };
         }
-
-        const historyText = conversationHistory
-          .slice(-4)
-          .map((m) => `${m.role === "assistant" ? "Assistant" : "User"}: ${m.content}`)
-          .join("\n");
 
         const promptWithContext = [
           systemGuide,
-          historyText ? `Recent Chat:\n${historyText}` : "",
-          `User Request: ${userPrompt || "Answer clearly and accurately."}`
-        ].filter(Boolean).join("\n\n");
+          `Request: ${userPrompt || "Answer clearly."}`
+        ].join("\n\n");
 
         let inputPayload = promptWithContext;
         if (b64 && mime) {
@@ -1965,73 +2043,63 @@
           ];
         }
 
-        const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
-        let lastError = "";
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 20000);
 
-        for (const model of models) {
-          try {
-            const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "x-goog-api-key": apiKey
-              },
-              body: JSON.stringify({
-                model,
-                input: inputPayload,
-                store: false
-              })
-            });
+        try {
+          const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": apiKey
+            },
+            body: JSON.stringify({
+              model: "gemini-3.5-flash-lite",
+              input: inputPayload,
+              store: false
+            }),
+            signal: controller.signal
+          });
+          clearTimeout(timeoutId);
 
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok) {
-              lastError = data?.error?.message || `HTTP ${res.status}`;
-              if (res.status === 429 || res.status === 503 || /high demand|overloaded|capacity/i.test(lastError)) {
-                continue;
-              }
-              return { text: null, reason: lastError };
-            }
-
-            const text = extractInteractionText(data);
-            if (text) {
-              return { text, reason: "ok" };
-            }
-
-            lastError = data?.error?.message || "Interactions API ne empty response bheja.";
-          } catch (_) {
-            lastError = "Network error — internet ya browser extension check karein.";
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            return { text: null, reason: data?.error?.message || `HTTP ${res.status}` };
           }
-        }
 
-        return { text: null, reason: lastError };
+          const text = extractInteractionText(data);
+          if (text) return { text, reason: "ok" };
+          return { text: null, reason: data?.error?.message || "Empty response." };
+        } catch (err) {
+          clearTimeout(timeoutId);
+          if (err && err.name === "AbortError") {
+            return { text: null, reason: "Request timed out — try again." };
+          }
+          return { text: null, reason: "Network error — check connection." };
+        }
       }
 
       async function generateAIResponse(userPrompt, b64, mime, pdfText, isCallMode) {
         const augmentedPrompt = pdfText
-          ? userPrompt + "\n\nExtracted PDF Content:\n" + pdfText
+          ? userPrompt + "\n\nPDF Text:\n" + pdfText
           : userPrompt;
 
         const canDiagram = shouldAllowDiagramTag(userPrompt);
         allowArtGeneration = false;
 
         const systemGuide =
-          "You are " + CONFIG.aiName + ". When asked about your introduction or creators, state that you are created by " +
-          CONFIG.creatorName + " with help and support from " + CONFIG.supporters + ". " +
-          "Do not greet or address the user by name at the start of normal responses. " +
+          "You are " + CONFIG.aiName + ". Created by " + CONFIG.creatorName +
+          " with help and support from " + CONFIG.supporters + ". " +
+          "Never start normal replies with the user's name. " +
           getLanguageRule(userPrompt) + " " +
           getThinkingInstruction(thinkingLevel, isCallMode) + " " +
-          "Do not generate fake or random images for real people or factual queries. " +
-          "If asked for a graph/chart, include one line: [GRAPH_JSON:{\"type\":\"line\",\"title\":\"Chart\",\"labels\":[\"A\",\"B\"],\"values\":[10,20]}] " +
           (canDiagram
-            ? "If explicitly asked for a diagram or illustration, include one line: [IMAGE_PROMPT:clean educational diagram of ...]"
+            ? "If asked for a diagram, include one line: [IMAGE_PROMPT:clean diagram of ...]"
             : "Do not include [IMAGE_PROMPT:...] tags.");
 
         const res = await streamSingleGemini(augmentedPrompt, b64, mime, systemGuide);
-        if (res && res.text) {
-          return res.text;
-        }
-
-        return "**Error:** " + (res?.reason || "Jawab nahi aa saka.");
+        if (res && res.text) return res.text;
+        return "**Error:** " + (res?.reason || "No response.");
       }
 
       function attachExtras(container, rawText, promptUsed) {
@@ -2140,8 +2208,7 @@
         aiDiv.className = "msg ai streaming";
         const richBody = document.createElement("div");
         richBody.className = "rich";
-        richBody.innerHTML =
-          '<div class="thinking-dots"><span></span><span></span><span></span></div>';
+        richBody.innerHTML = '<div class="thinking-dots"><span></span><span></span><span></span></div>';
         aiDiv.appendChild(richBody);
         if (chatStream) {
           chatStream.appendChild(aiDiv);
@@ -2151,7 +2218,8 @@
         const finalAnswer = await generateAIResponse(finalPrompt, b64, mime, pdfTxt, fromCall);
         richBody.innerHTML = renderCleanHtml(finalAnswer);
         aiDiv.classList.remove("streaming");
-        if (window.MathJax && window.MathJax.typesetPromise) {
+        bindCopyButtons(richBody);
+        if (window.MathJax && window.MathJax.typesetPromise && /\$|\\\(/.test(finalAnswer)) {
           window.MathJax.typesetPromise([richBody]).catch(() => {});
         }
         const msgSpeakBtn = attachExtras(aiDiv, finalAnswer, finalPrompt);
@@ -2221,7 +2289,7 @@
                 '<input class="field" id="cA" placeholder="Answer..." style="margin-bottom:8px;" />' +
                 '<button class="primary-btn" id="cAdd" type="button" style="margin-bottom:10px;">Save Card</button>' +
                 '<div class="tool-list">' +
-                items.map((c, i) => '<div class="tool-row"><div><strong>Q:</strong> ' + c.q + '<br><span style="color:#8d99ae"><strong>A:</strong> ' + c.a + '</span></div><button class="mini-btn" data-i="' + i + '" type="button">Del</button></div>').join("") +
+                items.map((c, i) => '<div class="tool-row"><div><strong>Q:</strong> ' + c.q + '<br><span style="color:#8b98ab"><strong>A:</strong> ' + c.a + '</span></div><button class="mini-btn" data-i="' + i + '" type="button">Del</button></div>').join("") +
                 "</div>";
               toolBody.querySelector("#cAdd").addEventListener("click", () => {
                 const q = toolBody.querySelector("#cQ").value.trim(), a = toolBody.querySelector("#cA").value.trim();
