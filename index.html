@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Theworrie11</title>
+  <title>Theworrie11 — Kameshwar Vidhyamandir Science Fair 2026-2027</title>
   <script>
     window.MathJax = {
       tex: {
@@ -18,25 +18,29 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
-      --bg: #05070a;
-      --sidebar: #0d1218;
-      --pill: #151c26;
-      --pill-hover: #1e2836;
-      --surface: #0a0e14;
-      --border: #202937;
-      --text: #f4f7fb;
-      --muted: #8b98ab;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
+      --bg: #030406;
+      --bubble-sidebar: rgba(14, 16, 20, 0.62);
+      --bubble-surface: rgba(10, 12, 16, 0.58);
+      --bubble-card: rgba(24, 27, 34, 0.56);
+      --bubble-hover: rgba(42, 47, 58, 0.72);
+      --bubble-border: rgba(255, 255, 255, 0.13);
+      --bubble-border-bright: rgba(255, 255, 255, 0.34);
+      --text: #f7f8fa;
+      --muted: #9aa2b1;
+      --silver: #e5e7eb;
+      --silver-soft: rgba(255, 255, 255, 0.12);
       --emerald: #34d399;
-      --amber: #fbbf24;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.09), transparent 42%), var(--bg);
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.07), transparent 36%),
+        radial-gradient(circle at 82% 20%, rgba(212, 212, 216, 0.05), transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(255, 255, 255, 0.04), transparent 45%),
+        var(--bg);
       color: var(--text);
       height: 100vh;
       overflow: hidden;
@@ -44,47 +48,66 @@
 
     .app {
       display: grid;
-      grid-template-columns: 264px 1fr;
+      grid-template-columns: 268px 1fr;
       height: 100vh;
-      padding: 10px;
-      gap: 10px;
+      padding: 12px;
+      gap: 12px;
     }
 
     .sidebar {
-      background: var(--sidebar);
-      border-radius: 22px;
+      background: var(--bubble-sidebar);
+      backdrop-filter: blur(24px) saturate(135%);
+      -webkit-backdrop-filter: blur(24px) saturate(135%);
+      border-radius: 28px;
       padding: 16px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
-      border: 1px solid var(--border);
+      border: 1px solid var(--bubble-border);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .brand-row {
       display: flex;
       align-items: center;
       gap: 11px;
-      padding: 4px 6px 16px;
+      padding: 4px 6px 12px;
     }
 
     .crest-badge {
       width: 42px;
       height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, #111b29, #090e15);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.18), rgba(10, 12, 16, 0.85));
+      border: 1px solid var(--bubble-border-bright);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25);
     }
 
     .brand-title {
-      font-size: 1.28rem;
+      font-size: 1.22rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: #ffffff;
+    }
+
+    .event-glass-tag {
+      font-size: 0.72rem;
+      color: #e5e7eb;
+      background: var(--bubble-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--bubble-border);
+      border-radius: 999px;
+      padding: 7px 12px;
+      margin-bottom: 10px;
+      line-height: 1.3;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     .side-btn {
@@ -92,44 +115,50 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: var(--pill);
-      color: #e8eff7;
-      border: 1px solid var(--border);
-      padding: 10px 15px;
-      border-radius: 14px;
-      font-size: 0.9rem;
+      background: var(--bubble-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #f4f4f5;
+      border: 1px solid var(--bubble-border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
       font-weight: 500;
       cursor: pointer;
-      transition: background 0.1s ease, border-color 0.1s ease;
+      transition: background 0.12s ease, border-color 0.12s ease;
       margin-bottom: 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     .side-btn:hover {
-      background: var(--pill-hover);
-      border-color: rgba(56, 189, 248, 0.45);
+      background: var(--bubble-hover);
+      border-color: var(--bubble-border-bright);
     }
 
     .more-panel {
       display: none;
       flex-direction: column;
       gap: 4px;
-      background: #080c11;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px;
+      background: rgba(12, 14, 18, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--bubble-border);
+      border-radius: 20px;
+      padding: 7px;
       margin-bottom: 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     .more-panel.open { display: flex; }
 
     .more-item {
       background: transparent;
-      color: #cfd8e4;
+      color: #e4e4e7;
       border: none;
       text-align: left;
-      padding: 8px 10px;
-      border-radius: 9px;
-      font-size: 0.83rem;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -137,7 +166,7 @@
     }
 
     .more-item:hover {
-      background: var(--accent-soft);
+      background: var(--silver-soft);
       color: #ffffff;
     }
 
@@ -161,21 +190,21 @@
       align-items: center;
       justify-content: space-between;
       gap: 4px;
-      border-radius: 10px;
-      padding-right: 4px;
+      border-radius: 999px;
+      padding-right: 6px;
     }
 
-    .recent-row:hover { background: #151c26; }
+    .recent-row:hover { background: var(--bubble-card); }
     .recent-row.active {
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: var(--bubble-hover);
+      border: 1px solid var(--bubble-border-bright);
     }
 
     .recent-item {
       flex: 1;
       font-size: 0.82rem;
-      color: #b7c3d3;
-      padding: 7px 10px;
+      color: #c7cdd8;
+      padding: 7px 12px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -199,68 +228,73 @@
       border: none;
       color: var(--muted);
       font-size: 0.75rem;
-      padding: 4px 5px;
-      border-radius: 6px;
+      padding: 4px 6px;
+      border-radius: 999px;
       cursor: pointer;
     }
 
-    .rec-act-btn:hover { background: #263140; color: #ffffff; }
+    .rec-act-btn:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
 
     .profile-row {
       display: flex;
       align-items: center;
       gap: 11px;
       padding: 10px 6px 2px;
-      border-top: 1px solid #19202b;
+      border-top: 1px solid var(--bubble-border);
     }
 
     .avatar {
       width: 38px;
       height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(52, 211, 153, 0.2));
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.24), rgba(20, 23, 30, 0.85));
+      border: 1px solid var(--bubble-border-bright);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: #ffffff;
       flex-shrink: 0;
     }
 
     .profile-name {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 600;
-      color: #f5f5f5;
+      color: #ffffff;
     }
 
     .main {
       display: flex;
       flex-direction: column;
-      height: calc(100vh - 20px);
+      height: calc(100vh - 24px);
       position: relative;
       overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
+      background: var(--bubble-surface);
+      backdrop-filter: blur(26px) saturate(140%);
+      -webkit-backdrop-filter: blur(26px) saturate(140%);
+      border: 1px solid var(--bubble-border);
+      border-radius: 28px;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 14px;
+      padding: 10px 14px;
       gap: 8px;
       flex-wrap: wrap;
-      background: rgba(13, 18, 24, 0.78);
-      border-bottom: 1px solid #18202b;
+      background: rgba(14, 16, 22, 0.52);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--bubble-border);
     }
 
     .top-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
@@ -268,60 +302,69 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--pill);
-      border: 1px solid var(--border);
-      color: #c8d2df;
-      padding: 5px 11px;
+      background: var(--bubble-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--bubble-border);
+      color: #e4e4e7;
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 0.76rem;
       cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     .voice-chip:hover {
-      border-color: var(--accent);
+      background: var(--bubble-hover);
+      border-color: var(--bubble-border-bright);
       color: #ffffff;
     }
 
     .voice-chip.on {
-      border-color: rgba(52, 211, 153, 0.55);
-      color: var(--emerald);
-      background: rgba(52, 211, 153, 0.09);
+      border-color: rgba(255, 255, 255, 0.36);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
     }
 
     .voice-chip.call-active {
-      background: var(--accent);
-      color: #041018;
-      border-color: var(--accent);
+      background: #ffffff;
+      color: #050608;
+      border-color: #ffffff;
       font-weight: 600;
     }
 
-    .timer-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--pill);
-      border: 1px solid var(--border);
-      color: #e6edf5;
-      padding: 5px 11px;
+    .lang-select {
+      background: var(--bubble-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--bubble-border);
+      color: #f4f4f5;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.76rem;
+      outline: none;
       cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
-    .timer-chip.running {
-      border-color: rgba(251, 191, 36, 0.65);
-      color: var(--amber);
-      background: rgba(251, 191, 36, 0.1);
+    .lang-select option {
+      background: #0c0e13;
+      color: #ffffff;
     }
+
+    .lang-select:focus { border-color: var(--bubble-border-bright); }
 
     .think-group {
       display: inline-flex;
       align-items: center;
-      background: var(--pill);
-      border: 1px solid var(--border);
+      background: var(--bubble-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--bubble-border);
       border-radius: 999px;
       padding: 2px;
       gap: 2px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     .think-btn {
@@ -329,7 +372,7 @@
       border: none;
       color: var(--muted);
       font-size: 0.72rem;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -337,8 +380,8 @@
     .think-btn:hover { color: #ffffff; }
 
     .think-btn.active {
-      background: var(--accent);
-      color: #041018;
+      background: #ffffff;
+      color: #050608;
       font-weight: 600;
     }
 
@@ -346,19 +389,22 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: var(--pill);
-      border: 1px solid var(--border);
-      color: #e6edf5;
-      font-size: 0.85rem;
+      background: var(--bubble-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--bubble-border);
+      color: #f4f4f5;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      padding: 5px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     .version-btn:hover {
-      background: var(--pill-hover);
-      border-color: var(--accent);
+      background: var(--bubble-hover);
+      border-color: var(--bubble-border-bright);
     }
 
     .center-hero {
@@ -368,7 +414,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 12px;
+      gap: 11px;
       padding: 16px;
     }
 
@@ -378,42 +424,60 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 26px;
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.14), rgba(52, 211, 153, 0.08));
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.18), rgba(16, 19, 25, 0.75));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--bubble-border-bright);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.28);
     }
 
     .hero-title {
-      font-size: 2.15rem;
+      font-size: 2.1rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: #ffffff;
     }
 
+    .hero-sub {
+      font-size: 0.84rem;
+      color: #e4e4e7;
+      background: var(--bubble-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--bubble-border);
+      padding: 6px 16px;
+      border-radius: 999px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
     .starter-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(180px, 1fr));
-      gap: 8px;
-      max-width: 560px;
+      gap: 9px;
+      max-width: 580px;
       width: 100%;
       margin-top: 6px;
     }
 
     .starter-card {
-      background: var(--pill);
-      border: 1px solid var(--border);
-      color: #dce5f0;
-      padding: 10px 14px;
-      border-radius: 14px;
+      background: var(--bubble-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--bubble-border);
+      color: #f4f4f5;
+      padding: 11px 16px;
+      border-radius: 999px;
       font-size: 0.82rem;
       text-align: left;
       cursor: pointer;
-      transition: background 0.1s ease, border-color 0.1s ease;
+      transition: background 0.12s ease, border-color 0.12s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .starter-card:hover {
-      background: var(--accent-soft);
-      border-color: rgba(56, 189, 248, 0.55);
+      background: var(--bubble-hover);
+      border-color: var(--bubble-border-bright);
       color: #ffffff;
     }
 
@@ -423,7 +487,7 @@
       overflow-y: auto;
       padding: 18px 22px 22px;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
       max-width: 860px;
       width: 100%;
       margin: 0 auto;
@@ -432,34 +496,38 @@
     .chat-stream.active { display: flex; }
 
     .msg {
-      border-radius: 16px;
-      padding: 13px 17px;
+      border-radius: 24px;
+      padding: 14px 18px;
       font-size: 0.94rem;
       line-height: 1.62;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
 
     .msg.user {
       align-self: flex-end;
       max-width: 76%;
-      background: linear-gradient(145deg, #1b2838, #131c28);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.18), rgba(28, 32, 40, 0.76));
+      border: 1px solid var(--bubble-border-bright);
       color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
     .msg.user img {
       display: block;
       max-width: 230px;
       max-height: 170px;
-      border-radius: 10px;
+      border-radius: 14px;
       margin-bottom: 8px;
     }
 
     .msg.ai {
       align-self: flex-start;
       width: 100%;
-      background: #0e131b;
-      border: 1px solid var(--border);
-      color: #f0f4f8;
+      background: rgba(18, 21, 27, 0.64);
+      border: 1px solid var(--bubble-border);
+      color: #f4f4f5;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     .thinking-dots {
@@ -473,19 +541,19 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--accent);
+      background: #ffffff;
       display: inline-block;
-      animation: waveDot 0.9s infinite ease-in-out;
+      animation: waveDot 0.85s infinite ease-in-out;
     }
 
     .thinking-dots span:nth-child(2) {
-      background: var(--emerald);
-      animation-delay: 0.14s;
+      background: #d4d4d8;
+      animation-delay: 0.12s;
     }
 
     .thinking-dots span:nth-child(3) {
-      background: var(--amber);
-      animation-delay: 0.28s;
+      background: #a1a1aa;
+      animation-delay: 0.24s;
     }
 
     .msg-actions {
@@ -494,29 +562,29 @@
       flex-wrap: wrap;
       margin-top: 11px;
       padding-top: 9px;
-      border-top: 1px solid #19212c;
+      border-top: 1px solid var(--bubble-border);
     }
 
     .mini-btn {
-      background: var(--pill);
-      color: #d2dce8;
-      border: 1px solid var(--border);
-      padding: 5px 11px;
+      background: var(--bubble-card);
+      color: #e4e4e7;
+      border: 1px solid var(--bubble-border);
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.75rem;
       cursor: pointer;
     }
 
     .mini-btn:hover {
-      background: var(--pill-hover);
-      border-color: var(--accent);
+      background: var(--bubble-hover);
+      border-color: var(--bubble-border-bright);
       color: #ffffff;
     }
 
     .mini-btn.speaking-now {
-      background: var(--emerald);
-      color: #04150e;
-      border-color: var(--emerald);
+      background: #ffffff;
+      color: #050608;
+      border-color: #ffffff;
       font-weight: 600;
     }
 
@@ -524,11 +592,11 @@
     .rich p { margin: 5px 0; }
     .rich ul, .rich ol { margin: 5px 0 9px 20px; }
     .rich li { margin: 3px 0; }
-    .rich hr { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
+    .rich hr { border: none; border-top: 1px solid var(--bubble-border); margin: 10px 0; }
     .rich code {
-      background: #161f2c;
-      border: 1px solid #293648;
-      color: #7dd3fc;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--bubble-border);
+      color: #ffffff;
       padding: 2px 6px;
       border-radius: 6px;
       font-size: 0.88em;
@@ -541,22 +609,22 @@
       position: absolute;
       top: 8px;
       right: 8px;
-      background: #172130;
-      color: #dce5f0;
-      border: 1px solid #2b3a4f;
-      border-radius: 8px;
-      padding: 3px 9px;
+      background: rgba(28, 32, 40, 0.88);
+      color: #f4f4f5;
+      border: 1px solid var(--bubble-border);
+      border-radius: 999px;
+      padding: 3px 10px;
       font-size: 0.72rem;
       cursor: pointer;
     }
     .copy-code-btn:hover {
-      border-color: var(--accent);
+      border-color: var(--bubble-border-bright);
       color: #ffffff;
     }
     .rich pre {
-      background: #080c12;
-      border: 1px solid #233041;
-      border-radius: 12px;
+      background: rgba(6, 7, 10, 0.84);
+      border: 1px solid var(--bubble-border);
+      border-radius: 16px;
       padding: 12px;
       padding-top: 32px;
       overflow-x: auto;
@@ -564,15 +632,15 @@
     .rich pre code {
       background: transparent;
       border: none;
-      color: #e2e8f0;
+      color: #e4e4e7;
       padding: 0;
     }
 
     .chart-box {
       margin-top: 10px;
-      background: #0c1118;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: rgba(12, 14, 18, 0.76);
+      border: 1px solid var(--bubble-border);
+      border-radius: 16px;
       padding: 12px;
       max-width: 560px;
     }
@@ -581,8 +649,8 @@
       margin-top: 10px;
       max-width: 400px;
       width: 100%;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 16px;
+      border: 1px solid var(--bubble-border);
       display: block;
     }
 
@@ -602,19 +670,21 @@
     }
 
     .quick-pill {
-      background: var(--pill);
-      color: #c5d0de;
-      border: 1px solid var(--border);
-      padding: 4px 11px;
+      background: var(--bubble-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #e4e4e7;
+      border: 1px solid var(--bubble-border);
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.74rem;
       cursor: pointer;
     }
 
     .quick-pill:hover {
-      background: var(--accent-soft);
+      background: var(--bubble-hover);
       color: #ffffff;
-      border-color: rgba(56, 189, 248, 0.45);
+      border-color: var(--bubble-border-bright);
     }
 
     .attach-bar {
@@ -622,37 +692,42 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      background: var(--pill);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 7px 12px;
-      border-radius: 12px;
+      background: var(--bubble-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--bubble-border-bright);
+      padding: 7px 14px;
+      border-radius: 999px;
       margin-bottom: 7px;
       font-size: 0.8rem;
-      color: #dce5f0;
+      color: #f4f4f5;
     }
 
     .attach-bar.show { display: flex; }
 
     .attach-bar img {
-      width: 36px;
-      height: 36px;
-      border-radius: 7px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
       object-fit: cover;
     }
 
     .plus-menu {
       display: none;
       position: absolute;
-      bottom: 82px;
+      bottom: 84px;
       left: 16px;
-      background: #101620;
-      border: 1px solid var(--border);
-      border-radius: 15px;
+      background: rgba(15, 18, 24, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--bubble-border);
+      border-radius: 22px;
       padding: 7px;
       min-width: 235px;
       flex-direction: column;
       gap: 3px;
       z-index: 30;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .plus-menu.open { display: flex; }
@@ -660,10 +735,10 @@
     .plus-item {
       background: transparent;
       border: none;
-      color: #e6edf5;
+      color: #f4f4f5;
       text-align: left;
-      padding: 8px 11px;
-      border-radius: 9px;
+      padding: 8px 12px;
+      border-radius: 12px;
       font-size: 0.84rem;
       cursor: pointer;
       display: flex;
@@ -671,40 +746,43 @@
       gap: 9px;
     }
 
-    .plus-item:hover { background: var(--accent-soft); }
+    .plus-item:hover { background: var(--silver-soft); }
 
     .pill-bar {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--pill);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 9px 14px;
+      background: var(--bubble-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--bubble-border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
-    .pill-bar:focus-within { border-color: var(--accent); }
+    .pill-bar:focus-within { border-color: var(--bubble-border-bright); }
 
     .icon-btn {
       background: transparent;
       border: none;
       color: #ffffff;
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       line-height: 1;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
     }
 
-    .icon-btn:hover { background: var(--pill-hover); }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
 
     .icon-btn.listening {
-      background: var(--emerald);
-      color: #04150e;
+      background: #ffffff;
+      color: #050608;
     }
 
     .ask-input {
@@ -717,7 +795,7 @@
       min-width: 0;
     }
 
-    .ask-input::placeholder { color: #7e8b9e; }
+    .ask-input::placeholder { color: #9ca3af; }
 
     .disclaimer {
       text-align: center;
@@ -730,7 +808,9 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.76);
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       align-items: center;
       justify-content: center;
       z-index: 60;
@@ -740,9 +820,11 @@
     .modal-bg.open { display: flex; }
 
     .modal {
-      background: #0f151e;
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      background: rgba(16, 19, 25, 0.9);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--bubble-border);
+      border-radius: 26px;
       padding: 18px;
       max-width: 530px;
       width: 100%;
@@ -751,14 +833,15 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .cam-video {
       width: 100%;
       max-height: 270px;
-      border-radius: 12px;
-      background: #070a0f;
-      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #07080b;
+      border: 1px solid var(--bubble-border);
       object-fit: cover;
     }
 
@@ -772,20 +855,20 @@
 
     .field {
       width: 100%;
-      background: #080c12;
+      background: rgba(8, 10, 14, 0.8);
       color: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid var(--bubble-border);
+      border-radius: 14px;
       padding: 8px 12px;
       font-size: 0.88rem;
       outline: none;
     }
 
-    .field:focus { border-color: var(--accent); }
+    .field:focus { border-color: var(--bubble-border-bright); }
 
     .primary-btn {
-      background: var(--accent);
-      color: #041018;
+      background: #ffffff;
+      color: #050608;
       border: none;
       padding: 8px 16px;
       border-radius: 999px;
@@ -802,9 +885,9 @@
     }
 
     .spiral-thumb {
-      background: #080c12;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      background: rgba(8, 10, 14, 0.78);
+      border: 1px solid var(--bubble-border);
+      border-radius: 14px;
       padding: 4px;
       text-align: center;
       font-size: 0.72rem;
@@ -815,7 +898,7 @@
       width: 100%;
       height: 74px;
       object-fit: cover;
-      border-radius: 7px;
+      border-radius: 10px;
       display: block;
       margin-bottom: 4px;
     }
@@ -832,10 +915,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #090d13;
-      border: 1px solid var(--border);
+      background: rgba(8, 10, 14, 0.78);
+      border: 1px solid var(--bubble-border);
       padding: 8px 12px;
-      border-radius: 10px;
+      border-radius: 14px;
       font-size: 0.85rem;
     }
 
@@ -847,9 +930,9 @@
     @media (max-width: 820px) {
       body { height: auto; overflow: auto; }
       .app { grid-template-columns: 1fr; height: auto; min-height: 100vh; padding: 8px; }
-      .sidebar { border-radius: 16px; padding: 12px; }
+      .sidebar { border-radius: 22px; padding: 12px; }
       .recent-wrap { display: none; }
-      .main { height: auto; min-height: calc(100vh - 180px); border-radius: 16px; }
+      .main { height: auto; min-height: calc(100vh - 180px); border-radius: 22px; }
       .hero-title { font-size: 1.75rem; }
       .starter-grid { grid-template-columns: 1fr; }
       .msg.user { max-width: 92%; }
@@ -862,13 +945,17 @@
       <div>
         <div class="brand-row">
           <div class="crest-badge">
-            <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-              <path d="M12 14L32 8L52 14V34C52 46 32 56 32 56C32 56 12 46 12 34V14Z" stroke="#38bdf8" stroke-width="3.5"/>
-              <path d="M18 24L25 42L32 28L39 42L46 24" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="32" y="22" text-anchor="middle" fill="#34d399" font-size="11" font-weight="800" font-family="sans-serif">11</text>
+            <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+              <path d="M12 14L32 8L52 14V34C52 46 32 56 32 56C32 56 12 46 12 34V14Z" stroke="#ffffff" stroke-width="3.5"/>
+              <path d="M18 24L25 42L32 28L39 42L46 24" stroke="#e5e7eb" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="32" y="22" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="sans-serif">11</text>
             </svg>
           </div>
           <div class="brand-title" id="sidebarBrand">Theworrie11</div>
+        </div>
+
+        <div class="event-glass-tag">
+          Kameshwar Vidhyamandir • Science Fair 2026–2027
         </div>
 
         <button class="side-btn" id="newChatBtn" type="button">
@@ -883,6 +970,7 @@
 
         <div class="more-panel" id="morePanel">
           <button class="more-item" type="button" id="introActionBtn">🎙️ Self Introduction</button>
+          <button class="more-item" type="button" id="scienceFairBtn">🔬 Science Fair Projects</button>
           <button class="more-item" type="button" id="gujaratiIntroBtn">🗣️ Gujarati Intro &amp; Voice</button>
           <button class="more-item" type="button" id="hindiIntroBtn">🗣️ Hindi Intro &amp; Voice</button>
           <button class="more-item" type="button" id="spiralMenuBtn">📒 Photo → Spiral PDF</button>
@@ -907,10 +995,13 @@
     <main class="main">
       <div class="topbar">
         <div class="top-left">
-          <button class="voice-chip on" id="voiceToggleBtn" type="button">🔊 Voice Reply: ON</button>
-          <button class="voice-chip" id="callModeBtn" type="button">📞 Call Mode: OFF</button>
-          <button class="timer-chip" id="focusTimerBtn" type="button" title="Click to toggle Focus Timer">⏱ 25:00</button>
-          <button class="mini-btn" id="timerPresetBtn" type="button" title="Switch 25m / 50m">50m</button>
+          <button class="voice-chip on" id="voiceToggleBtn" type="button">🔊 Voice: ON</button>
+          <select class="lang-select" id="voiceLangSelect" title="Voice & Mic Language">
+            <option value="en-IN">🇮🇳 English</option>
+            <option value="hi-IN">🇮🇳 हिंदी (Hindi)</option>
+            <option value="gu-IN">🇮🇳 ગુજરાતી (Gujarati)</option>
+          </select>
+          <button class="voice-chip" id="callModeBtn" type="button">📞 Call: OFF</button>
           <div class="think-group" title="Thinking Depth">
             <button class="think-btn" type="button" data-think="low">Low</button>
             <button class="think-btn active" type="button" data-think="medium">Medium</button>
@@ -918,25 +1009,26 @@
           </div>
         </div>
         <button class="version-btn" id="settingsBtn" type="button" title="Settings">
-          <span id="versionLabel">V2.6</span>
+          <span id="versionLabel">V3.0</span>
           <span>⚙</span>
         </button>
       </div>
 
       <div class="center-hero" id="centerHero">
         <div class="hero-crest">
-          <svg width="70" height="70" viewBox="0 0 64 64" fill="none">
-            <path d="M10 13L32 7L54 13V34C54 47 32 58 32 58C32 58 10 47 10 34V13Z" stroke="#38bdf8" stroke-width="3.2"/>
-            <path d="M16 17L32 12L48 17V33C48 43 32 52 32 52C32 52 16 43 16 33V17Z" stroke="#34d399" stroke-width="1.6"/>
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+            <path d="M10 13L32 7L54 13V34C54 47 32 58 32 58C32 58 10 47 10 34V13Z" stroke="#ffffff" stroke-width="3.2"/>
+            <path d="M16 17L32 12L48 17V33C48 43 32 52 32 52C32 52 16 43 16 33V17Z" stroke="#d4d4d8" stroke-width="1.6"/>
             <path d="M17 24L25 43L32 28L39 43L47 24" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="32" y="22" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="800" font-family="sans-serif">11</text>
+            <text x="32" y="22" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="sans-serif">11</text>
           </svg>
         </div>
         <div class="hero-title" id="heroBrand">Theworrie11</div>
+        <div class="hero-sub">Kameshwar Vidhyamandir • Science Fair 2026–2027</div>
         <div class="starter-grid">
+          <button class="starter-card" type="button" data-starter="Introduce yourself and share Kameshwar Vidhyamandir Science Fair 2026-2027 rooms and projects.">🔬 Science Fair Overview</button>
           <button class="starter-card" type="button" data-starter="Solve this question step by step: ">🪜 Solve Question</button>
           <button class="starter-card" type="button" data-starter="Write clean code with explanation for: ">💻 Code Helper</button>
-          <button class="starter-card" type="button" data-starter="Make a quick formula and concept cheat sheet for: ">⚡ Cheat Sheet</button>
           <button class="starter-card" type="button" data-starter="Ask me 1 smart exam question right now and wait for my answer!">🧠 Quick Quiz</button>
         </div>
       </div>
@@ -1006,7 +1098,7 @@
     <div class="modal">
       <h3>📒 Photo → Spiral Notebook PDF</h3>
       <div class="sec-label">Notebook Title</div>
-      <input class="field" id="spiralTitleInput" type="text" placeholder="e.g., Class 11 Notes / Assignment" />
+      <input class="field" id="spiralTitleInput" type="text" placeholder="e.g., Science Fair Notes / Assignment" />
       <div style="display:flex; gap:8px; align-items:center; margin-top:4px;">
         <button class="mini-btn" id="pickSpiralPhotosBtn" type="button">+ Select Photos</button>
         <button class="mini-btn" id="clearSpiralPhotosBtn" type="button">Clear</button>
@@ -1056,16 +1148,32 @@
       const CONFIG = {
         aiName: "Theworrie11",
         creatorName: "Kush Chauhan",
-        supporters: "Dhruv Darji and Khushal Suryavanshi"
+        supporters: "Dhruv Darji and Khushal Suryavanshi",
+        schoolName: "Kameshwar Vidhyamandir",
+        fairName: "Science Fair 2026-2027"
       };
+
+      const SCIENCE_FAIR_CONTEXT = `
+Event: Kameshwar Vidhyamandir Science Fair 2026-2027.
+Do NOT repeat "Std 9 to 12" after every individual project name.
+Rooms and projects:
+- Room No - 108: માનવ આંખનું વર્કિંગ મોડેલ (Human Eye Working Model), ખોરાકમાં ભેળસેળ (Food Adulteration), હિમોડાયાલિસિસનું વર્કિંગ મોડેલ (Hemodialysis Working Model), પાચનતંત્ર વર્કિંગ મોડેલ (Digestive System Working Model), મહિલા સ્વાસ્થ્ય (Women's Health).
+- Room No - 110: પાયથાગોરસ પ્રમેયનું વર્કિંગ મોડેલ (Pythagoras Theorem Working Model), ત્રિકોણમિતિ નો ઉપયોગ (Applications of Trigonometry), વર્તુળના સૂત્રની સાબિતી (Proof of Circle Formula), રોબોટ (Robot), વિદ્યાર્થીઓ માટેનું AI (AI for Students).
+- Room No - 109: ભૂકંપસૂચક યંત્ર (Seismograph), હાઇડ્રોલિક લિફ્ટનું વર્કિંગ મોડેલ (Hydraulic Lift Working Model), જળવિદ્યુત પાવર પ્લાન્ટ (Hydroelectric Power Plant), ન્યુટનનું ગતિનો સિદ્ધાંત (Newton's Laws of Motion), લેસર ઓડિયો વિઝ્યુલાઇઝર (Laser Audio Visualizer).
+When asked about any room or project, explain its core concept, working/idea, and practical significance clearly and naturally.
+`.trim();
 
       const $ = (id) => document.getElementById(id);
 
       let voiceEnabled = true;
+      const savedLang = localStorage.getItem("tw11_vlang");
+      let preferredVoiceLang = (savedLang === "hi-IN" || savedLang === "gu-IN") ? savedLang : "en-IN";
       let callModeActive = false;
       let thinkingLevel = "medium";
       let allowArtGeneration = false;
       let isSpeakingActive = false;
+      let speechSessionId = 0;
+      let speechWatchdogTimer = null;
       let activeSpeakBtn = null;
       let attachedBase64 = "";
       let attachedMime = "";
@@ -1076,10 +1184,6 @@
       let activeThreadId = null;
       let cameraStream = null;
       let spiralPhotos = [];
-
-      let timerSeconds = 25 * 60;
-      let timerInterval = null;
-      let timerPresetMinutes = 25;
 
       const loadArr = (k) => {
         try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (_) { return []; }
@@ -1092,48 +1196,21 @@
         return (localStorage.getItem("tw11_g1") || localStorage.getItem("tw11_key_1") || "").trim();
       }
 
-      function updateTimerUI() {
-        const tBtn = $("focusTimerBtn");
-        if (!tBtn) return;
-        const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
-        const s = String(timerSeconds % 60).padStart(2, "0");
-        tBtn.textContent = (timerInterval ? "⏸ " : "⏱ ") + m + ":" + s;
-        tBtn.classList.toggle("running", Boolean(timerInterval));
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.getVoices();
+          window.speechSynthesis.onvoiceschanged = () => {
+            try { window.speechSynthesis.getVoices(); } catch (_) {}
+          };
+        } catch (_) {}
       }
 
-      if ($("focusTimerBtn")) {
-        $("focusTimerBtn").addEventListener("click", () => {
-          if (timerInterval) {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            updateTimerUI();
-            return;
-          }
-          if (timerSeconds <= 0) timerSeconds = timerPresetMinutes * 60;
-          timerInterval = setInterval(() => {
-            if (timerSeconds > 0) {
-              timerSeconds -= 1;
-              updateTimerUI();
-            } else {
-              clearInterval(timerInterval);
-              timerInterval = null;
-              updateTimerUI();
-            }
-          }, 1000);
-          updateTimerUI();
-        });
-      }
-
-      if ($("timerPresetBtn")) {
-        $("timerPresetBtn").addEventListener("click", () => {
-          if (timerInterval) {
-            clearInterval(timerInterval);
-            timerInterval = null;
-          }
-          timerPresetMinutes = timerPresetMinutes === 25 ? 50 : 25;
-          timerSeconds = timerPresetMinutes * 60;
-          $("timerPresetBtn").textContent = timerPresetMinutes === 25 ? "50m" : "25m";
-          updateTimerUI();
+      const voiceLangSelect = $("voiceLangSelect");
+      if (voiceLangSelect) {
+        voiceLangSelect.value = preferredVoiceLang;
+        voiceLangSelect.addEventListener("change", () => {
+          preferredVoiceLang = voiceLangSelect.value || "en-IN";
+          try { localStorage.setItem("tw11_vlang", preferredVoiceLang); } catch (_) {}
         });
       }
 
@@ -1217,7 +1294,7 @@
       if ($("generateSpiralPdfBtn")) {
         $("generateSpiralPdfBtn").addEventListener("click", () => {
           if (!spiralPhotos.length) return;
-          const rawTitle = ($("spiralTitleInput") && $("spiralTitleInput").value.trim()) || "School Spiral Notebook";
+          const rawTitle = ($("spiralTitleInput") && $("spiralTitleInput").value.trim()) || "Kameshwar Vidhyamandir Spiral Notebook";
           const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
           const holes = Array.from({ length: 18 }, () => "<div class='hole'></div>").join("");
           const pagesHtml = spiralPhotos.map((p, i) =>
@@ -1329,7 +1406,15 @@
         });
       }
 
+      function clearSpeechWatchdog() {
+        if (speechWatchdogTimer) {
+          clearTimeout(speechWatchdogTimer);
+          speechWatchdogTimer = null;
+        }
+      }
+
       function resetSpeakButtons() {
+        clearSpeechWatchdog();
         isSpeakingActive = false;
         if (activeSpeakBtn) {
           activeSpeakBtn.textContent = "🔊 Read Aloud";
@@ -1343,6 +1428,8 @@
       }
 
       function stopSpeaking() {
+        speechSessionId += 1;
+        clearSpeechWatchdog();
         if ("speechSynthesis" in window) {
           try { window.speechSynthesis.cancel(); } catch (_) {}
         }
@@ -1382,7 +1469,7 @@
         } else if (fName) {
           const tag = document.createElement("div");
           tag.style.fontSize = "0.8rem";
-          tag.style.color = "#bdbdbd";
+          tag.style.color = "#d4d4d8";
           tag.style.marginBottom = "4px";
           tag.textContent = "📎 " + fName;
           uDiv.appendChild(tag);
@@ -1520,7 +1607,7 @@
           esc(titleText || "Theworrie11 Note") +
           "</title><style>body{font-family:Arial,sans-serif;padding:32px;line-height:1.65;color:#111;max-width:780px;margin:0 auto;}h1{font-size:20px;margin-bottom:6px;}.meta{font-size:12px;color:#666;margin-bottom:20px;border-bottom:1px solid #ddd;padding-bottom:10px;}</style></head><body>" +
           "<h1>" + esc(titleText || "Theworrie11 Study Note") + "</h1>" +
-          "<div class='meta'>Generated by Theworrie11 • Created by Kush Chauhan</div>" +
+          "<div class='meta'>Generated by Theworrie11 • Kameshwar Vidhyamandir Science Fair 2026–2027</div>" +
           "<div>" + cleanBody + "</div>" +
           "<script>window.onload=function(){window.print();};<\/script></body></html>"
         );
@@ -1548,13 +1635,119 @@
         voiceToggleBtn.addEventListener("click", () => {
           voiceEnabled = !voiceEnabled;
           voiceToggleBtn.classList.toggle("on", voiceEnabled);
-          voiceToggleBtn.textContent = voiceEnabled ? "🔊 Voice Reply: ON" : "🔇 Voice Reply: OFF";
+          voiceToggleBtn.textContent = voiceEnabled ? "🔊 Voice: ON" : "🔇 Voice: OFF";
           if (!voiceEnabled) stopSpeaking();
         });
       }
 
-      function pickVoiceForLang(voices, prefix) {
-        return voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix)) || null;
+      function selectNaturalVoice(voices, targetLang) {
+        const langLower = targetLang.toLowerCase();
+        const shortCode = langLower.split("-")[0];
+        const matching = voices.filter((v) =>
+          v.lang && (v.lang.toLowerCase() === langLower || v.lang.toLowerCase().startsWith(shortCode))
+        );
+        if (!matching.length) return null;
+
+        const scoreVoice = (v) => {
+          const n = (v.name || "").toLowerCase();
+          let s = 0;
+          if (v.lang && v.lang.toLowerCase() === langLower) s += 14;
+          if (/natural|neural|online|microsoft|google/.test(n)) s += 12;
+          if (/neerja|swara|dhwani|madhur|shruti|niranjan|heera|kalpana|ravi|hemant/.test(n)) s += 9;
+          if (v.localService === false) s += 4;
+          return s;
+        };
+
+        return matching.sort((a, b) => scoreVoice(b) - scoreVoice(a))[0];
+      }
+
+      function buildNaturalGujaratiSpeech(text) {
+        const vowels = {
+          "અ": "a", "આ": "aa", "ઇ": "i", "ઈ": "ee", "ઉ": "u", "ઊ": "oo",
+          "ઋ": "ru", "એ": "e", "ઐ": "ai", "ઓ": "o", "ઔ": "au"
+        };
+        const consonants = {
+          "ક": "k", "ખ": "kh", "ગ": "g", "ઘ": "gh", "ઙ": "ng",
+          "ચ": "ch", "છ": "chh", "જ": "j", "ઝ": "jh", "ઞ": "ny",
+          "ટ": "t", "ઠ": "th", "ડ": "d", "ઢ": "dh", "ણ": "n",
+          "ત": "t", "થ": "th", "દ": "d", "ધ": "dh", "ન": "n",
+          "પ": "p", "ફ": "f", "બ": "b", "ભ": "bh", "મ": "m",
+          "ય": "y", "ર": "r", "લ": "l", "ળ": "l", "વ": "v",
+          "શ": "sh", "ષ": "sh", "સ": "s", "હ": "h"
+        };
+        const matras = {
+          "ા": "aa", "િ": "i", "ી": "ee", "ુ": "u", "ૂ": "oo",
+          "ૃ": "ru", "ે": "e", "ૈ": "ai", "ો": "o", "ૌ": "au"
+        };
+
+        const words = text.split(/\s+/);
+        return words.map((word) => {
+          if (!/[\u0A80-\u0AFF]/.test(word)) return word;
+          let res = "";
+          for (let i = 0; i < word.length; i++) {
+            const ch = word[i];
+            const next = word[i + 1];
+
+            if (vowels[ch]) {
+              res += vowels[ch];
+            } else if (consonants[ch]) {
+              const base = consonants[ch];
+              if (next === "્") {
+                res += base;
+                i += 1;
+              } else if (next && matras[next]) {
+                res += base + matras[next];
+                i += 1;
+              } else {
+                res += base + "a";
+              }
+            } else if (ch === "ં") {
+              res += "n";
+            } else if (ch === "ઃ") {
+              res += "h";
+            } else if (ch === "઼") {
+              continue;
+            } else {
+              res += ch;
+            }
+          }
+          return res
+            .replace(/aa/g, "a")
+            .replace(/ee/g, "i")
+            .replace(/oo/g, "u")
+            .replace(/([bcdfghjklmnpqrstvwxyz])\1+/g, "$1")
+            .trim();
+        }).join(" ");
+      }
+
+      function cleanSpeechText(rawText) {
+        return String(rawText || "")
+          .replace(/\[GRAPH_JSON:[\s\S]*?\]/g, "")
+          .replace(/\[IMAGE_PROMPT:[\s\S]*?\]/g, "")
+          .replace(/```[\s\S]*?```/g, " Code block provided. ")
+          .replace(/https?:\/\/\S+/g, "")
+          .replace(/[#*`>$_~|\\[\]{}]/g, " ")
+          .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function splitSpeechChunks(text) {
+        const rawParts = text.match(/[^.!?।\n,;]+[.!?।\n,;]?/g) || [text];
+        const chunks = [];
+        let buf = "";
+        for (const part of rawParts) {
+          const p = part.trim();
+          if (!p) continue;
+          if ((buf + " " + p).length > 110 && buf) {
+            chunks.push(buf.trim());
+            buf = p;
+          } else {
+            buf = buf ? buf + " " + p : p;
+          }
+        }
+        if (buf.trim()) chunks.push(buf.trim());
+        return chunks.slice(0, 32);
       }
 
       function speakText(rawText, triggerBtn, onDoneCallback) {
@@ -1564,40 +1757,39 @@
         }
         try {
           stopSpeaking();
-          const clean = rawText
-            .replace(/\[GRAPH_JSON:[\s\S]*?\]/g, "")
-            .replace(/\[IMAGE_PROMPT:[\s\S]*?\]/g, "")
-            .replace(/```[\s\S]*?```/g, "")
-            .replace(/[#*`>$_]/g, "")
-            .replace(/\s+/g, " ")
-            .trim();
+          const currentSession = speechSessionId;
+          let clean = cleanSpeechText(rawText);
           if (!clean) {
             if (typeof onDoneCallback === "function") onDoneCallback();
             return;
           }
 
-          const hasGujarati = /[\u0A80-\u0AFF]/.test(clean);
-          const hasHindi = /[\u0900-\u097F]/.test(clean);
-          const utter = new SpeechSynthesisUtterance(clean.slice(0, 900));
+          const targetLang = preferredVoiceLang || "en-IN";
           const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          let chosenVoice = selectNaturalVoice(voices, targetLang);
+          let resolvedLang = targetLang;
+          let rateVal = 0.96;
 
-          if (hasGujarati) {
-            utter.lang = "gu-IN";
-            const guV = pickVoiceForLang(voices, "gu");
-            const hiV = pickVoiceForLang(voices, "hi");
-            if (guV) utter.voice = guV;
-            else if (hiV) { utter.voice = hiV; utter.lang = "hi-IN"; }
-          } else if (hasHindi) {
-            utter.lang = "hi-IN";
-            const hiV = pickVoiceForLang(voices, "hi");
-            if (hiV) utter.voice = hiV;
-          } else {
-            utter.lang = "en-IN";
-            const enV = pickVoiceForLang(voices, "en-in") || pickVoiceForLang(voices, "en");
-            if (enV) utter.voice = enV;
+          if (targetLang === "gu-IN") {
+            if (chosenVoice) {
+              resolvedLang = chosenVoice.lang || "gu-IN";
+              rateVal = 0.92;
+            } else {
+              clean = buildNaturalGujaratiSpeech(clean);
+              chosenVoice = selectNaturalVoice(voices, "hi-IN") || selectNaturalVoice(voices, "en-IN");
+              resolvedLang = chosenVoice ? chosenVoice.lang : "hi-IN";
+              rateVal = 0.88;
+            }
+          } else if (targetLang === "hi-IN") {
+            rateVal = 0.95;
           }
 
-          utter.rate = 1.05;
+          const chunks = splitSpeechChunks(clean);
+          if (!chunks.length) {
+            if (typeof onDoneCallback === "function") onDoneCallback();
+            return;
+          }
+
           isSpeakingActive = true;
           if (triggerBtn) {
             activeSpeakBtn = triggerBtn;
@@ -1605,16 +1797,65 @@
             triggerBtn.classList.add("speaking-now");
           }
 
-          utter.onend = () => {
-            resetSpeakButtons();
-            if (typeof onDoneCallback === "function") onDoneCallback();
-          };
-          utter.onerror = () => {
+          let idx = 0;
+          const finishAll = () => {
+            if (currentSession !== speechSessionId) return;
             resetSpeakButtons();
             if (typeof onDoneCallback === "function") onDoneCallback();
           };
 
-          window.speechSynthesis.speak(utter);
+          const speakNextChunk = () => {
+            clearSpeechWatchdog();
+            if (currentSession !== speechSessionId || !voiceEnabled) return;
+            if (idx >= chunks.length) {
+              finishAll();
+              return;
+            }
+
+            const chunkText = chunks[idx];
+            idx += 1;
+            let settled = false;
+
+            const advance = () => {
+              if (settled || currentSession !== speechSessionId) return;
+              settled = true;
+              clearSpeechWatchdog();
+              setTimeout(() => {
+                if (currentSession === speechSessionId && voiceEnabled) {
+                  speakNextChunk();
+                }
+              }, 55);
+            };
+
+            const utter = new SpeechSynthesisUtterance(chunkText);
+            utter.lang = resolvedLang;
+            if (chosenVoice) utter.voice = chosenVoice;
+            utter.rate = rateVal;
+            utter.pitch = 1.0;
+            utter.volume = 1.0;
+
+            utter.onend = () => advance();
+            utter.onerror = () => advance();
+
+            const estMs = Math.max(5000, chunkText.length * 140 + 2500);
+            speechWatchdogTimer = setTimeout(() => {
+              if (!settled && currentSession === speechSessionId) {
+                try { window.speechSynthesis.cancel(); } catch (_) {}
+                advance();
+              }
+            }, estMs);
+
+            try {
+              if (window.speechSynthesis.paused) {
+                window.speechSynthesis.resume();
+              }
+              window.speechSynthesis.speak(utter);
+            } catch (_) {
+              advance();
+            }
+          };
+
+          speakNextChunk();
         } catch (_) {
           resetSpeakButtons();
           if (typeof onDoneCallback === "function") onDoneCallback();
@@ -1624,6 +1865,10 @@
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       let callRecognition = null;
 
+      function getRecognitionLang() {
+        return preferredVoiceLang || "en-IN";
+      }
+
       function startCallListenLoop() {
         if (!SpeechRec || !callModeActive) return;
         try {
@@ -1632,7 +1877,7 @@
           }
           const rec = new SpeechRec();
           callRecognition = rec;
-          rec.lang = "en-IN";
+          rec.lang = getRecognitionLang();
           rec.interimResults = false;
           if (micBtn) micBtn.classList.add("listening");
 
@@ -1649,7 +1894,7 @@
           rec.onerror = () => {
             if (micBtn) micBtn.classList.remove("listening");
             if (callModeActive) {
-              setTimeout(() => { if (callModeActive) startCallListenLoop(); }, 700);
+              setTimeout(() => { if (callModeActive) startCallListenLoop(); }, 650);
             }
           };
 
@@ -1668,12 +1913,12 @@
           if (!SpeechRec) return;
           callModeActive = !callModeActive;
           callModeBtn.classList.toggle("call-active", callModeActive);
-          callModeBtn.textContent = callModeActive ? "📞 Call Mode: ON" : "📞 Call Mode: OFF";
+          callModeBtn.textContent = callModeActive ? "📞 Call: ON" : "📞 Call: OFF";
           if (callModeActive) {
             voiceEnabled = true;
             if (voiceToggleBtn) {
               voiceToggleBtn.classList.add("on");
-              voiceToggleBtn.textContent = "🔊 Voice Reply: ON";
+              voiceToggleBtn.textContent = "🔊 Voice: ON";
             }
             startCallListenLoop();
           } else {
@@ -1690,10 +1935,15 @@
       if (SpeechRec && micBtn && askInput) {
         try {
           const recognition = new SpeechRec();
-          recognition.lang = "en-IN";
           recognition.interimResults = false;
           micBtn.addEventListener("click", () => {
-            try { micBtn.classList.add("listening"); recognition.start(); } catch (_) { micBtn.classList.remove("listening"); }
+            try {
+              recognition.lang = getRecognitionLang();
+              micBtn.classList.add("listening");
+              recognition.start();
+            } catch (_) {
+              micBtn.classList.remove("listening");
+            }
           });
           recognition.addEventListener("result", (event) => {
             askInput.value = event.results[0][0].transcript;
@@ -1724,21 +1974,34 @@
       if ($("introActionBtn")) {
         $("introActionBtn").addEventListener("click", () => {
           if ($("morePanel")) $("morePanel").classList.remove("open");
-          sendMessage("Give a crisp self-introduction for Theworrie11: created by Kush Chauhan, with help and support from Dhruv Darji and Khushal Suryavanshi.");
+          sendMessage("Give your normal introduction and mention Kameshwar Vidhyamandir Science Fair 2026-2027.");
+        });
+      }
+
+      if ($("scienceFairBtn")) {
+        $("scienceFairBtn").addEventListener("click", () => {
+          if ($("morePanel")) $("morePanel").classList.remove("open");
+          sendMessage("Explain all rooms and projects in Kameshwar Vidhyamandir Science Fair 2026-2027 without repeating Std 9 to 12 on every project.");
         });
       }
 
       if ($("gujaratiIntroBtn")) {
         $("gujaratiIntroBtn").addEventListener("click", () => {
           if ($("morePanel")) $("morePanel").classList.remove("open");
-          sendMessage("ગુજરાતીમાં તમારો પરિચય આપો અને જણાવો કે Created by Kush Chauhan તથા Help & Support by Dhruv Darji and Khushal Suryavanshi છે.");
+          preferredVoiceLang = "gu-IN";
+          if (voiceLangSelect) voiceLangSelect.value = "gu-IN";
+          try { localStorage.setItem("tw11_vlang", "gu-IN"); } catch (_) {}
+          sendMessage("ગુજરાતીમાં તમારો પરિચય આપો અને કામેશ્વર વિદ્યામંદિર સાયન્સ ફેર ૨૦૨૬-૨૦૨૭ ના પ્રોજેક્ટ્સ વિશે ટૂંકમાં જણાવો.");
         });
       }
 
       if ($("hindiIntroBtn")) {
         $("hindiIntroBtn").addEventListener("click", () => {
           if ($("morePanel")) $("morePanel").classList.remove("open");
-          sendMessage("हिंदी में अपना परिचय दें और बताएं कि Created by Kush Chauhan और Help & Support by Dhruv Darji and Khushal Suryavanshi है।");
+          preferredVoiceLang = "hi-IN";
+          if (voiceLangSelect) voiceLangSelect.value = "hi-IN";
+          try { localStorage.setItem("tw11_vlang", "hi-IN"); } catch (_) {}
+          sendMessage("हिंदी में अपना परिचय दें और कामेश्वर विद्यामंदिर साइंस फेयर 2026-2027 के प्रोजेक्ट्स के बारे में संक्षेप में बताएं।");
         });
       }
 
@@ -1778,7 +2041,7 @@
       document.querySelectorAll("[data-starter]").forEach((card) => {
         card.addEventListener("click", () => {
           const val = card.dataset.starter || "";
-          if (val.endsWith("!")) {
+          if (val.endsWith("!") || val.startsWith("Introduce yourself")) {
             sendMessage(val);
           } else if (askInput) {
             askInput.value = val;
@@ -1965,20 +2228,20 @@
       }
 
       function getLanguageRule(userPrompt) {
-        if (/gujarati|gujrati|ગુજરાતી/i.test(userPrompt) || /[\u0A80-\u0AFF]/.test(userPrompt)) {
+        if (/gujarati|gujrati|ગુજરાતી/i.test(userPrompt) || /[\u0A80-\u0AFF]/.test(userPrompt) || preferredVoiceLang === "gu-IN") {
           return "Reply in Gujarati (ગુજરાતી).";
         }
-        if (/hindi|हिंदी/i.test(userPrompt) || /[\u0900-\u097F]/.test(userPrompt)) {
+        if (/hindi|हिंदी/i.test(userPrompt) || /[\u0900-\u097F]/.test(userPrompt) || preferredVoiceLang === "hi-IN") {
           return "Reply in Hindi (हिंदी).";
         }
-        return "Reply clearly in the user's language.";
+        return "Reply clearly and fast in English.";
       }
 
       function getThinkingInstruction(level, isCallMode) {
-        if (isCallMode) return "Keep reply short and spoken-friendly.";
-        if (level === "low") return "Direct and brief.";
-        if (level === "high") return "Clear and thorough with key steps.";
-        return "Clear and concise.";
+        if (isCallMode) return "Short, fast, spoken-friendly.";
+        if (level === "low") return "Very fast, brief, direct.";
+        if (level === "high") return "Clear, well-structured, concise.";
+        return "Fast and clear.";
       }
 
       function shouldAllowDiagramTag(userPrompt) {
@@ -2020,11 +2283,12 @@
       async function streamSingleGemini(userPrompt, b64, mime, systemGuide) {
         const apiKey = getPrimaryGeminiKey();
         if (!apiKey) {
-          return { text: null, reason: "Password save nahi hai. Top-right V2.6 ⚙ par click karke password save karein." };
+          return { text: null, reason: "Password save nahi hai. Top-right V3.0 ⚙ par click karke password save karein." };
         }
 
         const promptWithContext = [
           systemGuide,
+          SCIENCE_FAIR_CONTEXT,
           `Request: ${userPrompt || "Answer clearly."}`
         ].join("\n\n");
 
@@ -2044,7 +2308,7 @@
         }
 
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 20000);
+        const timeoutId = setTimeout(() => controller.abort(), 14000);
 
         try {
           const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
@@ -2088,7 +2352,7 @@
         allowArtGeneration = false;
 
         const systemGuide =
-          "You are " + CONFIG.aiName + ". Created by " + CONFIG.creatorName +
+          "You are " + CONFIG.aiName + ", created by " + CONFIG.creatorName +
           " with help and support from " + CONFIG.supporters + ". " +
           "Never start normal replies with the user's name. " +
           getLanguageRule(userPrompt) + " " +
@@ -2116,14 +2380,14 @@
               type: cfg.type || "line",
               data: {
                 labels: cfg.labels || [],
-                datasets: [{ label: cfg.title || "Data", data: cfg.values || [], borderColor: "#38bdf8", backgroundColor: "rgba(56,189,248,0.18)", borderWidth: 2, tension: 0.3 }]
+                datasets: [{ label: cfg.title || "Data", data: cfg.values || [], borderColor: "#ffffff", backgroundColor: "rgba(255,255,255,0.16)", borderWidth: 2, tension: 0.3 }]
               },
               options: {
                 responsive: true,
                 plugins: { legend: { labels: { color: "#e5e5e5" } } },
                 scales: {
-                  x: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } },
-                  y: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } }
+                  x: { ticks: { color: "#9ca3af" }, grid: { color: "rgba(255,255,255,0.1)" } },
+                  y: { ticks: { color: "#9ca3af" }, grid: { color: "rgba(255,255,255,0.1)" } }
                 }
               }
             });
@@ -2153,51 +2417,34 @@
           }
         });
 
-        const copyBtn = document.createElement("button");
-        copyBtn.type = "button";
-        copyBtn.className = "mini-btn";
-        copyBtn.textContent = "📋 Copy";
-        copyBtn.addEventListener("click", () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(rawText).catch(() => {});
-          }
-          copyBtn.textContent = "✓ Copied";
-          setTimeout(() => { copyBtn.textContent = "📋 Copy"; }, 1200);
-        });
-
         const pdfBtn = document.createElement("button");
         pdfBtn.type = "button";
         pdfBtn.className = "mini-btn";
-        pdfBtn.textContent = "📄 Quick PDF";
-        pdfBtn.addEventListener("click", () => openQuickPdf(promptUsed || "Theworrie11 Note", rawText));
-
-        const regenBtn = document.createElement("button");
-        regenBtn.type = "button";
-        regenBtn.className = "mini-btn";
-        regenBtn.textContent = "🔄 Regenerate";
-        regenBtn.addEventListener("click", () => {
-          if (promptUsed) sendMessage(promptUsed);
-        });
+        pdfBtn.textContent = "📄 Save PDF";
+        pdfBtn.addEventListener("click", () => openQuickPdf(promptUsed, rawText));
 
         actions.appendChild(speakBtn);
-        actions.appendChild(copyBtn);
         actions.appendChild(pdfBtn);
-        if (promptUsed) actions.appendChild(regenBtn);
         container.appendChild(actions);
-        return speakBtn;
       }
 
-      async function sendMessage(textInput, opts = {}) {
-        const fromCall = Boolean(opts.fromCallMode);
+      async function sendMessage(overrideText, opts = {}) {
+        const fromCall = Boolean(opts && opts.fromCallMode);
+        const promptText = (overrideText !== undefined ? overrideText : (askInput ? askInput.value : "")).trim();
+        const hasMedia = Boolean(attachedBase64 || attachedPdfText);
+        if (!promptText && !hasMedia) return;
+
+        const finalPrompt = promptText || "Analyze this attachment clearly.";
         const b64 = attachedBase64;
         const mime = attachedMime;
         const prevUrl = attachedPreviewUrl;
         const fName = attachedFileName;
-        const pdfTxt = attachedPdfText;
-        const finalPrompt = textInput || (fName ? "Read and solve " + fName + " clearly and step by step." : "");
-        if (!finalPrompt && !b64 && !pdfTxt) return;
+        const pdfText = attachedPdfText;
 
+        stopSpeaking();
+        if (overrideText === undefined && askInput) askInput.value = "";
         clearAttachment();
+
         if (centerHero) centerHero.style.display = "none";
         if (chatStream) chatStream.classList.add("active");
 
@@ -2205,48 +2452,50 @@
         appendUserBubble(finalPrompt, prevUrl, fName);
 
         const aiDiv = document.createElement("div");
-        aiDiv.className = "msg ai streaming";
-        const richBody = document.createElement("div");
-        richBody.className = "rich";
-        richBody.innerHTML = '<div class="thinking-dots"><span></span><span></span><span></span></div>';
-        aiDiv.appendChild(richBody);
+        aiDiv.className = "msg ai";
+        aiDiv.innerHTML = "<div class='thinking-dots'><span></span><span></span><span></span></div>";
         if (chatStream) {
           chatStream.appendChild(aiDiv);
-          aiDiv.scrollTop = aiDiv.scrollHeight;
+          chatStream.scrollTop = chatStream.scrollHeight;
         }
 
-        const finalAnswer = await generateAIResponse(finalPrompt, b64, mime, pdfTxt, fromCall);
-        richBody.innerHTML = renderCleanHtml(finalAnswer);
-        aiDiv.classList.remove("streaming");
+        const aiText = await generateAIResponse(finalPrompt, b64, mime, pdfText, fromCall);
+
+        aiDiv.innerHTML = "";
+        const richBody = document.createElement("div");
+        richBody.className = "rich";
+        richBody.innerHTML = renderCleanHtml(aiText);
+        aiDiv.appendChild(richBody);
         bindCopyButtons(richBody);
-        if (window.MathJax && window.MathJax.typesetPromise && /\$|\\\(/.test(finalAnswer)) {
+
+        if (window.MathJax && window.MathJax.typesetPromise && /\$|\\\(/.test(aiText)) {
           window.MathJax.typesetPromise([richBody]).catch(() => {});
         }
-        const msgSpeakBtn = attachExtras(aiDiv, finalAnswer, finalPrompt);
 
-        speakText(finalAnswer, msgSpeakBtn, () => {
-          if (callModeActive) {
-            setTimeout(() => {
-              if (callModeActive) startCallListenLoop();
-            }, 300);
-          }
-        });
+        attachExtras(aiDiv, aiText, finalPrompt);
+        if (chatStream) chatStream.scrollTop = chatStream.scrollHeight;
 
         conversationHistory.push({ role: "user", content: finalPrompt });
-        conversationHistory.push({ role: "assistant", content: finalAnswer });
-
+        conversationHistory.push({ role: "assistant", content: aiText });
         appendToActiveThread(
-          { role: "user", text: finalPrompt, previewUrl: prevUrl || "", fileName: fName || "" },
-          { role: "ai", text: finalAnswer, promptUsed: finalPrompt }
+          { role: "user", text: finalPrompt, previewUrl: prevUrl, fileName: fName },
+          { role: "ai", text: aiText, promptUsed: finalPrompt }
         );
+
+        const firstSpeakBtn = aiDiv.querySelector(".mini-btn");
+        if (voiceEnabled) {
+          speakText(aiText, firstSpeakBtn, () => {
+            if (callModeActive) startCallListenLoop();
+          });
+        } else if (callModeActive) {
+          startCallListenLoop();
+        }
       }
 
-      if ($("chatForm") && askInput) {
-        $("chatForm").addEventListener("submit", async (e) => {
+      if ($("chatForm")) {
+        $("chatForm").addEventListener("submit", (e) => {
           e.preventDefault();
-          const q = askInput.value.trim();
-          askInput.value = "";
-          await sendMessage(q);
+          sendMessage();
         });
       }
 
@@ -2257,72 +2506,118 @@
       document.querySelectorAll("[data-tool]").forEach((btn) => {
         btn.addEventListener("click", () => {
           if ($("morePanel")) $("morePanel").classList.remove("open");
+          const kind = btn.dataset.tool;
           if (!toolModal || !toolTitle || !toolBody) return;
-          const type = btn.dataset.tool;
-          toolModal.classList.add("open");
 
-          if (type === "weak") {
-            toolTitle.textContent = "Weak Topics Log";
-            const render = () => {
+          if (kind === "weak") {
+            toolTitle.textContent = "🎯 Weak Topics Log";
+            const renderWeak = () => {
               const items = loadArr("tw11_weak");
               toolBody.innerHTML =
-                '<div style="display:flex;gap:8px;margin-bottom:10px;"><input class="field" id="wInp" placeholder="Topic name..." /><button class="primary-btn" id="wAdd" type="button">Add</button></div>' +
+                '<div style="display:flex; gap:8px; margin-bottom:10px;">' +
+                  '<input class="field" id="weakInp" type="text" placeholder="Add weak topic..." />' +
+                  '<button class="primary-btn" id="weakAdd" type="button">Add</button>' +
+                '</div>' +
                 '<div class="tool-list">' +
-                items.map((t, i) => '<div class="tool-row"><span>' + t + '</span><button class="mini-btn" data-i="' + i + '" type="button">Remove</button></div>').join("") +
-                "</div>";
-              toolBody.querySelector("#wAdd").addEventListener("click", () => {
-                const v = toolBody.querySelector("#wInp").value.trim();
+                  items.map((it, i) => '<div class="tool-row"><span>' + it + '</span><button class="mini-btn" data-delw="' + i + '" type="button">Done</button></div>').join("") +
+                '</div>';
+              $("weakAdd").addEventListener("click", () => {
+                const v = $("weakInp").value.trim();
                 if (!v) return;
-                items.push(v); saveArr("tw11_weak", items); render();
+                const next = loadArr("tw11_weak");
+                next.unshift(v);
+                saveArr("tw11_weak", next);
+                renderWeak();
               });
-              toolBody.querySelectorAll("[data-i]").forEach((b) => {
-                b.addEventListener("click", () => { items.splice(Number(b.dataset.i), 1); saveArr("tw11_weak", items); render(); });
+              toolBody.querySelectorAll("[data-delw]").forEach((b) => {
+                b.addEventListener("click", () => {
+                  const next = loadArr("tw11_weak").filter((_, idx) => idx !== Number(b.dataset.delw));
+                  saveArr("tw11_weak", next);
+                  renderWeak();
+                });
               });
             };
-            render();
-          } else if (type === "cards") {
-            toolTitle.textContent = "Active Recall Flashcards";
-            const render = () => {
-              const items = loadArr("tw11_cards");
+            renderWeak();
+            toolModal.classList.add("open");
+          } else if (kind === "cards") {
+            toolTitle.textContent = "🗂️ Active Recall Cards";
+            const renderCards = () => {
+              const cards = loadArr("tw11_cards");
               toolBody.innerHTML =
-                '<input class="field" id="cQ" placeholder="Question..." style="margin-bottom:6px;" />' +
-                '<input class="field" id="cA" placeholder="Answer..." style="margin-bottom:8px;" />' +
-                '<button class="primary-btn" id="cAdd" type="button" style="margin-bottom:10px;">Save Card</button>' +
+                '<div style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;">' +
+                  '<input class="field" id="cardQ" type="text" placeholder="Question / Concept..." />' +
+                  '<input class="field" id="cardA" type="text" placeholder="Answer / Key point..." />' +
+                  '<button class="primary-btn" id="cardAdd" type="button">Save Card</button>' +
+                '</div>' +
                 '<div class="tool-list">' +
-                items.map((c, i) => '<div class="tool-row"><div><strong>Q:</strong> ' + c.q + '<br><span style="color:#8b98ab"><strong>A:</strong> ' + c.a + '</span></div><button class="mini-btn" data-i="' + i + '" type="button">Del</button></div>').join("") +
-                "</div>";
-              toolBody.querySelector("#cAdd").addEventListener("click", () => {
-                const q = toolBody.querySelector("#cQ").value.trim(), a = toolBody.querySelector("#cA").value.trim();
+                  cards.map((c, i) =>
+                    '<div class="tool-row"><div><strong>Q:</strong> ' + c.q + '<br><span style="color:var(--emerald);"><strong>A:</strong> ' + c.a + '</span></div>' +
+                    '<button class="mini-btn" data-delc="' + i + '" type="button">✕</button></div>'
+                  ).join("") +
+                '</div>';
+              $("cardAdd").addEventListener("click", () => {
+                const q = $("cardQ").value.trim();
+                const a = $("cardA").value.trim();
                 if (!q || !a) return;
-                items.push({ q, a }); saveArr("tw11_cards", items); render();
+                const next = loadArr("tw11_cards");
+                next.unshift({ q, a });
+                saveArr("tw11_cards", next);
+                renderCards();
               });
-              toolBody.querySelectorAll("[data-i]").forEach((b) => {
-                b.addEventListener("click", () => { items.splice(Number(b.dataset.i), 1); saveArr("tw11_cards", items); render(); });
+              toolBody.querySelectorAll("[data-delc]").forEach((b) => {
+                b.addEventListener("click", () => {
+                  const next = loadArr("tw11_cards").filter((_, idx) => idx !== Number(b.dataset.delc));
+                  saveArr("tw11_cards", next);
+                  renderCards();
+                });
               });
             };
-            render();
-          } else if (type === "habits") {
-            toolTitle.textContent = "Daily Study & Habit";
-            const render = () => {
-              const items = loadArr("tw11_habits");
+            renderCards();
+            toolModal.classList.add("open");
+          } else if (kind === "habits") {
+            toolTitle.textContent = "📈 Daily Study & Habit";
+            const renderHabits = () => {
+              const habits = loadArr("tw11_habits");
               toolBody.innerHTML =
-                '<div style="display:flex;gap:8px;margin-bottom:10px;"><input class="field" id="hInp" placeholder="Daily study goal..." /><button class="primary-btn" id="hAdd" type="button">Add</button></div>' +
+                '<div style="display:flex; gap:8px; margin-bottom:10px;">' +
+                  '<input class="field" id="habInp" type="text" placeholder="e.g., Revise notes 30m" />' +
+                  '<button class="primary-btn" id="habAdd" type="button">Add</button>' +
+                '</div>' +
                 '<div class="tool-list">' +
-                items.map((h, i) => '<div class="tool-row"><label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" data-chk="' + i + '" ' + (h.done ? "checked" : "") + ' /><span>' + h.text + '</span></label><button class="mini-btn" data-i="' + i + '" type="button">Del</button></div>').join("") +
-                "</div>";
-              toolBody.querySelector("#hAdd").addEventListener("click", () => {
-                const v = toolBody.querySelector("#hInp").value.trim();
-                if (!v) return;
-                items.push({ text: v, done: false }); saveArr("tw11_habits", items); render();
+                  habits.map((h, i) =>
+                    '<div class="tool-row"><label style="display:flex; align-items:center; gap:8px; cursor:pointer;">' +
+                    '<input type="checkbox" data-tog="' + i + '" ' + (h.done ? "checked" : "") + ' />' +
+                    '<span style="' + (h.done ? "text-decoration:line-through; color:var(--muted);" : "") + '">' + h.title + '</span></label>' +
+                    '<button class="mini-btn" data-delh="' + i + '" type="button">✕</button></div>'
+                  ).join("") +
+                '</div>';
+              $("habAdd").addEventListener("click", () => {
+                const t = $("habInp").value.trim();
+                if (!t) return;
+                const next = loadArr("tw11_habits");
+                next.unshift({ title: t, done: false });
+                saveArr("tw11_habits", next);
+                renderHabits();
               });
-              toolBody.querySelectorAll("[data-chk]").forEach((cb) => {
-                cb.addEventListener("change", () => { items[Number(cb.dataset.chk)].done = cb.checked; saveArr("tw11_habits", items); });
+              toolBody.querySelectorAll("[data-tog]").forEach((cb) => {
+                cb.addEventListener("change", () => {
+                  const next = loadArr("tw11_habits");
+                  const idx = Number(cb.dataset.tog);
+                  if (next[idx]) next[idx].done = cb.checked;
+                  saveArr("tw11_habits", next);
+                  renderHabits();
+                });
               });
-              toolBody.querySelectorAll("[data-i]").forEach((b) => {
-                b.addEventListener("click", () => { items.splice(Number(b.dataset.i), 1); saveArr("tw11_habits", items); render(); });
+              toolBody.querySelectorAll("[data-delh]").forEach((b) => {
+                b.addEventListener("click", () => {
+                  const next = loadArr("tw11_habits").filter((_, idx) => idx !== Number(b.dataset.delh));
+                  saveArr("tw11_habits", next);
+                  renderHabits();
+                });
               });
             };
-            render();
+            renderHabits();
+            toolModal.classList.add("open");
           }
         });
       });
