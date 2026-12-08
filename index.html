@@ -215,15 +215,37 @@
     }
 
     .insta-ring {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       padding: 2.5px;
       border-radius: 999px;
-      background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
+      background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow:
+        0 0 10px rgba(221, 42, 123, 0.6),
+        0 0 20px rgba(129, 52, 175, 0.4),
+        0 0 28px rgba(245, 133, 41, 0.28);
+      animation: instaGlowPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes instaGlowPulse {
+      0%, 100% {
+        box-shadow:
+          0 0 10px rgba(221, 42, 123, 0.6),
+          0 0 20px rgba(129, 52, 175, 0.4),
+          0 0 28px rgba(245, 133, 41, 0.28);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow:
+          0 0 15px rgba(221, 42, 123, 0.9),
+          0 0 28px rgba(129, 52, 175, 0.65),
+          0 0 38px rgba(81, 91, 212, 0.48);
+        transform: scale(1.03);
+      }
     }
 
     .insta-inner {
@@ -591,6 +613,22 @@
       position: relative;
     }
 
+    .call-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #09130f;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #d1fae5;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+      font-size: 0.79rem;
+    }
+
+    .call-banner.active { display: flex; }
+
     .attach-bar {
       display: none;
       align-items: center;
@@ -648,7 +686,7 @@
     .pill-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -661,7 +699,7 @@
       background: transparent;
       border: none;
       color: #ffffff;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       line-height: 1;
       cursor: pointer;
       display: flex;
@@ -670,6 +708,7 @@
       width: 34px;
       height: 34px;
       border-radius: 999px;
+      flex-shrink: 0;
     }
 
     .icon-btn:hover { background: var(--surface-3); }
@@ -677,6 +716,12 @@
     .icon-btn.listening {
       background: #ffffff;
       color: #000000;
+    }
+
+    .icon-btn.calling {
+      background: var(--emerald);
+      color: #000000;
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.65);
     }
 
     .ask-input {
@@ -930,7 +975,7 @@
         <div class="hero-sub">Kameshwar Vidhyamandir • Science Fair 2026–2027 • Std 9 to 12</div>
         <div class="single-starter-wrap">
           <button class="starter-card" type="button" id="mainScienceFairCard">
-            🔬 Theworrie11 Intro, Creator &amp; Kameshwar Vidhyamandir Science Fair 2026–2027 (Std 9 to 12)
+            🔬 Kameshwar Vidhyamandir Science Fair 2026–2027 (Std 9 to 12)
           </button>
         </div>
       </div>
@@ -940,7 +985,11 @@
       <div class="bottom-area">
         <input type="file" id="fileInput" accept="image/*,.pdf" style="display:none;" />
         <input type="file" id="spiralFilesInput" accept="image/*" multiple style="display:none;" />
-        <input type="file" id="logoUploadInput" accept="image/*" style="display:none;" />
+
+        <div class="call-banner" id="callBanner">
+          <span id="callStatusText">📞 Voice Call Active — Speak now...</span>
+          <button type="button" class="mini-btn" id="endCallBannerBtn">End Call</button>
+        </div>
 
         <div class="plus-menu" id="plusMenu">
           <button class="plus-item" type="button" id="uploadPhotoPdfBtn">📎 Upload Photo / PDF</button>
@@ -957,6 +1006,7 @@
           <button class="icon-btn" id="plusBtn" type="button" title="Attach">+</button>
           <input class="ask-input" id="askInput" type="text" placeholder="Ask Theworrie11 anything..." autocomplete="off" />
           <button class="icon-btn" id="camBtn" type="button" title="Take Photo with Camera">📷</button>
+          <button class="icon-btn" id="callBtn" type="button" title="Voice Call with Theworrie11">📞</button>
           <button class="icon-btn" id="micBtn" type="button" title="Speak with Mic">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
@@ -1026,17 +1076,9 @@
         <button class="mini-btn" id="speedCycleBtn" type="button">⚡ Medium-Fast</button>
       </div>
 
-      <div class="setting-row">
-        <span>Theworrie11 Logo</span>
-        <div style="display:flex; gap:6px;">
-          <button class="mini-btn" id="pickLogoFileBtn" type="button">Upload Custom</button>
-          <button class="mini-btn" id="clearLogoBtn" type="button">Default Logo</button>
-        </div>
-      </div>
-
-      <div class="sec-label">Password</div>
-      <input class="field" id="gKey1" type="password" placeholder="Enter password" />
-      <div style="font-size:0.76rem; color:var(--text-muted);">Enter password and click Save.</div>
+      <div class="sec-label">Gemini API Key</div>
+      <input class="field" id="gKey1" type="password" placeholder="Paste AIza... Gemini API key" />
+      <div style="font-size:0.76rem; color:var(--text-muted);">Enter your Gemini API key and click Save.</div>
 
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
         <button class="mini-btn" id="closeSettingsBtn" type="button">Close</button>
@@ -1083,11 +1125,12 @@
       };
 
       const SCIENCE_FAIR_CONTEXT = `
+Use this information ONLY when the user asks about Theworrie11 intro, creator, Kameshwar Vidhyamandir, Science Fair 2026-2027, rooms, or projects. Do NOT mention it in unrelated questions.
 Event: Kameshwar Vidhyamandir Science Fair 2026-2027 (Classes: Std 9 to 12).
 Creator: Kush Chauhan (with help and support from Dhruv Darji and Khushal Suryavanshi).
 Do NOT repeat "Std 9 to 12" after every individual project name; mention Std 9 to 12 once in the event overview.
-When the user asks about Science Fair, intro, creator, school, or projects:
-1) Start with a clear self-introduction of Theworrie11, clearly mentioning creator Kush Chauhan (and support from Dhruv Darji and Khushal Suryavanshi), plus Kameshwar Vidhyamandir Science Fair 2026-2027 (Std 9 to 12) overview.
+When answering Science Fair / intro / creator / rooms / projects:
+1) Introduce Theworrie11, clearly mentioning creator Kush Chauhan (and support from Dhruv Darji and Khushal Suryavanshi), plus Kameshwar Vidhyamandir Science Fair 2026-2027 (Std 9 to 12) overview.
 2) Place the exact marker [SCHOOL_PHOTO_AFTER_FAIR] right after that intro and before the room-by-room project list.
 3) List all rooms and projects clearly:
 - Room No - 108: માનવ આંખનું વર્કિંગ મોડેલ (Human Eye Working Model), ખોરાકમાં ભેળસેળ (Food Adulteration), હિમોડાયાલિસિસનું વર્કિંગ મોડેલ (Hemodialysis Working Model), પાચનતંત્ર વર્કિંગ મોડેલ (Digestive System Working Model), મહિલા સ્વાસ્થ્ય (Women's Health).
@@ -1095,11 +1138,15 @@ When the user asks about Science Fair, intro, creator, school, or projects:
 - Room No - 109: ભૂકંપસૂચક યંત્ર (Seismograph), હાઇડ્રોલિક લિફ્ટનું વર્કિંગ મોડેલ (Hydraulic Lift Working Model), જળવિદ્યુત પાવર પ્લાન્ટ (Hydroelectric Power Plant), ન્યુટનનું ગતિનો સિદ્ધાંત (Newton's Laws of Motion), લેસર ઓડિયો વિઝ્યુલાઇઝર (Laser Audio Visualizer).
 `.trim();
 
+      function isScienceFairOrIntroQuery(text) {
+        return /\b(science\s*fair|kameshwar|vidhyamandir|theworrie\s*11|creator|kush\s*chauhan|dhruv\s*darji|khushal\s*suryavanshi|room\s*no|projects?|intro|who\s+made\s+you|who\s+created\s+you)\b|સાયન્સ\s*ફેર|વિદ્યામંદિર|કુશ\s*ચૌહાણ|ધ્રુવ|ખુશાલ|પ્રોજેક્ટ|સાઇન્સ\s*ફેર|साइंस\s*फेयर|विद्यामंदिर|कुश\s*चौहान|ध्रुव|खुशाल|प्रोजेक्ट/i.test(
+          String(text || "")
+        );
+      }
+
       const $ = (id) => document.getElementById(id);
 
-      let pendingLogoDataUrl = localStorage.getItem("tw11_logo_data") || "";
-
-      function applyBrandVisuals(customSource = pendingLogoDataUrl) {
+      function applyPermanentBrandVisuals() {
         const targets = [
           { img: $("sideLogoImg"), svg: $("sideFallbackSvg") },
           { img: $("heroLogoImg"), svg: $("heroFallbackSvg") },
@@ -1110,30 +1157,21 @@ When the user asks about Science Fair, intro, creator, school, or projects:
           if (!img || !svg) return;
           img.style.display = "block";
           svg.style.display = "none";
-
-          if (customSource) {
-            img.onerror = () => {
+          img.dataset.fb = "0";
+          img.onerror = () => {
+            if (img.dataset.fb !== "1") {
+              img.dataset.fb = "1";
+              img.src = DEFAULT_LOGO_FALLBACK;
+            } else {
               img.style.display = "none";
               svg.style.display = "block";
-            };
-            img.src = customSource;
-          } else {
-            img.dataset.fb = "0";
-            img.onerror = () => {
-              if (img.dataset.fb !== "1") {
-                img.dataset.fb = "1";
-                img.src = DEFAULT_LOGO_FALLBACK;
-              } else {
-                img.style.display = "none";
-                svg.style.display = "block";
-              }
-            };
-            img.src = DEFAULT_LOGO_PRIMARY;
-          }
+            }
+          };
+          img.src = DEFAULT_LOGO_PRIMARY;
         });
       }
 
-      applyBrandVisuals();
+      applyPermanentBrandVisuals();
 
       let voiceEnabled = localStorage.getItem("tw11_voice_on") !== "false";
 
@@ -1250,6 +1288,8 @@ When the user asks about Science Fair, intro, creator, school, or projects:
       let speechResumeInterval = null;
       let activeSpeakBtn = null;
       let activeAbortController = null;
+      let isCallActive = false;
+      let callRecognition = null;
 
       let attachedBase64 = "";
       let attachedMime = "";
@@ -1291,11 +1331,13 @@ When the user asks about Science Fair, intro, creator, school, or projects:
       const chatStream = $("chatStream");
       const centerHero = $("centerHero");
       const micBtn = $("micBtn");
+      const callBtn = $("callBtn");
+      const callBanner = $("callBanner");
+      const callStatusText = $("callStatusText");
       const askInput = $("askInput");
       const plusMenu = $("plusMenu");
       const fileInput = $("fileInput");
       const spiralFilesInput = $("spiralFilesInput");
-      const logoUploadInput = $("logoUploadInput");
       const attachBar = $("attachBar");
       const attachThumb = $("attachThumb");
       const attachLabel = $("attachLabel");
@@ -1313,6 +1355,7 @@ When the user asks about Science Fair, intro, creator, school, or projects:
           e.preventDefault();
           askInput.focus();
         } else if (e.key === "Escape") {
+          stopVoiceCall();
           stopSpeaking();
           [settingsModal, cameraModal, spiralModal, toolModal].forEach((m) => {
             if (m) m.classList.remove("open");
@@ -1520,6 +1563,84 @@ When the user asks about Science Fair, intro, creator, school, or projects:
           try { window.speechSynthesis.cancel(); } catch (_) {}
         }
         resetSpeakButtons();
+      }
+
+      function startCallListenerCycle() {
+        if (!isCallActive) return;
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+          if (callStatusText) callStatusText.textContent = "📞 Call active — type or use mic.";
+          return;
+        }
+        try {
+          if (callRecognition) {
+            try { callRecognition.abort(); } catch (_) {}
+            callRecognition = null;
+          }
+          const rec = new SpeechRec();
+          rec.interimResults = false;
+          rec.lang = "en-IN";
+          callRecognition = rec;
+          if (callStatusText) callStatusText.textContent = "📞 Listening in call... Speak now";
+
+          rec.onresult = async (ev) => {
+            const spoken = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || "";
+            if (spoken.trim() && isCallActive) {
+              if (callStatusText) callStatusText.textContent = "📞 Theworrie11 replying...";
+              await sendMessage(spoken.trim(), { forceVoice: true, fromCall: true });
+            }
+          };
+
+          rec.onerror = () => {
+            if (isCallActive) {
+              setTimeout(() => {
+                if (isCallActive && !isSpeakingActive) startCallListenerCycle();
+              }, 900);
+            }
+          };
+
+          rec.onend = () => {
+            callRecognition = null;
+            if (isCallActive && !isSpeakingActive) {
+              setTimeout(() => {
+                if (isCallActive && !isSpeakingActive) startCallListenerCycle();
+              }, 350);
+            }
+          };
+
+          rec.start();
+        } catch (_) {}
+      }
+
+      function stopVoiceCall() {
+        isCallActive = false;
+        if (callRecognition) {
+          try { callRecognition.abort(); } catch (_) {}
+          callRecognition = null;
+        }
+        if (callBtn) callBtn.classList.remove("calling");
+        if (callBanner) callBanner.classList.remove("active");
+      }
+
+      function toggleVoiceCall() {
+        if (isCallActive) {
+          stopVoiceCall();
+          stopSpeaking();
+          return;
+        }
+        isCallActive = true;
+        if (callBtn) callBtn.classList.add("calling");
+        if (callBanner) callBanner.classList.add("active");
+        if (callStatusText) callStatusText.textContent = "📞 Connected to Theworrie11 Call...";
+        startCallListenerCycle();
+      }
+
+      if (callBtn) callBtn.addEventListener("click", toggleVoiceCall);
+      if ($("endCallBannerBtn")) {
+        $("endCallBannerBtn").addEventListener("click", () => {
+          stopVoiceCall();
+          stopSpeaking();
+        });
       }
 
       function getThreads() {
@@ -1768,14 +1889,18 @@ When the user asks about Science Fair, intro, creator, school, or projects:
         return chunks.slice(0, 45);
       }
 
-      function speakText(rawText, triggerBtn) {
-        if (!voiceEnabled || !("speechSynthesis" in window)) return;
+      function speakText(rawText, triggerBtn, onDoneCallback = null) {
+        if (!("speechSynthesis" in window)) {
+          if (onDoneCallback) onDoneCallback();
+          return;
+        }
         try {
           stopSpeaking();
           const currentSession = speechSessionId;
           const clean = cleanSpeechText(rawText);
           if (!clean) {
             resetSpeakButtons();
+            if (onDoneCallback) onDoneCallback();
             return;
           }
 
@@ -1791,6 +1916,7 @@ When the user asks about Science Fair, intro, creator, school, or projects:
           const chunks = splitSpeechChunks(clean);
           if (!chunks.length) {
             resetSpeakButtons();
+            if (onDoneCallback) onDoneCallback();
             return;
           }
 
@@ -1817,6 +1943,7 @@ When the user asks about Science Fair, intro, creator, school, or projects:
             if (currentSession !== speechSessionId) return;
             if (idx >= chunks.length) {
               resetSpeakButtons();
+              if (onDoneCallback) onDoneCallback();
               return;
             }
 
@@ -1865,6 +1992,7 @@ When the user asks about Science Fair, intro, creator, school, or projects:
           speakNextChunk();
         } catch (_) {
           resetSpeakButtons();
+          if (onDoneCallback) onDoneCallback();
         }
       }
 
@@ -1894,6 +2022,7 @@ When the user asks about Science Fair, intro, creator, school, or projects:
 
       if ($("newChatBtn")) {
         $("newChatBtn").addEventListener("click", () => {
+          stopVoiceCall();
           stopSpeaking();
           if (activeAbortController) {
             try { activeAbortController.abort(); } catch (_) {}
@@ -1914,50 +2043,20 @@ When the user asks about Science Fair, intro, creator, school, or projects:
 
       if ($("mainScienceFairCard")) {
         $("mainScienceFairCard").addEventListener("click", () => {
-          sendMessage(
-            "Give Theworrie11's self-introduction, mention creator Kush Chauhan (with help and support from Dhruv Darji and Khushal Suryavanshi), and share Kameshwar Vidhyamandir Science Fair 2026-2027 (Std 9 to 12) overview, campus photo, and all rooms and projects."
-          );
+          sendMessage("Kameshwar Vidhyamandir Science Fair 2026-2027");
         });
       }
 
       if ($("settingsBtn") && settingsModal) {
         $("settingsBtn").addEventListener("click", () => {
           if ($("gKey1")) $("gKey1").value = getPrimaryGeminiKey();
-          pendingLogoDataUrl = localStorage.getItem("tw11_logo_data") || "";
-          applyBrandVisuals(pendingLogoDataUrl);
+          applyPermanentBrandVisuals();
           settingsModal.classList.add("open");
-        });
-      }
-
-      if ($("pickLogoFileBtn") && logoUploadInput) {
-        $("pickLogoFileBtn").addEventListener("click", () => logoUploadInput.click());
-      }
-
-      if (logoUploadInput) {
-        logoUploadInput.addEventListener("change", (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file || !file.type.startsWith("image/")) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            pendingLogoDataUrl = String(reader.result || "");
-            applyBrandVisuals(pendingLogoDataUrl);
-          };
-          reader.readAsDataURL(file);
-          logoUploadInput.value = "";
-        });
-      }
-
-      if ($("clearLogoBtn")) {
-        $("clearLogoBtn").addEventListener("click", () => {
-          pendingLogoDataUrl = "";
-          applyBrandVisuals("");
         });
       }
 
       if ($("closeSettingsBtn") && settingsModal) {
         $("closeSettingsBtn").addEventListener("click", () => {
-          pendingLogoDataUrl = localStorage.getItem("tw11_logo_data") || "";
-          applyBrandVisuals(pendingLogoDataUrl);
           settingsModal.classList.remove("open");
         });
       }
@@ -1967,12 +2066,7 @@ When the user asks about Science Fair, intro, creator, school, or projects:
           const keyVal = $("gKey1") ? $("gKey1").value.trim() : "";
           localStorage.setItem("tw11_g1", keyVal);
           localStorage.setItem("tw11_key_1", keyVal);
-          if (pendingLogoDataUrl) {
-            localStorage.setItem("tw11_logo_data", pendingLogoDataUrl);
-          } else {
-            localStorage.removeItem("tw11_logo_data");
-          }
-          applyBrandVisuals(pendingLogoDataUrl);
+          applyPermanentBrandVisuals();
           settingsModal.classList.remove("open");
         });
       }
@@ -2075,14 +2169,17 @@ When the user asks about Science Fair, intro, creator, school, or projects:
       }
 
       function renderCleanHtml(raw, promptUsed = "") {
-        const cleanedRaw = String(raw || "").trim();
-        const hasExplicitMarker = /\[SCHOOL_PHOTO_AFTER_FAIR\]/.test(cleanedRaw);
-        const isFairTopic = /science\s*fair|kameshwar|vidhyamandir|સાયન્સ\s*ફેર|વિદ્યામંદિર|साइंस\s*फेयर|विद्यामंदिर/i.test(
-          (promptUsed || "") + " " + cleanedRaw
-        );
+        let cleanedRaw = String(raw || "").trim();
+        const showFairDetails = isScienceFairOrIntroQuery(promptUsed);
 
+        if (!showFairDetails) {
+          cleanedRaw = cleanedRaw.replace(/\[SCHOOL_PHOTO_AFTER_FAIR\]/g, "");
+        }
+
+        const hasExplicitMarker = /\[SCHOOL_PHOTO_AFTER_FAIR\]/.test(cleanedRaw);
         let prepared = cleanedRaw;
-        if (!hasExplicitMarker && isFairTopic) {
+
+        if (showFairDetails && !hasExplicitMarker) {
           const roomIdx = prepared.search(/(?:^|\n)\s*(?:-|\*|#|\d+\.)?\s*Room\s*(?:No|Number)?\s*[:\-–—]?\s*10[890]/i);
           if (roomIdx > 20) {
             prepared = prepared.slice(0, roomIdx) + "\n[SCHOOL_PHOTO_AFTER_FAIR]\n" + prepared.slice(roomIdx);
@@ -2106,7 +2203,7 @@ When the user asks about Science Fair, intro, creator, school, or projects:
           .replace(/^\s*---+\s*$/gm, "<hr>")
           .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
           .replace(/`([^`\n]+)`/g, "<code>$1</code>")
-          .replace(/\[SCHOOL_PHOTO_AFTER_FAIR\]/g, "%%SCHOOLPHOTO%%");
+          .replace(/\[SCHOOL_PHOTO_AFTER_FAIR\]/g, showFairDetails ? "%%SCHOOLPHOTO%%" : "");
 
         const lines = prepared.split("\n");
         const out = [];
@@ -2127,7 +2224,7 @@ When the user asks about Science Fair, intro, creator, school, or projects:
         if (inList) out.push("</ul>");
 
         let html = out.join("\n").replace(/(<br>\s*){2,}/g, "<br>").replace(/<p>\s*<\/p>/g, "");
-        html = html.replace(/%%SCHOOLPHOTO%%/g, buildSchoolPhotoCardHtml());
+        html = html.replace(/%%SCHOOLPHOTO%%/g, showFairDetails ? buildSchoolPhotoCardHtml() : "");
         codeBlocks.forEach((cb, i) => {
           html = html.replace(
             "%%CODEBLOCK" + i + "%%",
@@ -2139,12 +2236,37 @@ When the user asks about Science Fair, intro, creator, school, or projects:
 
       function getAutoLanguageRule(userPrompt) {
         if (/[\u0A80-\u0AFF]/.test(userPrompt)) {
-          return "The user wrote in Gujarati. Reply naturally in Gujarati (ગુજરાતી).";
+          return "Reply strictly in Gujarati (ગુજરાતી).";
         }
         if (/[\u0900-\u097F]/.test(userPrompt)) {
-          return "The user wrote in Hindi. Reply naturally in Hindi (हिंदी).";
+          return "Reply strictly in Hindi (हिंदी).";
         }
-        return "Detect the language of the user's message automatically and reply in that same language.";
+        return "Reply strictly in English unless the user explicitly asks for another language.";
+      }
+
+      function collectAnyText(node, seen = new Set()) {
+        if (!node || typeof node !== "object" || seen.has(node)) return "";
+        seen.add(node);
+        if (typeof node.text === "string" && node.text.trim()) {
+          return node.text.trim();
+        }
+        const parts = [];
+        for (const key of Object.keys(node)) {
+          if (key === "id" || key === "role" || key === "status" || key === "mime_type" || key === "data") continue;
+          const val = node[key];
+          if (typeof val === "string" && key === "output" && val.trim()) {
+            parts.push(val.trim());
+          } else if (Array.isArray(val)) {
+            val.forEach((item) => {
+              const t = collectAnyText(item, seen);
+              if (t) parts.push(t);
+            });
+          } else if (val && typeof val === "object") {
+            const t = collectAnyText(val, seen);
+            if (t) parts.push(t);
+          }
+        }
+        return parts.join("\n\n").trim();
       }
 
       function extractInteractionText(data) {
@@ -2158,43 +2280,89 @@ When the user asks about Science Fair, intro, creator, school, or projects:
         }
         if (Array.isArray(data.outputs)) {
           const outText = data.outputs
-            .filter((o) => o && typeof o.text === "string" && o.text.trim())
-            .map((o) => o.text.trim())
+            .map((o) => (typeof o === "string" ? o.trim() : (o && typeof o.text === "string" ? o.text.trim() : collectAnyText(o))))
+            .filter(Boolean)
             .join("\n\n");
           if (outText) return outText;
         }
         if (Array.isArray(data.candidates) && data.candidates[0]?.content?.parts) {
-          return data.candidates[0].content.parts
+          const candText = data.candidates[0].content.parts
             .filter((p) => p && typeof p.text === "string")
             .map((p) => p.text)
             .join("\n\n");
+          if (candText.trim()) return candText.trim();
         }
-        return typeof data.output === "string" ? data.output : "";
+        if (typeof data.output === "string" && data.output.trim()) {
+          return data.output.trim();
+        }
+        return collectAnyText(data.output || data);
       }
 
-      function extractLatestInteractionId(data) {
-        if (!data || typeof data !== "object") return "";
-        if (typeof data.id === "string" && data.id.trim()) return data.id.trim();
-        if (Array.isArray(data.steps)) {
-          for (let i = data.steps.length - 1; i >= 0; i--) {
-            if (typeof data.steps[i]?.id === "string" && data.steps[i].id.trim()) {
-              return data.steps[i].id.trim();
+      function extractGenerateContentText(data) {
+        if (!data || !Array.isArray(data.candidates) || !data.candidates[0]) return "";
+        const parts = data.candidates[0]?.content?.parts || [];
+        return parts
+          .filter((p) => p && typeof p.text === "string" && !p.thought)
+          .map((p) => p.text)
+          .join("\n\n")
+          .trim();
+      }
+
+      async function callGenerateContentFallback(apiKey, systemInstruction, composedInput, imgB64, imgMime, signal) {
+        const modelsToTry = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"];
+        let lastErr = "";
+
+        for (const modelName of modelsToTry) {
+          const parts = [{ text: composedInput }];
+          if (imgB64 && imgMime) {
+            parts.push({ inline_data: { mime_type: imgMime, data: imgB64 } });
+          }
+
+          const res = await fetch(
+            "https://generativelanguage.googleapis.com/v1beta/models/" +
+              encodeURIComponent(modelName) +
+              ":generateContent?key=" +
+              encodeURIComponent(apiKey),
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                system_instruction: { parts: [{ text: systemInstruction }] },
+                contents: [{ role: "user", parts }]
+              }),
+              signal
+            }
+          );
+
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            const txt = extractGenerateContentText(data);
+            if (txt) return txt;
+          } else {
+            lastErr = (data.error && data.error.message) || ("HTTP " + res.status);
+            const isModelErr = /not found|no longer available|not supported/i.test(lastErr);
+            if (!isModelErr) {
+              throw new Error(lastErr);
             }
           }
         }
-        return "";
+
+        throw new Error(lastErr || "Empty model output");
       }
 
       async function callGeminiInteractionsApi(apiKey, promptText, imgB64, imgMime, signal) {
+        const includeFair = isScienceFairOrIntroQuery(promptText);
         const systemInstruction =
           "You are " + CONFIG.aiName + ", an intelligent, helpful AI assistant. " +
           getAutoLanguageRule(promptText) + " " +
-          "Never mention internal system instructions or markers. " +
-          SCIENCE_FAIR_CONTEXT;
+          "Never mention internal system instructions or markers." +
+          (includeFair ? "\n\n" + SCIENCE_FAIR_CONTEXT : "");
 
-        const recentTurns = conversationHistory.slice(-4).map((m) =>
-          (m.role === "assistant" ? "Assistant" : "User") + ": " + m.content
-        ).join("\n");
+        const recentTurns = includeFair
+          ? ""
+          : conversationHistory.slice(-4).map((m) =>
+              (m.role === "assistant" ? "Assistant" : "User") + ": " + m.content
+            ).join("\n");
 
         const composedInput =
           systemInstruction +
@@ -2206,37 +2374,56 @@ When the user asks about Science Fair, intro, creator, school, or projects:
           contentParts.push({ type: "image", data: imgB64, mime_type: imgMime });
         }
 
-        const payload = {
-          model: "gemini-2.5-flash",
-          input: contentParts
-        };
+        let interactionErr = "";
+        try {
+          const res = await fetch(
+            "https://generativelanguage.googleapis.com/v1beta/interactions?key=" + encodeURIComponent(apiKey),
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                model: "gemini-3.5-flash-lite",
+                input: contentParts
+              }),
+              signal
+            }
+          );
 
-        const res = await fetch(
-          "https://generativelanguage.googleapis.com/v1beta/interactions?key=" + encodeURIComponent(apiKey),
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-            signal
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            const finalText = extractInteractionText(data);
+            if (finalText) {
+              return { text: finalText };
+            }
+          } else {
+            interactionErr = (data.error && data.error.message) || ("Request failed (" + res.status + ")");
           }
-        );
-
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error((data.error && data.error.message) || ("Request failed (" + res.status + ")"));
+        } catch (err) {
+          if (err && err.name === "AbortError") throw err;
+          interactionErr = (err && err.message) || "Interactions endpoint error";
         }
 
-        const finalText = extractInteractionText(data);
-        const interactionId = extractLatestInteractionId(data);
-        return { text: finalText, interactionId };
+        try {
+          const fallbackText = await callGenerateContentFallback(
+            apiKey,
+            systemInstruction,
+            composedInput,
+            imgB64,
+            imgMime,
+            signal
+          );
+          return { text: fallbackText };
+        } catch (fbErr) {
+          if (fbErr && fbErr.name === "AbortError") throw fbErr;
+          throw new Error((fbErr && fbErr.message) || interactionErr || "No response received.");
+        }
       }
 
       async function generateReply(promptText, imgB64, imgMime) {
         const apiKey = getPrimaryGeminiKey();
         if (!apiKey) {
           return {
-            text: "Please open **Settings (⚙)**, enter your **Password**, and click **Save**.",
-            interactionId: ""
+            text: "Please open **Settings (⚙)**, enter your **Gemini API Key**, and click **Save**."
           };
         }
 
@@ -2249,11 +2436,10 @@ When the user asks about Science Fair, intro, creator, school, or projects:
           return await callGeminiInteractionsApi(apiKey, promptText, imgB64, imgMime, activeAbortController.signal);
         } catch (err) {
           if (err && err.name === "AbortError") {
-            return { text: "Response stopped.", interactionId: "" };
+            return { text: "Response stopped." };
           }
           return {
-            text: "Could not complete request: " + ((err && err.message) || "Network error"),
-            interactionId: ""
+            text: "Could not complete request: " + ((err && err.message) || "Network error")
           };
         } finally {
           activeAbortController = null;
@@ -2301,7 +2487,7 @@ When the user asks about Science Fair, intro, creator, school, or projects:
         aiDiv.appendChild(actions);
       }
 
-      async function sendMessage(rawText) {
+      async function sendMessage(rawText, opts = {}) {
         const text = (rawText || "").trim();
         let effectivePrompt = text;
         if (attachedPdfText) {
@@ -2352,7 +2538,7 @@ When the user asks about Science Fair, intro, creator, school, or projects:
         }
 
         const resultObj = await generateReply(effectivePrompt || "Describe this image.", snapB64, snapMime);
-        const reply = resultObj.text || "No response received.";
+        const reply = (resultObj && resultObj.text && resultObj.text.trim()) || "Could not complete request: Empty response.";
         aiDiv.innerHTML = "";
 
         const richBody = document.createElement("div");
@@ -2370,9 +2556,16 @@ When the user asks about Science Fair, intro, creator, school, or projects:
           { role: "ai", text: reply, promptUsed: displayUserText }
         );
 
-        if (voiceEnabled && reply) {
+        const shouldSpeak = Boolean(reply) && (voiceEnabled || opts.forceVoice);
+        if (shouldSpeak) {
           const speakBtnRef = aiDiv.querySelector(".mini-btn");
-          speakText(reply, speakBtnRef || null);
+          speakText(reply, speakBtnRef || null, () => {
+            if (opts.fromCall && isCallActive) {
+              startCallListenerCycle();
+            }
+          });
+        } else if (opts.fromCall && isCallActive) {
+          startCallListenerCycle();
         }
       }
 
