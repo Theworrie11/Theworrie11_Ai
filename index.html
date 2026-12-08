@@ -3,430 +3,318 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Theworrie11 — Kameshwar Vidhyamandir Science Fair 2026-2027</title>
-  <script>
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']]
-      },
-      svg: { fontCache: 'global' }
-    };
-  </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <title>Theworrie11 • Kameshwar Vidhyamandir Science Fair 2026–2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
-      --bg: #030406;
-      --bubble-sidebar: rgba(14, 16, 20, 0.62);
-      --bubble-surface: rgba(10, 12, 16, 0.58);
-      --bubble-card: rgba(24, 27, 34, 0.56);
-      --bubble-hover: rgba(42, 47, 58, 0.72);
-      --bubble-border: rgba(255, 255, 255, 0.13);
-      --bubble-border-bright: rgba(255, 255, 255, 0.34);
-      --text: #f7f8fa;
-      --muted: #9aa2b1;
-      --silver: #e5e7eb;
-      --silver-soft: rgba(255, 255, 255, 0.12);
+      --bg-black: #000000;
+      --surface-1: #060709;
+      --surface-2: #0c0e12;
+      --surface-3: #14171e;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.26);
+      --text-main: #ffffff;
+      --text-sub: #d4d4d8;
+      --text-muted: #8e8e98;
       --emerald: #34d399;
+      --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background:
-        radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.07), transparent 36%),
-        radial-gradient(circle at 82% 20%, rgba(212, 212, 216, 0.05), transparent 40%),
-        radial-gradient(circle at 50% 88%, rgba(255, 255, 255, 0.04), transparent 45%),
-        var(--bg);
-      color: var(--text);
       height: 100vh;
       overflow: hidden;
+      background: var(--bg-black);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
     }
 
     .app {
       display: grid;
       grid-template-columns: 268px 1fr;
       height: 100vh;
-      padding: 12px;
-      gap: 12px;
+      gap: 10px;
+      padding: 10px;
+      background: var(--bg-black);
     }
 
+    /* Sidebar */
     .sidebar {
-      background: var(--bubble-sidebar);
-      backdrop-filter: blur(24px) saturate(135%);
-      -webkit-backdrop-filter: blur(24px) saturate(135%);
-      border-radius: 28px;
-      padding: 16px 12px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
-      border: 1px solid var(--bubble-border);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .brand-row {
       display: flex;
       align-items: center;
       gap: 11px;
-      padding: 4px 6px 12px;
+      margin-bottom: 12px;
     }
 
     .crest-badge {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 999px;
-      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.18), rgba(10, 12, 16, 0.85));
-      border: 1px solid var(--bubble-border-bright);
+      background: var(--surface-3);
+      border: 1px solid var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
       overflow: hidden;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .crest-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand-title {
-      font-size: 1.22rem;
+      font-size: 1.12rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #ffffff;
     }
 
-    .event-glass-tag {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      font-size: 0.72rem;
-      color: #e5e7eb;
-      background: var(--bubble-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--bubble-border);
-      border-radius: 999px;
-      padding: 7px 12px;
-      margin-bottom: 10px;
-      line-height: 1.3;
-      text-align: center;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    .school-mini-logo {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      object-fit: cover;
-      flex-shrink: 0;
+    .event-tag {
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      line-height: 1.45;
     }
 
     .side-btn {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: var(--bubble-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      color: #f4f4f5;
-      border: 1px solid var(--bubble-border);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.88rem;
+      gap: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 13px;
+      border-radius: 13px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
       font-weight: 500;
       cursor: pointer;
-      transition: background 0.12s ease, border-color 0.12s ease;
       margin-bottom: 8px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: background 0.12s ease, border-color 0.12s ease;
     }
 
     .side-btn:hover {
-      background: var(--bubble-hover);
-      border-color: var(--bubble-border-bright);
+      background: var(--surface-3);
+      border-color: var(--border-strong);
     }
 
     .more-panel {
       display: none;
       flex-direction: column;
       gap: 4px;
-      background: rgba(12, 14, 18, 0.78);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--bubble-border);
-      border-radius: 20px;
-      padding: 7px;
+      background: #040405;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
       margin-bottom: 10px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     .more-panel.open { display: flex; }
 
     .more-item {
       background: transparent;
-      color: #e4e4e7;
       border: none;
+      color: var(--text-sub);
       text-align: left;
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 0.82rem;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .more-item:hover {
-      background: var(--silver-soft);
+      background: var(--surface-3);
       color: #ffffff;
     }
 
     .recent-wrap {
-      flex: 1;
+      margin-top: 8px;
       overflow-y: auto;
-      margin-top: 4px;
-      padding-right: 2px;
+      max-height: 250px;
     }
 
     .recent-heading {
       font-size: 0.7rem;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--muted);
-      padding: 6px 10px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      padding-left: 4px;
     }
 
     .recent-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
-      border-radius: 999px;
-      padding-right: 6px;
+      gap: 6px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      margin-bottom: 3px;
+      border: 1px solid transparent;
     }
 
-    .recent-row:hover { background: var(--bubble-card); }
-    .recent-row.active {
-      background: var(--bubble-hover);
-      border: 1px solid var(--bubble-border-bright);
+    .recent-row.active, .recent-row:hover {
+      background: var(--surface-2);
+      border-color: var(--border);
     }
 
     .recent-item {
       flex: 1;
-      font-size: 0.82rem;
-      color: #c7cdd8;
-      padding: 7px 12px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       cursor: pointer;
     }
 
-    .recent-row:hover .recent-item,
-    .recent-row.active .recent-item { color: #ffffff; }
-
-    .recent-acts {
-      display: none;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .recent-row:hover .recent-acts,
-    .recent-row.active .recent-acts { display: flex; }
-
     .rec-act-btn {
       background: transparent;
       border: none;
-      color: var(--muted);
-      font-size: 0.75rem;
-      padding: 4px 6px;
-      border-radius: 999px;
+      color: var(--text-muted);
       cursor: pointer;
+      font-size: 0.76rem;
     }
 
-    .rec-act-btn:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+    .rec-act-btn:hover { color: #ffffff; }
 
     .profile-row {
       display: flex;
       align-items: center;
       gap: 11px;
-      padding: 10px 6px 2px;
-      border-top: 1px solid var(--bubble-border);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
-    .avatar {
-      width: 38px;
-      height: 38px;
+    .insta-ring {
+      width: 40px;
+      height: 40px;
+      padding: 2.5px;
       border-radius: 999px;
-      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.24), rgba(20, 23, 30, 0.85));
-      border: 1px solid var(--bubble-border-bright);
+      background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      font-size: 0.86rem;
-      color: #ffffff;
       flex-shrink: 0;
     }
 
+    .insta-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: #000000;
+      border: 2px solid #000000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .insta-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .profile-name {
-      font-size: 0.96rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: #ffffff;
     }
 
+    .profile-role {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+
+    /* Main Workspace */
     .main {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 22px;
       display: flex;
       flex-direction: column;
-      height: calc(100vh - 24px);
-      position: relative;
+      height: 100%;
       overflow: hidden;
-      background: var(--bubble-surface);
-      backdrop-filter: blur(26px) saturate(140%);
-      -webkit-backdrop-filter: blur(26px) saturate(140%);
-      border: 1px solid var(--bubble-border);
-      border-radius: 28px;
-      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
-      gap: 8px;
-      flex-wrap: wrap;
-      background: rgba(14, 16, 22, 0.52);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--bubble-border);
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #040406;
     }
 
-    .top-left {
+    .top-brand-mini {
       display: flex;
       align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .voice-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bubble-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--bubble-border);
-      color: #e4e4e7;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    .voice-chip:hover {
-      background: var(--bubble-hover);
-      border-color: var(--bubble-border-bright);
-      color: #ffffff;
-    }
-
-    .voice-chip.on {
-      border-color: rgba(255, 255, 255, 0.36);
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .voice-chip.gain-boosted {
-      border-color: rgba(52, 211, 153, 0.55);
-      color: #ecfdf5;
-      background: rgba(52, 211, 153, 0.16);
-    }
-
-    .voice-chip.call-active,
-    .voice-chip.reading-active {
-      background: #ffffff;
-      color: #050608;
-      border-color: #ffffff;
+      gap: 8px;
+      font-size: 0.88rem;
       font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-sub);
     }
 
-    .lang-select {
-      background: var(--bubble-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--bubble-border);
-      color: #f4f4f5;
-      padding: 6px 12px;
+    .status-dot {
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      outline: none;
-      cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    .lang-select option {
-      background: #0c0e13;
-      color: #ffffff;
-    }
-
-    .lang-select:focus { border-color: var(--bubble-border-bright); }
-
-    .think-group {
-      display: inline-flex;
-      align-items: center;
-      background: var(--bubble-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--bubble-border);
-      border-radius: 999px;
-      padding: 2px;
-      gap: 2px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    .think-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 0.72rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .think-btn:hover { color: #ffffff; }
-
-    .think-btn.active {
-      background: #ffffff;
-      color: #050608;
-      font-weight: 600;
+      background: var(--emerald);
     }
 
     .version-btn {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: var(--bubble-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--bubble-border);
-      color: #f4f4f5;
-      font-size: 0.84rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: background 0.12s ease, border-color 0.12s ease;
     }
 
     .version-btn:hover {
-      background: var(--bubble-hover);
-      border-color: var(--bubble-border-bright);
+      background: var(--surface-3);
+      border-color: var(--border-strong);
     }
 
+    /* Center Hero */
     .center-hero {
       flex: 1;
       display: flex;
@@ -434,88 +322,84 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 11px;
-      padding: 16px;
+      gap: 13px;
+      padding: 20px;
     }
 
     .hero-crest {
-      width: 96px;
-      height: 96px;
+      width: 112px;
+      height: 112px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 999px;
-      background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.18), rgba(16, 19, 25, 0.75));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--bubble-border-bright);
+      background: #050507;
+      border: 1px solid var(--border-strong);
       overflow: hidden;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.28);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85);
     }
 
-    .hero-logo-img {
+    .hero-crest img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 999px;
+      display: block;
     }
 
     .hero-title {
-      font-size: 2.1rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-size: 2.7rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
       color: #ffffff;
+      line-height: 1.08;
     }
 
     .hero-sub {
       font-size: 0.84rem;
-      color: #e4e4e7;
-      background: var(--bubble-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--bubble-border);
+      font-weight: 500;
+      color: var(--text-sub);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       padding: 6px 16px;
       border-radius: 999px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
-    .starter-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(180px, 1fr));
-      gap: 9px;
-      max-width: 580px;
+    .single-starter-wrap {
+      max-width: 540px;
       width: 100%;
       margin-top: 6px;
     }
 
     .starter-card {
-      background: var(--bubble-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--bubble-border);
-      color: #f4f4f5;
-      padding: 11px 16px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      text-align: left;
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      padding: 14px 20px;
+      border-radius: 18px;
+      font-family: var(--font-sans);
+      font-size: 0.87rem;
+      font-weight: 500;
+      line-height: 1.45;
+      text-align: center;
       cursor: pointer;
-      transition: background 0.12s ease, border-color 0.12s ease;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: background 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
     }
 
     .starter-card:hover {
-      background: var(--bubble-hover);
-      border-color: var(--bubble-border-bright);
-      color: #ffffff;
+      background: var(--surface-3);
+      border-color: #ffffff;
+      transform: translateY(-1px);
     }
 
+    /* Chat Stream */
     .chat-stream {
       display: none;
       flex: 1;
       overflow-y: auto;
       padding: 18px 22px 22px;
       flex-direction: column;
-      gap: 15px;
+      gap: 14px;
       max-width: 860px;
       width: 100%;
       margin: 0 auto;
@@ -524,38 +408,42 @@
     .chat-stream.active { display: flex; }
 
     .msg {
-      border-radius: 24px;
+      border-radius: 20px;
       padding: 14px 18px;
       font-size: 0.94rem;
-      line-height: 1.62;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      line-height: 1.68;
+      letter-spacing: -0.005em;
     }
 
     .msg.user {
       align-self: flex-end;
       max-width: 76%;
-      background: radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.18), rgba(28, 32, 40, 0.76));
-      border: 1px solid var(--bubble-border-bright);
+      background: var(--surface-3);
+      border: 1px solid var(--border-strong);
       color: #ffffff;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
     .msg.user img {
       display: block;
       max-width: 230px;
       max-height: 170px;
-      border-radius: 14px;
+      border-radius: 12px;
       margin-bottom: 8px;
     }
 
     .msg.ai {
       align-self: flex-start;
       width: 100%;
-      background: rgba(18, 21, 27, 0.64);
-      border: 1px solid var(--bubble-border);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       color: #f4f4f5;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .thinking-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .thinking-dots {
@@ -571,17 +459,41 @@
       border-radius: 50%;
       background: #ffffff;
       display: inline-block;
-      animation: waveDot 0.85s infinite ease-in-out;
+      animation: waveDot 0.8s infinite ease-in-out;
     }
 
     .thinking-dots span:nth-child(2) {
-      background: #d4d4d8;
+      background: #a1a1aa;
       animation-delay: 0.12s;
     }
 
     .thinking-dots span:nth-child(3) {
-      background: #a1a1aa;
+      background: #71717a;
       animation-delay: 0.24s;
+    }
+
+    .school-photo-card {
+      margin: 12px 0;
+      background: #040406;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 10px;
+      max-width: 540px;
+    }
+
+    .school-photo-card img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 11px;
+      display: block;
+    }
+
+    .school-photo-caption {
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      margin-top: 7px;
+      text-align: center;
     }
 
     .msg-actions {
@@ -590,44 +502,51 @@
       flex-wrap: wrap;
       margin-top: 11px;
       padding-top: 9px;
-      border-top: 1px solid var(--bubble-border);
+      border-top: 1px solid var(--border);
     }
 
     .mini-btn {
-      background: var(--bubble-card);
-      color: #e4e4e7;
-      border: 1px solid var(--bubble-border);
+      background: var(--surface-3);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
       padding: 5px 12px;
       border-radius: 999px;
+      font-family: var(--font-sans);
       font-size: 0.75rem;
+      font-weight: 500;
       cursor: pointer;
     }
 
     .mini-btn:hover {
-      background: var(--bubble-hover);
-      border-color: var(--bubble-border-bright);
+      background: #1f222b;
+      border-color: var(--border-strong);
       color: #ffffff;
     }
 
     .mini-btn.speaking-now {
       background: #ffffff;
-      color: #050608;
+      color: #000000;
       border-color: #ffffff;
       font-weight: 600;
     }
 
-    .rich h1, .rich h2, .rich h3 { margin: 9px 0 5px; color: #ffffff; }
+    .rich h1, .rich h2, .rich h3 {
+      margin: 10px 0 5px;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
     .rich p { margin: 5px 0; }
     .rich ul, .rich ol { margin: 5px 0 9px 20px; }
     .rich li { margin: 3px 0; }
-    .rich hr { border: none; border-top: 1px solid var(--bubble-border); margin: 10px 0; }
+    .rich hr { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
     .rich code {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid var(--bubble-border);
+      font-family: var(--font-mono);
+      background: #181a20;
+      border: 1px solid var(--border);
       color: #ffffff;
       padding: 2px 6px;
       border-radius: 6px;
-      font-size: 0.88em;
+      font-size: 0.85em;
     }
     .code-wrap {
       position: relative;
@@ -637,82 +556,39 @@
       position: absolute;
       top: 8px;
       right: 8px;
-      background: rgba(28, 32, 40, 0.88);
+      background: var(--surface-3);
       color: #f4f4f5;
-      border: 1px solid var(--bubble-border);
+      border: 1px solid var(--border);
       border-radius: 999px;
       padding: 3px 10px;
+      font-family: var(--font-sans);
       font-size: 0.72rem;
       cursor: pointer;
     }
-    .copy-code-btn:hover {
-      border-color: var(--bubble-border-bright);
-      color: #ffffff;
-    }
     .rich pre {
-      background: rgba(6, 7, 10, 0.84);
-      border: 1px solid var(--bubble-border);
-      border-radius: 16px;
+      background: #040406;
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 12px;
       padding-top: 32px;
       overflow-x: auto;
     }
     .rich pre code {
+      font-family: var(--font-mono);
       background: transparent;
       border: none;
       color: #e4e4e7;
       padding: 0;
+      font-size: 0.84rem;
     }
 
-    .chart-box {
-      margin-top: 10px;
-      background: rgba(12, 14, 18, 0.76);
-      border: 1px solid var(--bubble-border);
-      border-radius: 16px;
-      padding: 12px;
-      max-width: 560px;
-    }
-
-    .gen-img {
-      margin-top: 10px;
-      max-width: 400px;
-      width: 100%;
-      border-radius: 16px;
-      border: 1px solid var(--bubble-border);
-      display: block;
-    }
-
+    /* Bottom Bar */
     .bottom-area {
       max-width: 860px;
       width: 100%;
       margin: 0 auto;
-      padding: 8px 14px 8px;
+      padding: 8px 14px 10px;
       position: relative;
-    }
-
-    .quick-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 7px;
-    }
-
-    .quick-pill {
-      background: var(--bubble-card);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: #e4e4e7;
-      border: 1px solid var(--bubble-border);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      cursor: pointer;
-    }
-
-    .quick-pill:hover {
-      background: var(--bubble-hover);
-      color: #ffffff;
-      border-color: var(--bubble-border-bright);
     }
 
     .attach-bar {
@@ -720,10 +596,8 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      background: var(--bubble-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--bubble-border-bright);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
       padding: 7px 14px;
       border-radius: 999px;
       margin-bottom: 7px;
@@ -743,19 +617,16 @@
     .plus-menu {
       display: none;
       position: absolute;
-      bottom: 84px;
+      bottom: 74px;
       left: 16px;
-      background: rgba(15, 18, 24, 0.88);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--bubble-border);
-      border-radius: 22px;
-      padding: 7px;
-      min-width: 235px;
+      background: #08090c;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 6px;
+      min-width: 215px;
       flex-direction: column;
       gap: 3px;
       z-index: 30;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .plus-menu.open { display: flex; }
@@ -766,36 +637,31 @@
       color: #f4f4f5;
       text-align: left;
       padding: 8px 12px;
-      border-radius: 12px;
+      border-radius: 11px;
+      font-family: var(--font-sans);
       font-size: 0.84rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 9px;
     }
 
-    .plus-item:hover { background: var(--silver-soft); }
+    .plus-item:hover { background: var(--surface-3); }
 
     .pill-bar {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--bubble-card);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--bubble-border);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       border-radius: 999px;
       padding: 8px 14px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
-    .pill-bar:focus-within { border-color: var(--bubble-border-bright); }
+    .pill-bar:focus-within { border-color: var(--border-strong); }
 
     .icon-btn {
       background: transparent;
       border: none;
       color: #ffffff;
-      font-size: 1.22rem;
+      font-size: 1.2rem;
       line-height: 1;
       cursor: pointer;
       display: flex;
@@ -806,11 +672,11 @@
       border-radius: 999px;
     }
 
-    .icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .icon-btn:hover { background: var(--surface-3); }
 
     .icon-btn.listening {
       background: #ffffff;
-      color: #050608;
+      color: #000000;
     }
 
     .ask-input {
@@ -819,26 +685,26 @@
       border: none;
       outline: none;
       color: #ffffff;
+      font-family: var(--font-sans);
       font-size: 0.95rem;
       min-width: 0;
     }
 
-    .ask-input::placeholder { color: #9ca3af; }
+    .ask-input::placeholder { color: #71717a; }
 
     .disclaimer {
       text-align: center;
       font-size: 0.7rem;
-      color: var(--muted);
+      color: var(--text-muted);
       margin-top: 7px;
     }
 
+    /* Modals */
     .modal-bg {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.84);
       align-items: center;
       justify-content: center;
       z-index: 60;
@@ -848,58 +714,70 @@
     .modal-bg.open { display: flex; }
 
     .modal {
-      background: rgba(16, 19, 25, 0.9);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid var(--bubble-border);
-      border-radius: 26px;
+      background: #090a0d;
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
       padding: 18px;
-      max-width: 530px;
+      max-width: 510px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 9px;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
     }
 
     .cam-video {
       width: 100%;
       max-height: 270px;
-      border-radius: 16px;
-      background: #07080b;
-      border: 1px solid var(--bubble-border);
+      border-radius: 14px;
+      background: #000000;
+      border: 1px solid var(--border);
       object-fit: cover;
     }
 
     .sec-label {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
       margin-top: 4px;
     }
 
     .field {
       width: 100%;
-      background: rgba(8, 10, 14, 0.8);
+      background: #040406;
       color: #ffffff;
-      border: 1px solid var(--bubble-border);
-      border-radius: 14px;
-      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 12px;
+      font-family: var(--font-sans);
       font-size: 0.88rem;
       outline: none;
     }
 
-    .field:focus { border-color: var(--bubble-border-bright); }
+    .field:focus { border-color: var(--border-strong); }
 
     .primary-btn {
       background: #ffffff;
-      color: #050608;
+      color: #000000;
       border: none;
       padding: 8px 16px;
       border-radius: 999px;
+      font-family: var(--font-sans);
       font-weight: 600;
       font-size: 0.83rem;
       cursor: pointer;
@@ -913,20 +791,20 @@
     }
 
     .spiral-thumb {
-      background: rgba(8, 10, 14, 0.78);
-      border: 1px solid var(--bubble-border);
-      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 4px;
       text-align: center;
       font-size: 0.72rem;
-      color: var(--muted);
+      color: var(--text-muted);
     }
 
     .spiral-thumb img {
       width: 100%;
       height: 74px;
       object-fit: cover;
-      border-radius: 10px;
+      border-radius: 9px;
       display: block;
       margin-bottom: 4px;
     }
@@ -943,10 +821,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(8, 10, 14, 0.78);
-      border: 1px solid var(--bubble-border);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       padding: 8px 12px;
-      border-radius: 14px;
+      border-radius: 12px;
       font-size: 0.85rem;
     }
 
@@ -958,11 +836,10 @@
     @media (max-width: 820px) {
       body { height: auto; overflow: auto; }
       .app { grid-template-columns: 1fr; height: auto; min-height: 100vh; padding: 8px; }
-      .sidebar { border-radius: 22px; padding: 12px; }
+      .sidebar { border-radius: 18px; padding: 12px; }
       .recent-wrap { display: none; }
-      .main { height: auto; min-height: calc(100vh - 180px); border-radius: 22px; }
-      .hero-title { font-size: 1.75rem; }
-      .starter-grid { grid-template-columns: 1fr; }
+      .main { height: auto; min-height: calc(100vh - 180px); border-radius: 18px; }
+      .hero-title { font-size: 2.15rem; }
       .msg.user { max-width: 92%; }
     }
   </style>
@@ -972,20 +849,19 @@
     <aside class="sidebar">
       <div>
         <div class="brand-row">
-          <div class="crest-badge" id="sidebarLogoSlot">
-            <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-              <circle cx="32" cy="32" r="27" stroke="#ffffff" stroke-width="2.5"/>
-              <path d="M18 27L32 20L46 27L32 34L18 27Z" fill="rgba(255,255,255,0.2)" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M23 31V39C23 41.5 27 44 32 44C37 44 41 41.5 41 39V31" stroke="#e5e7eb" stroke-width="2.2" stroke-linecap="round"/>
-              <text x="32" y="15" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700" font-family="sans-serif">KVM</text>
+          <div class="crest-badge">
+            <img id="sideLogoImg" src="" alt="Theworrie11 Logo" />
+            <svg id="sideFallbackSvg" style="display:none;" width="24" height="24" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="27" stroke="#ffffff" stroke-width="2.4"/>
+              <path d="M18 39L26 23L32 34L38 23L46 39" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="32" cy="45" r="3" fill="#ffffff"/>
             </svg>
           </div>
-          <div class="brand-title" id="sidebarBrand">Theworrie11</div>
+          <div class="brand-title">Theworrie11</div>
         </div>
 
-        <div class="event-glass-tag">
-          <span id="tagLogoSlot"></span>
-          <span>Kameshwar Vidhyamandir • Science Fair 2026–2027</span>
+        <div class="event-tag">
+          Kameshwar Vidhyamandir • Science Fair 2026–2027 (Std 9 to 12)
         </div>
 
         <button class="side-btn" id="newChatBtn" type="button">
@@ -999,11 +875,6 @@
         </button>
 
         <div class="more-panel" id="morePanel">
-          <button class="more-item" type="button" id="readConceptBtn">📖 Read Full Concept</button>
-          <button class="more-item" type="button" id="introActionBtn">🎙️ Self Introduction</button>
-          <button class="more-item" type="button" id="scienceFairBtn">🔬 Science Fair Projects</button>
-          <button class="more-item" type="button" id="gujaratiIntroBtn">🗣️ Gujarati Intro &amp; Voice</button>
-          <button class="more-item" type="button" id="hindiIntroBtn">🗣️ Hindi Intro &amp; Voice</button>
           <button class="more-item" type="button" id="spiralMenuBtn">📒 Photo → Spiral PDF</button>
           <button class="more-item" type="button" id="exportChatBtn">💾 Export Chat (.txt)</button>
           <button class="more-item" type="button" data-tool="weak">🎯 Weak Topics Log</button>
@@ -1018,52 +889,49 @@
       </div>
 
       <div class="profile-row">
-        <div class="avatar" id="userAvatar">KC</div>
-        <div class="profile-name" id="userName">Kush Chauhan</div>
+        <div class="insta-ring">
+          <div class="insta-inner">
+            <img id="instaProfileImg" src="" alt="Theworrie11 Profile" />
+            <svg id="instaFallbackSvg" style="display:none;" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-3.5 3.5-6 8-6s8 2.5 8 6"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="profile-name">Kush Chauhan</div>
+          <div class="profile-role">Creator • Theworrie11</div>
+        </div>
       </div>
     </aside>
 
     <main class="main">
       <div class="topbar">
-        <div class="top-left">
-          <button class="voice-chip on" id="voiceToggleBtn" type="button">🔊 Voice: ON</button>
-          <button class="voice-chip gain-boosted" id="gainCycleBtn" type="button" title="Sound Gainer (Beyond Phone Volume Limit)">📢 Gain: 1.5x</button>
-          <select class="lang-select" id="voiceLangSelect" title="Voice & Mic Language">
-            <option value="en-IN">🇮🇳 English</option>
-            <option value="hi-IN">🇮🇳 हिंदी (Hindi)</option>
-            <option value="gu-IN">🇮🇳 ગુજરાતી (Gujarati)</option>
-          </select>
-          <button class="voice-chip" id="readConceptTopBtn" type="button">📖 Read Concept</button>
-          <button class="voice-chip" id="callModeBtn" type="button">📞 Call: OFF</button>
-          <div class="think-group" title="Thinking Depth">
-            <button class="think-btn" type="button" data-think="low">Low</button>
-            <button class="think-btn active" type="button" data-think="medium">Medium</button>
-            <button class="think-btn" type="button" data-think="high">High</button>
-          </div>
+        <div class="top-brand-mini">
+          <span class="status-dot"></span>
+          <span>Theworrie11</span>
         </div>
         <button class="version-btn" id="settingsBtn" type="button" title="Settings">
-          <span id="versionLabel">V3.4</span>
+          <span>V3.5</span>
           <span>⚙</span>
         </button>
       </div>
 
       <div class="center-hero" id="centerHero">
-        <div class="hero-crest" id="heroLogoSlot">
-          <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+        <div class="hero-crest">
+          <img id="heroLogoImg" src="" alt="Theworrie11 Original Logo" />
+          <svg id="heroFallbackSvg" style="display:none;" width="68" height="68" viewBox="0 0 64 64" fill="none">
             <circle cx="32" cy="32" r="28" stroke="#ffffff" stroke-width="2.4"/>
-            <circle cx="32" cy="32" r="23" stroke="#d4d4d8" stroke-width="1.2" stroke-dasharray="3 3"/>
-            <path d="M16 26L32 18L48 26L32 34L16 26Z" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
-            <path d="M22 31V40C22 43 26.5 46 32 46C37.5 46 42 43 42 40V31" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
-            <text x="32" y="13" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="700" font-family="sans-serif">KAMESHWAR VIDHYAMANDIR</text>
+            <path d="M16 41L25 21L32 35L39 21L48 41" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="47" r="3.4" fill="#ffffff"/>
           </svg>
         </div>
-        <div class="hero-title" id="heroBrand">Theworrie11</div>
-        <div class="hero-sub">Kameshwar Vidhyamandir • Science Fair 2026–2027</div>
-        <div class="starter-grid">
-          <button class="starter-card" type="button" data-starter="Introduce yourself and share Kameshwar Vidhya Mandir Science Fair 2026-2027 rooms and projects.">🔬 Science Fair Overview</button>
-          <button class="starter-card" type="button" data-starter="Solve this question step by step: ">🪜 Solve Question</button>
-          <button class="starter-card" type="button" data-starter="Write clean code with explanation for: ">💻 Code Helper</button>
-          <button class="starter-card" type="button" data-starter="Ask me 1 smart exam question right now and wait for my answer!">🧠 Quick Quiz</button>
+        <div class="hero-title">Theworrie11</div>
+        <div class="hero-sub">Kameshwar Vidhyamandir • Science Fair 2026–2027 • Std 9 to 12</div>
+        <div class="single-starter-wrap">
+          <button class="starter-card" type="button" id="mainScienceFairCard">
+            🔬 Theworrie11 Intro, Creator &amp; Kameshwar Vidhyamandir Science Fair 2026–2027 (Std 9 to 12)
+          </button>
         </div>
       </div>
 
@@ -1072,31 +940,21 @@
       <div class="bottom-area">
         <input type="file" id="fileInput" accept="image/*,.pdf" style="display:none;" />
         <input type="file" id="spiralFilesInput" accept="image/*" multiple style="display:none;" />
-
-        <div class="quick-pills" id="quickPills">
-          <button class="quick-pill" type="button" data-quick="Explain this simply and clearly: ">✨ Explain Simply</button>
-          <button class="quick-pill" type="button" data-quick="Solve this step by step: ">🪜 Step-by-Step</button>
-          <button class="quick-pill" type="button" data-quick="Write code and explain how it works: ">💻 Write Code</button>
-        </div>
+        <input type="file" id="logoUploadInput" accept="image/*" style="display:none;" />
 
         <div class="plus-menu" id="plusMenu">
           <button class="plus-item" type="button" id="uploadPhotoPdfBtn">📎 Upload Photo / PDF</button>
           <button class="plus-item" type="button" id="spiralPlusBtn">📒 Photo → Spiral PDF</button>
-          <button class="plus-item" type="button" id="makeGraphBtn">📊 Create Graph / Chart</button>
-          <button class="plus-item" type="button" id="makeImageBtn">🎨 Generate Diagram / Art</button>
-          <button class="plus-item" type="button" id="quizMeBtn">🧠 Ask Me Exam Questions</button>
         </div>
 
         <div class="attach-bar" id="attachBar">
           <img id="attachThumb" src="" alt="Preview" style="display:none;" />
           <span id="attachLabel" style="flex:1; min-width:140px;">File attached</span>
-          <button type="button" class="mini-btn" id="quickSolveAttachBtn">⚡ Solve Now</button>
-          <button type="button" class="mini-btn" id="quickSummaryAttachBtn">📌 Summarize</button>
           <button type="button" class="mini-btn" id="removeAttachBtn">Remove</button>
         </div>
 
         <form class="pill-bar" id="chatForm">
-          <button class="icon-btn" id="plusBtn" type="button" title="Attach or Create">+</button>
+          <button class="icon-btn" id="plusBtn" type="button" title="Attach">+</button>
           <input class="ask-input" id="askInput" type="text" placeholder="Ask Theworrie11 anything..." autocomplete="off" />
           <button class="icon-btn" id="camBtn" type="button" title="Take Photo with Camera">📷</button>
           <button class="icon-btn" id="micBtn" type="button" title="Speak with Mic">
@@ -1114,13 +972,14 @@
     </main>
   </div>
 
+  <!-- Camera Modal -->
   <div class="modal-bg" id="cameraModal">
     <div class="modal">
       <h3>Take Photo</h3>
       <video class="cam-video" id="camVideo" autoplay playsinline muted></video>
       <canvas id="camCanvas" style="display:none;"></canvas>
       <input class="field" id="camPromptInput" type="text" placeholder="What should Theworrie11 check in this photo? (optional)" />
-      <div style="font-size:0.76rem; color:var(--muted);" id="camStatusText">Point camera at subject and click Capture.</div>
+      <div style="font-size:0.76rem; color:var(--text-muted);" id="camStatusText">Point camera at subject and click Capture.</div>
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px;">
         <button class="mini-btn" id="closeCamBtn" type="button">Close</button>
         <button class="primary-btn" id="captureCamBtn" type="button">📸 Capture &amp; Ask</button>
@@ -1128,6 +987,7 @@
     </div>
   </div>
 
+  <!-- Spiral PDF Modal -->
   <div class="modal-bg" id="spiralModal">
     <div class="modal">
       <h3>📒 Photo → Spiral Notebook PDF</h3>
@@ -1136,7 +996,7 @@
       <div style="display:flex; gap:8px; align-items:center; margin-top:4px;">
         <button class="mini-btn" id="pickSpiralPhotosBtn" type="button">+ Select Photos</button>
         <button class="mini-btn" id="clearSpiralPhotosBtn" type="button">Clear</button>
-        <span id="spiralCountText" style="font-size:0.78rem; color:var(--muted);">0 photos selected</span>
+        <span id="spiralCountText" style="font-size:0.78rem; color:var(--text-muted);">0 photos selected</span>
       </div>
       <div class="spiral-thumbs" id="spiralThumbs"></div>
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
@@ -1146,12 +1006,37 @@
     </div>
   </div>
 
+  <!-- Settings Modal -->
   <div class="modal-bg" id="settingsModal">
     <div class="modal">
       <h3>Settings</h3>
+
+      <div class="setting-row">
+        <span>Voice Output</span>
+        <button class="mini-btn" id="voiceToggleBtn" type="button">🔊 ON</button>
+      </div>
+
+      <div class="setting-row">
+        <span>Speech Volume Level</span>
+        <button class="mini-btn" id="volumeCycleBtn" type="button">🔉 100%</button>
+      </div>
+
+      <div class="setting-row">
+        <span>Speech Speed</span>
+        <button class="mini-btn" id="speedCycleBtn" type="button">⚡ Medium-Fast</button>
+      </div>
+
+      <div class="setting-row">
+        <span>Theworrie11 Logo</span>
+        <div style="display:flex; gap:6px;">
+          <button class="mini-btn" id="pickLogoFileBtn" type="button">Upload Custom</button>
+          <button class="mini-btn" id="clearLogoBtn" type="button">Default Logo</button>
+        </div>
+      </div>
+
       <div class="sec-label">Password</div>
       <input class="field" id="gKey1" type="password" placeholder="Enter password" />
-      <div style="font-size:0.78rem; color:var(--muted);">Password enter karke Save dabayein.</div>
+      <div style="font-size:0.76rem; color:var(--text-muted);">Enter password and click Save.</div>
 
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
         <button class="mini-btn" id="closeSettingsBtn" type="button">Close</button>
@@ -1160,6 +1045,7 @@
     </div>
   </div>
 
+  <!-- Study Tool Modal -->
   <div class="modal-bg" id="toolModal">
     <div class="modal">
       <h3 id="toolTitle">Study Tool</h3>
@@ -1179,70 +1065,192 @@
         }
       } catch (_) {}
 
-      const SCHOOL_LOGO_SRC = "";
+      const LOGO_DRIVE_ID = "1QzGT1BcpHr5D3KiSazSegsf8C_DiaLxQ";
+      const DEFAULT_LOGO_PRIMARY = "https://lh3.googleusercontent.com/d/" + LOGO_DRIVE_ID;
+      const DEFAULT_LOGO_FALLBACK = "https://drive.google.com/uc?export=view&id=" + LOGO_DRIVE_ID;
+
+      const SCHOOL_DRIVE_ID = "1VXcHH1SixRAWjWOYK-RWilSg93YDViOo";
+      const KAMESHWAR_SCHOOL_PHOTO_URL = "https://lh3.googleusercontent.com/d/" + SCHOOL_DRIVE_ID;
+      const KAMESHWAR_SCHOOL_PHOTO_FALLBACK = "https://drive.google.com/uc?export=view&id=" + SCHOOL_DRIVE_ID;
 
       const CONFIG = {
         aiName: "Theworrie11",
         creatorName: "Kush Chauhan",
         supporters: "Dhruv Darji and Khushal Suryavanshi",
         schoolName: "Kameshwar Vidhyamandir",
-        fairName: "Science Fair 2026-2027"
+        fairName: "Science Fair 2026-2027",
+        classesLabel: "Std 9 to 12"
       };
 
-      const FULL_CONCEPT_TEXT =
-        "Theworrie11 is a black glass-bubble AI assistant built for Kameshwar Vidhyamandir Science Fair 2026 to 2027. " +
-        "It uses a fast direct AI engine with low, medium, and high thinking modes, clean math and code rendering, camera and PDF analysis, Spiral Notebook PDF export, and active recall study tools. " +
-        "Room Number 108 features health and biology models including Human Eye Working Model, Food Adulteration, Hemodialysis Working Model, Digestive System Working Model, and Women's Health. " +
-        "Room Number 110 features mathematics and smart technology including Pythagoras Theorem Working Model, Applications of Trigonometry, Proof of Circle Formula, Robot, and AI for Students. " +
-        "Room Number 109 features physics and energy including Seismograph, Hydraulic Lift Working Model, Hydroelectric Power Plant, Newton's Laws of Motion, and Laser Audio Visualizer. " +
-        "It also includes a phone sound gainer beyond hardware volume limits, uninterrupted full concept reading, full word expansion, and natural grammar and ref pronunciation in English, Hindi, and Gujarati.";
-
       const SCIENCE_FAIR_CONTEXT = `
-Event: Kameshwar Vidhyamandir Science Fair 2026-2027.
-Do NOT repeat "Std 9 to 12" after every individual project name.
-Rooms and projects:
+Event: Kameshwar Vidhyamandir Science Fair 2026-2027 (Classes: Std 9 to 12).
+Creator: Kush Chauhan (with help and support from Dhruv Darji and Khushal Suryavanshi).
+Do NOT repeat "Std 9 to 12" after every individual project name; mention Std 9 to 12 once in the event overview.
+When the user asks about Science Fair, intro, creator, school, or projects:
+1) Start with a clear self-introduction of Theworrie11, clearly mentioning creator Kush Chauhan (and support from Dhruv Darji and Khushal Suryavanshi), plus Kameshwar Vidhyamandir Science Fair 2026-2027 (Std 9 to 12) overview.
+2) Place the exact marker [SCHOOL_PHOTO_AFTER_FAIR] right after that intro and before the room-by-room project list.
+3) List all rooms and projects clearly:
 - Room No - 108: માનવ આંખનું વર્કિંગ મોડેલ (Human Eye Working Model), ખોરાકમાં ભેળસેળ (Food Adulteration), હિમોડાયાલિસિસનું વર્કિંગ મોડેલ (Hemodialysis Working Model), પાચનતંત્ર વર્કિંગ મોડેલ (Digestive System Working Model), મહિલા સ્વાસ્થ્ય (Women's Health).
 - Room No - 110: પાયથાગોરસ પ્રમેયનું વર્કિંગ મોડેલ (Pythagoras Theorem Working Model), ત્રિકોણમિતિ નો ઉપયોગ (Applications of Trigonometry), વર્તુળના સૂત્રની સાબિતી (Proof of Circle Formula), રોબોટ (Robot), વિદ્યાર્થીઓ માટેનું AI (AI for Students).
 - Room No - 109: ભૂકંપસૂચક યંત્ર (Seismograph), હાઇડ્રોલિક લિફ્ટનું વર્કિંગ મોડેલ (Hydraulic Lift Working Model), જળવિદ્યુત પાવર પ્લાન્ટ (Hydroelectric Power Plant), ન્યુટનનું ગતિનો સિદ્ધાંત (Newton's Laws of Motion), લેસર ઓડિયો વિઝ્યુલાઇઝર (Laser Audio Visualizer).
-When asked about any room or project, explain its core concept, working/idea, and practical significance clearly and naturally.
 `.trim();
 
       const $ = (id) => document.getElementById(id);
 
-      if (SCHOOL_LOGO_SRC) {
-        if ($("sidebarLogoSlot")) {
-          $("sidebarLogoSlot").innerHTML = "<img src='" + SCHOOL_LOGO_SRC + "' alt='School Logo' class='hero-logo-img' />";
-        }
-        if ($("heroLogoSlot")) {
-          $("heroLogoSlot").innerHTML = "<img src='" + SCHOOL_LOGO_SRC + "' alt='School Logo' class='hero-logo-img' />";
-        }
-        if ($("tagLogoSlot")) {
-          $("tagLogoSlot").innerHTML = "<img src='" + SCHOOL_LOGO_SRC + "' alt='Logo' class='school-mini-logo' />";
-        }
+      let pendingLogoDataUrl = localStorage.getItem("tw11_logo_data") || "";
+
+      function applyBrandVisuals(customSource = pendingLogoDataUrl) {
+        const targets = [
+          { img: $("sideLogoImg"), svg: $("sideFallbackSvg") },
+          { img: $("heroLogoImg"), svg: $("heroFallbackSvg") },
+          { img: $("instaProfileImg"), svg: $("instaFallbackSvg") }
+        ];
+
+        targets.forEach(({ img, svg }) => {
+          if (!img || !svg) return;
+          img.style.display = "block";
+          svg.style.display = "none";
+
+          if (customSource) {
+            img.onerror = () => {
+              img.style.display = "none";
+              svg.style.display = "block";
+            };
+            img.src = customSource;
+          } else {
+            img.dataset.fb = "0";
+            img.onerror = () => {
+              if (img.dataset.fb !== "1") {
+                img.dataset.fb = "1";
+                img.src = DEFAULT_LOGO_FALLBACK;
+              } else {
+                img.style.display = "none";
+                svg.style.display = "block";
+              }
+            };
+            img.src = DEFAULT_LOGO_PRIMARY;
+          }
+        });
       }
 
-      let voiceEnabled = true;
-      const savedLang = localStorage.getItem("tw11_vlang");
-      let preferredVoiceLang = (savedLang === "hi-IN" || savedLang === "gu-IN") ? savedLang : "en-IN";
-      let callModeActive = false;
-      let thinkingLevel = "medium";
-      let allowArtGeneration = false;
+      applyBrandVisuals();
 
-      const GAIN_LEVELS = [1.0, 1.5, 2.2, 3.0];
-      const savedGain = Number(localStorage.getItem("tw11_gain"));
-      let soundGainMultiplier = GAIN_LEVELS.includes(savedGain) ? savedGain : 1.5;
+      let voiceEnabled = localStorage.getItem("tw11_voice_on") !== "false";
+
+      const VOLUME_STEPS = [
+        { label: "🔉 100%", utterVol: 1.0, boostGain: 1.0 },
+        { label: "🔊 200%", utterVol: 1.0, boostGain: 2.0 },
+        { label: "📢 300%", utterVol: 1.0, boostGain: 3.0 }
+      ];
+      let volStepIndex = Number(localStorage.getItem("tw11_vol_step") || "0");
+      if (!Number.isInteger(volStepIndex) || volStepIndex < 0 || volStepIndex >= VOLUME_STEPS.length) {
+        volStepIndex = 0;
+      }
+
+      const SPEED_STEPS = [
+        { label: "⚡ Medium-Fast", rate: 1.08 },
+        { label: "🚀 Fast", rate: 1.18 },
+        { label: "🎯 Normal", rate: 1.0 }
+      ];
+      let speedStepIndex = Number(localStorage.getItem("tw11_speed_step") || "0");
+      if (!Number.isInteger(speedStepIndex) || speedStepIndex < 0 || speedStepIndex >= SPEED_STEPS.length) {
+        speedStepIndex = 0;
+      }
 
       let audioCtx = null;
-      let masterGainNode = null;
+      let boostGainNode = null;
       let keepAliveOsc = null;
-      let keepAliveGain = null;
+
+      function ensureBoostAudioEngine(activeBoost) {
+        if (!activeBoost || activeBoost <= 1.0) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        try {
+          if (!audioCtx) {
+            audioCtx = new AudioCtx();
+            boostGainNode = audioCtx.createGain();
+            const comp = audioCtx.createDynamicsCompressor();
+            comp.threshold.value = -12;
+            comp.ratio.value = 6;
+            boostGainNode.gain.value = activeBoost;
+            boostGainNode.connect(comp);
+            comp.connect(audioCtx.destination);
+          } else if (boostGainNode) {
+            boostGainNode.gain.setTargetAtTime(activeBoost, audioCtx.currentTime, 0.02);
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+          if (!keepAliveOsc && boostGainNode) {
+            keepAliveOsc = audioCtx.createOscillator();
+            const silentGain = audioCtx.createGain();
+            silentGain.gain.value = 0.0001;
+            keepAliveOsc.frequency.value = 42;
+            keepAliveOsc.connect(silentGain);
+            silentGain.connect(boostGainNode);
+            keepAliveOsc.start();
+          }
+        } catch (_) {}
+      }
+
+      function stopBoostAudioEngine() {
+        try {
+          if (keepAliveOsc) {
+            keepAliveOsc.stop();
+            keepAliveOsc.disconnect();
+            keepAliveOsc = null;
+          }
+        } catch (_) {}
+      }
+
+      const volumeCycleBtn = $("volumeCycleBtn");
+      function syncVolumeButton() {
+        if (volumeCycleBtn) volumeCycleBtn.textContent = VOLUME_STEPS[volStepIndex].label;
+      }
+      syncVolumeButton();
+
+      if (volumeCycleBtn) {
+        volumeCycleBtn.addEventListener("click", () => {
+          volStepIndex = (volStepIndex + 1) % VOLUME_STEPS.length;
+          localStorage.setItem("tw11_vol_step", String(volStepIndex));
+          syncVolumeButton();
+        });
+      }
+
+      const speedCycleBtn = $("speedCycleBtn");
+      function syncSpeedButton() {
+        if (speedCycleBtn) speedCycleBtn.textContent = SPEED_STEPS[speedStepIndex].label;
+      }
+      syncSpeedButton();
+
+      if (speedCycleBtn) {
+        speedCycleBtn.addEventListener("click", () => {
+          speedStepIndex = (speedStepIndex + 1) % SPEED_STEPS.length;
+          localStorage.setItem("tw11_speed_step", String(speedStepIndex));
+          syncSpeedButton();
+        });
+      }
+
+      const voiceToggleBtn = $("voiceToggleBtn");
+      function syncVoiceToggleButton() {
+        if (voiceToggleBtn) voiceToggleBtn.textContent = voiceEnabled ? "🔊 ON" : "🔇 OFF";
+      }
+      syncVoiceToggleButton();
+
+      if (voiceToggleBtn) {
+        voiceToggleBtn.addEventListener("click", () => {
+          voiceEnabled = !voiceEnabled;
+          localStorage.setItem("tw11_voice_on", String(voiceEnabled));
+          syncVoiceToggleButton();
+          if (!voiceEnabled) stopSpeaking();
+        });
+      }
 
       let isSpeakingActive = false;
-      let isReadingFullConcept = false;
       let speechSessionId = 0;
       let speechWatchdogTimer = null;
       let speechResumeInterval = null;
       let activeSpeakBtn = null;
+      let activeAbortController = null;
+
       let attachedBase64 = "";
       let attachedMime = "";
       let attachedPreviewUrl = "";
@@ -1264,75 +1272,6 @@ When asked about any room or project, explain its core concept, working/idea, an
         return (localStorage.getItem("tw11_g1") || localStorage.getItem("tw11_key_1") || "").trim();
       }
 
-      function ensureSoundGainerEngine(activeKeepAlive = false) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        try {
-          if (!audioCtx) {
-            audioCtx = new AudioContextClass();
-            masterGainNode = audioCtx.createGain();
-            const compressor = audioCtx.createDynamicsCompressor();
-            compressor.threshold.value = -12;
-            compressor.knee.value = 18;
-            compressor.ratio.value = 6;
-            compressor.attack.value = 0.003;
-            compressor.release.value = 0.15;
-
-            masterGainNode.gain.value = soundGainMultiplier;
-            masterGainNode.connect(compressor);
-            compressor.connect(audioCtx.destination);
-          } else if (masterGainNode) {
-            masterGainNode.gain.setTargetAtTime(soundGainMultiplier, audioCtx.currentTime, 0.02);
-          }
-
-          if (audioCtx.state === "suspended") {
-            audioCtx.resume().catch(() => {});
-          }
-
-          if (activeKeepAlive && !keepAliveOsc) {
-            keepAliveOsc = audioCtx.createOscillator();
-            keepAliveGain = audioCtx.createGain();
-            keepAliveOsc.frequency.value = 40;
-            keepAliveGain.gain.value = 0.00012;
-            keepAliveOsc.connect(keepAliveGain);
-            keepAliveGain.connect(masterGainNode);
-            keepAliveOsc.start();
-          }
-        } catch (_) {}
-      }
-
-      function stopKeepAliveEngine() {
-        try {
-          if (keepAliveOsc) {
-            keepAliveOsc.stop();
-            keepAliveOsc.disconnect();
-            keepAliveOsc = null;
-          }
-          if (keepAliveGain) {
-            keepAliveGain.disconnect();
-            keepAliveGain = null;
-          }
-        } catch (_) {}
-      }
-
-      const gainCycleBtn = $("gainCycleBtn");
-      function syncGainButton() {
-        if (!gainCycleBtn) return;
-        gainCycleBtn.textContent = "📢 Gain: " + soundGainMultiplier.toFixed(1) + "x";
-        gainCycleBtn.classList.toggle("gain-boosted", soundGainMultiplier > 1.0);
-      }
-      syncGainButton();
-
-      if (gainCycleBtn) {
-        gainCycleBtn.addEventListener("click", () => {
-          const curIdx = GAIN_LEVELS.indexOf(soundGainMultiplier);
-          soundGainMultiplier = GAIN_LEVELS[(curIdx + 1) % GAIN_LEVELS.length];
-          try { localStorage.setItem("tw11_gain", String(soundGainMultiplier)); } catch (_) {}
-          syncGainButton();
-          ensureSoundGainerEngine(isSpeakingActive);
-        });
-      }
-
       if ("speechSynthesis" in window) {
         try {
           window.speechSynthesis.getVoices();
@@ -1340,15 +1279,6 @@ When asked about any room or project, explain its core concept, working/idea, an
             try { window.speechSynthesis.getVoices(); } catch (_) {}
           };
         } catch (_) {}
-      }
-
-      const voiceLangSelect = $("voiceLangSelect");
-      if (voiceLangSelect) {
-        voiceLangSelect.value = preferredVoiceLang;
-        voiceLangSelect.addEventListener("change", () => {
-          preferredVoiceLang = voiceLangSelect.value || "en-IN";
-          try { localStorage.setItem("tw11_vlang", preferredVoiceLang); } catch (_) {}
-        });
       }
 
       const settingsModal = $("settingsModal");
@@ -1360,24 +1290,36 @@ When asked about any room or project, explain its core concept, working/idea, an
       const recentListEl = $("recentList");
       const chatStream = $("chatStream");
       const centerHero = $("centerHero");
-      const voiceToggleBtn = $("voiceToggleBtn");
-      const callModeBtn = $("callModeBtn");
-      const readConceptTopBtn = $("readConceptTopBtn");
       const micBtn = $("micBtn");
       const askInput = $("askInput");
       const plusMenu = $("plusMenu");
       const fileInput = $("fileInput");
       const spiralFilesInput = $("spiralFilesInput");
+      const logoUploadInput = $("logoUploadInput");
       const attachBar = $("attachBar");
       const attachThumb = $("attachThumb");
       const attachLabel = $("attachLabel");
 
-      document.querySelectorAll("[data-think]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          thinkingLevel = btn.dataset.think || "medium";
-          document.querySelectorAll("[data-think]").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
+      if (askInput) {
+        const savedDraft = localStorage.getItem("tw11_draft") || "";
+        if (savedDraft) askInput.value = savedDraft;
+        askInput.addEventListener("input", () => {
+          localStorage.setItem("tw11_draft", askInput.value);
         });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && askInput) {
+          e.preventDefault();
+          askInput.focus();
+        } else if (e.key === "Escape") {
+          stopSpeaking();
+          [settingsModal, cameraModal, spiralModal, toolModal].forEach((m) => {
+            if (m) m.classList.remove("open");
+          });
+          stopCameraStream();
+          if (plusMenu) plusMenu.classList.remove("open");
+        }
       });
 
       function renderSpiralThumbs() {
@@ -1555,22 +1497,10 @@ When asked about any room or project, explain its core concept, working/idea, an
         }
       }
 
-      function syncConceptButtons() {
-        if (readConceptTopBtn) {
-          readConceptTopBtn.classList.toggle("reading-active", isReadingFullConcept);
-          readConceptTopBtn.textContent = isReadingFullConcept ? "⏹ Stop Concept" : "📖 Read Concept";
-        }
-        if ($("readConceptBtn")) {
-          $("readConceptBtn").textContent = isReadingFullConcept ? "⏹ Stop Concept Read" : "📖 Read Full Concept";
-        }
-      }
-
       function resetSpeakButtons() {
         clearSpeechTimers();
-        stopKeepAliveEngine();
+        stopBoostAudioEngine();
         isSpeakingActive = false;
-        isReadingFullConcept = false;
-        syncConceptButtons();
         if (activeSpeakBtn) {
           activeSpeakBtn.textContent = "🔊 Read Aloud";
           activeSpeakBtn.classList.remove("speaking-now");
@@ -1585,7 +1515,7 @@ When asked about any room or project, explain its core concept, working/idea, an
       function stopSpeaking() {
         speechSessionId += 1;
         clearSpeechTimers();
-        stopKeepAliveEngine();
+        stopBoostAudioEngine();
         if ("speechSynthesis" in window) {
           try { window.speechSynthesis.cancel(); } catch (_) {}
         }
@@ -1642,12 +1572,9 @@ When asked about any room or project, explain its core concept, working/idea, an
         aiDiv.className = "msg ai";
         const richBody = document.createElement("div");
         richBody.className = "rich";
-        richBody.innerHTML = renderCleanHtml(rawText || "");
+        richBody.innerHTML = renderCleanHtml(rawText || "", promptUsed || "");
         aiDiv.appendChild(richBody);
         bindCopyButtons(richBody);
-        if (window.MathJax && window.MathJax.typesetPromise && /\$|\\\(/.test(rawText || "")) {
-          window.MathJax.typesetPromise([richBody]).catch(() => {});
-        }
         attachExtras(aiDiv, rawText || "", promptUsed || "");
         chatStream.appendChild(aiDiv);
       }
@@ -1751,9 +1678,7 @@ When asked about any room or project, explain its core concept, working/idea, an
       function openQuickPdf(titleText, rawContent) {
         const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         const cleanBody = esc(
-          String(rawContent || "")
-            .replace(/\[GRAPH_JSON:[\s\S]*?\]/g, "")
-            .replace(/\[IMAGE_PROMPT:[\s\S]*?\]/g, "")
+          String(rawContent || "").replace(/\[SCHOOL_PHOTO_AFTER_FAIR\]/g, "")
         ).replace(/\n/g, "<br>");
 
         const win = window.open("", "_blank");
@@ -1763,7 +1688,7 @@ When asked about any room or project, explain its core concept, working/idea, an
           esc(titleText || "Theworrie11 Note") +
           "</title><style>body{font-family:Arial,sans-serif;padding:32px;line-height:1.65;color:#111;max-width:780px;margin:0 auto;}h1{font-size:20px;margin-bottom:6px;}.meta{font-size:12px;color:#666;margin-bottom:20px;border-bottom:1px solid #ddd;padding-bottom:10px;}</style></head><body>" +
           "<h1>" + esc(titleText || "Theworrie11 Study Note") + "</h1>" +
-          "<div class='meta'>Generated by Theworrie11 • Kameshwar Vidhyamandir Science Fair 2026–2027</div>" +
+          "<div class='meta'>Generated by Theworrie11 • Kameshwar Vidhyamandir Science Fair 2026–2027 (Std 9 to 12)</div>" +
           "<div>" + cleanBody + "</div>" +
           "<script>window.onload=function(){window.print();};<\/script></body></html>"
         );
@@ -1787,37 +1712,10 @@ When asked about any room or project, explain its core concept, working/idea, an
         });
       }
 
-      if (voiceToggleBtn) {
-        voiceToggleBtn.addEventListener("click", () => {
-          voiceEnabled = !voiceEnabled;
-          voiceToggleBtn.classList.toggle("on", voiceEnabled);
-          voiceToggleBtn.textContent = voiceEnabled ? "🔊 Voice: ON" : "🔇 Voice: OFF";
-          if (!voiceEnabled) stopSpeaking();
-        });
-      }
-
-      function expandShortAndIncompleteWords(text) {
-        return String(text || "")
-          .replace(/\bstd\.?\b/gi, "standard")
-          .replace(/\bno\.?\b(?=\s*[:\-–—]?\s*\d)/gi, "number")
-          .replace(/\bno\.?\b/gi, "number")
-          .replace(/\bvs\.?\b/gi, "versus")
-          .replace(/\betc\.?\b/gi, "et cetera")
-          .replace(/\bapprox\.?\b/gi, "approximately")
-          .replace(/\bmin\.?\b/gi, "minutes")
-          .replace(/\bsec\.?\b/gi, "seconds")
-          .replace(/\bhr\.?\b/gi, "hour")
-          .replace(/\bhrs\.?\b/gi, "hours")
-          .replace(/\btemp\.?\b/gi, "temperature")
-          .replace(/\binfo\b/gi, "information")
-          .replace(/\bexam\b/gi, "examination")
-          .replace(/\bapp\b/gi, "application")
-          .replace(/\bpdf\b/gi, "P D F")
-          .replace(/\bai\b/gi, "A I")
-          .replace(/\bpc\b/gi, "P C")
-          .replace(/\bram\b/gi, "R A M")
-          .replace(/\burl\b/gi, "U R L")
-          .replace(/\bui\b/gi, "U I");
+      function detectSpeechLang(text) {
+        if (/[\u0A80-\u0AFF]/.test(text)) return "gu-IN";
+        if (/[\u0900-\u097F]/.test(text)) return "hi-IN";
+        return "en-IN";
       }
 
       function selectNaturalVoice(voices, targetLang) {
@@ -1841,118 +1739,25 @@ When asked about any room or project, explain its core concept, working/idea, an
         return matching.sort((a, b) => scoreVoice(b) - scoreVoice(a))[0];
       }
 
-      function applyGujaratiRefAndGrammar(text) {
-        // Common Gujarati & Science Fair words with Ref (ર્) or Paden (્ર) mapped cleanly
-        const wordDict = {
-          "વર્કિંગ": "working",
-          "સૂર્ય": "soorya",
-          "કાર્ય": "kaarya",
-          "ધર્મ": "dharma",
-          "દર્શન": "darshan",
-          "પ્રમેય": "pramey",
-          "ત્રિકોણમિતિ": "trikonmiti",
-          "પ્રયોગ": "prayog",
-          "પ્રક્રિયા": "prakriya",
-          "વિદ્યામંદિર": "vidhyamandir",
-          "પરિચય": "parichay"
-        };
-
-        const vowels = {
-          "અ": "a", "આ": "aa", "ઇ": "i", "ઈ": "ee", "ઉ": "u", "ઊ": "oo",
-          "ઋ": "ru", "એ": "e", "ઐ": "ai", "ઓ": "o", "ઔ": "au"
-        };
-        const consonants = {
-          "ક": "k", "ખ": "kh", "ગ": "g", "ઘ": "gh", "ઙ": "ng",
-          "ચ": "ch", "છ": "chh", "જ": "j", "ઝ": "jh", "ઞ": "ny",
-          "ટ": "t", "ઠ": "th", "ડ": "d", "ઢ": "dh", "ણ": "n",
-          "ત": "t", "થ": "th", "દ": "d", "ધ": "dh", "ન": "n",
-          "પ": "p", "ફ": "f", "બ": "b", "ભ": "bh", "મ": "m",
-          "ય": "y", "ર": "r", "લ": "l", "ળ": "l", "વ": "v",
-          "શ": "sh", "ષ": "sh", "સ": "s", "હ": "h"
-        };
-        const matras = {
-          "ા": "aa", "િ": "i", "ી": "ee", "ુ": "u", "ૂ": "oo",
-          "ૃ": "ru", "ે": "e", "ૈ": "ai", "ો": "o", "ૌ": "au"
-        };
-
-        return text.split(/\s+/).map((rawWord) => {
-          const cleanToken = rawWord.replace(/[^\u0A80-\u0AFF]/g, "");
-          if (wordDict[cleanToken]) {
-            return rawWord.replace(cleanToken, wordDict[cleanToken]);
-          }
-          if (!/[\u0A80-\u0AFF]/.test(rawWord)) return rawWord;
-
-          // Ref (ર્) attaches 'r' sound right before the following syllable
-          const refAdjusted = rawWord.replace(/([\u0A95-\u0AB9])ર્([\u0A95-\u0AB9\u0A85-\u0A94])/g, "$1r$2");
-
-          let res = "";
-          for (let i = 0; i < refAdjusted.length; i++) {
-            const ch = refAdjusted[i];
-            const next = refAdjusted[i + 1];
-            const next2 = refAdjusted[i + 2];
-
-            if (vowels[ch]) {
-              res += vowels[ch];
-            } else if (consonants[ch]) {
-              const base = consonants[ch];
-              if (next === "્" && next2 === "ર") {
-                const afterR = refAdjusted[i + 3];
-                const rakarMatra = (afterR && matras[afterR]) ? matras[afterR] : "a";
-                res += base + "r" + rakarMatra;
-                i += (afterR && matras[afterR]) ? 3 : 2;
-              } else if (next === "્") {
-                res += base;
-                i += 1;
-              } else if (next && matras[next]) {
-                res += base + matras[next];
-                i += 1;
-              } else {
-                const isLastChar = i === refAdjusted.length - 1;
-                res += isLastChar ? base : base + "a";
-              }
-            } else if (ch === "ં" || ch === "ઁ") {
-              res += "n";
-            } else if (ch === "ઃ") {
-              res += "h";
-            } else if (ch === "઼") {
-              continue;
-            } else {
-              res += ch;
-            }
-          }
-
-          return res
-            .replace(/aa/g, "a")
-            .replace(/ee/g, "i")
-            .replace(/oo/g, "u")
-            .replace(/([bcdfghjklmnpqrstvwxyz])\1+/g, "$1")
-            .trim();
-        }).join(" ");
-      }
-
       function cleanSpeechText(rawText) {
-        const stripped = String(rawText || "")
-          .replace(/\[GRAPH_JSON:[\s\S]*?\]/g, "")
-          .replace(/\[IMAGE_PROMPT:[\s\S]*?\]/g, "")
-          .replace(/```[\s\S]*?```/g, " Code block provided. ")
+        return String(rawText || "")
+          .replace(/\[SCHOOL_PHOTO_AFTER_FAIR\]/g, " ")
+          .replace(/```[\s\S]*?```/g, " Code example provided on screen. ")
           .replace(/https?:\/\/\S+/g, "")
           .replace(/[#*`>$_~|\\[\]{}]/g, " ")
           .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
           .replace(/\s+/g, " ")
           .trim();
-
-        return expandShortAndIncompleteWords(stripped).replace(/\s+/g, " ").trim();
       }
 
-      function splitSpeechChunks(text, isConceptMode) {
-        const rawParts = text.match(/[^.!?।\n,;]+[.!?।\n,;]?/g) || [text];
+      function splitSpeechChunks(text) {
+        const rawParts = text.match(/[^.!?।\n]+[.!?।\n]?/g) || [text];
         const chunks = [];
         let buf = "";
-        const maxLen = isConceptMode ? 150 : 120;
         for (const part of rawParts) {
           const p = part.trim();
           if (!p) continue;
-          if ((buf + " " + p).length > maxLen && buf) {
+          if ((buf + " " + p).length > 220 && buf) {
             chunks.push(buf.trim());
             buf = p;
           } else {
@@ -1960,58 +1765,32 @@ When asked about any room or project, explain its core concept, working/idea, an
           }
         }
         if (buf.trim()) chunks.push(buf.trim());
-        return chunks.slice(0, isConceptMode ? 80 : 36);
+        return chunks.slice(0, 45);
       }
 
-      function speakText(rawText, triggerBtn, onDoneCallback, opts = {}) {
-        const forceVoice = Boolean(opts && opts.forceVoice);
-        const conceptMode = Boolean(opts && opts.isFullConcept);
-        if ((!voiceEnabled && !forceVoice) || !("speechSynthesis" in window)) {
-          if (typeof onDoneCallback === "function") onDoneCallback();
-          return;
-        }
+      function speakText(rawText, triggerBtn) {
+        if (!voiceEnabled || !("speechSynthesis" in window)) return;
         try {
           stopSpeaking();
-          ensureSoundGainerEngine(true);
-
           const currentSession = speechSessionId;
-          let clean = cleanSpeechText(rawText);
+          const clean = cleanSpeechText(rawText);
           if (!clean) {
             resetSpeakButtons();
-            if (typeof onDoneCallback === "function") onDoneCallback();
             return;
           }
 
-          if (conceptMode) {
-            isReadingFullConcept = true;
-            syncConceptButtons();
-          }
+          const volCfg = VOLUME_STEPS[volStepIndex] || VOLUME_STEPS[0];
+          const spdCfg = SPEED_STEPS[speedStepIndex] || SPEED_STEPS[0];
+          ensureBoostAudioEngine(volCfg.boostGain);
 
-          const targetLang = preferredVoiceLang || "en-IN";
+          const targetLang = detectSpeechLang(clean);
           const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-          let chosenVoice = selectNaturalVoice(voices, targetLang);
-          let resolvedLang = targetLang;
-          let rateVal = 1.14;
+          const chosenVoice = selectNaturalVoice(voices, targetLang);
+          const resolvedLang = chosenVoice ? chosenVoice.lang : targetLang;
 
-          if (targetLang === "gu-IN") {
-            const hasGujaratiScript = /[\u0A80-\u0AFF]/.test(clean);
-            if (chosenVoice && hasGujaratiScript) {
-              resolvedLang = chosenVoice.lang || "gu-IN";
-              rateVal = 1.12;
-            } else {
-              clean = applyGujaratiRefAndGrammar(clean);
-              chosenVoice = selectNaturalVoice(voices, "hi-IN") || selectNaturalVoice(voices, "en-IN");
-              resolvedLang = chosenVoice ? chosenVoice.lang : "en-IN";
-              rateVal = 1.1;
-            }
-          } else if (targetLang === "hi-IN") {
-            rateVal = 1.13;
-          }
-
-          const chunks = splitSpeechChunks(clean, conceptMode);
+          const chunks = splitSpeechChunks(clean);
           if (!chunks.length) {
             resetSpeakButtons();
-            if (typeof onDoneCallback === "function") onDoneCallback();
             return;
           }
 
@@ -2025,22 +1804,11 @@ When asked about any room or project, explain its core concept, working/idea, an
           speechResumeInterval = setInterval(() => {
             if (currentSession !== speechSessionId || !isSpeakingActive) return;
             try {
-              if (window.speechSynthesis.paused) {
-                window.speechSynthesis.resume();
-              }
-              if (audioCtx && audioCtx.state === "suspended") {
-                audioCtx.resume().catch(() => {});
-              }
+              if (window.speechSynthesis.paused) window.speechSynthesis.resume();
             } catch (_) {}
-          }, 1600);
+          }, 1800);
 
           let idx = 0;
-          const finishAll = () => {
-            if (currentSession !== speechSessionId) return;
-            resetSpeakButtons();
-            if (typeof onDoneCallback === "function") onDoneCallback();
-          };
-
           const speakNextChunk = () => {
             if (speechWatchdogTimer) {
               clearTimeout(speechWatchdogTimer);
@@ -2048,7 +1816,7 @@ When asked about any room or project, explain its core concept, working/idea, an
             }
             if (currentSession !== speechSessionId) return;
             if (idx >= chunks.length) {
-              finishAll();
+              resetSpeakButtons();
               return;
             }
 
@@ -2064,26 +1832,21 @@ When asked about any room or project, explain its core concept, working/idea, an
                 speechWatchdogTimer = null;
               }
               setTimeout(() => {
-                if (currentSession === speechSessionId) {
-                  speakNextChunk();
-                }
-              }, 25);
+                if (currentSession === speechSessionId) speakNextChunk();
+              }, 30);
             };
 
             const utter = new SpeechSynthesisUtterance(chunkText);
             utter.lang = resolvedLang;
             if (chosenVoice) utter.voice = chosenVoice;
-            utter.rate = rateVal;
+            utter.rate = spdCfg.rate;
             utter.pitch = 1.0;
-            utter.volume = 1.0;
+            utter.volume = volCfg.utterVol;
 
             utter.onend = () => advance();
             utter.onerror = () => advance();
 
-            const estMs = conceptMode
-              ? Math.max(12000, chunkText.length * 220 + 5500)
-              : Math.max(5500, chunkText.length * 150 + 2500);
-
+            const estMs = Math.max(7000, chunkText.length * 140 + 3000);
             speechWatchdogTimer = setTimeout(() => {
               if (!settled && currentSession === speechSessionId) {
                 try { window.speechSynthesis.cancel(); } catch (_) {}
@@ -2092,9 +1855,7 @@ When asked about any room or project, explain its core concept, working/idea, an
             }, estMs);
 
             try {
-              if (window.speechSynthesis.paused) {
-                window.speechSynthesis.resume();
-              }
+              if (window.speechSynthesis.paused) window.speechSynthesis.resume();
               window.speechSynthesis.speak(utter);
             } catch (_) {
               advance();
@@ -2104,100 +1865,16 @@ When asked about any room or project, explain its core concept, working/idea, an
           speakNextChunk();
         } catch (_) {
           resetSpeakButtons();
-          if (typeof onDoneCallback === "function") onDoneCallback();
         }
       }
-
-      function handleReadFullConcept() {
-        if ($("morePanel")) $("morePanel").classList.remove("open");
-        if (isReadingFullConcept || isSpeakingActive) {
-          stopSpeaking();
-          return;
-        }
-        speakText(FULL_CONCEPT_TEXT, null, null, { forceVoice: true, isFullConcept: true });
-      }
-
-      if (readConceptTopBtn) readConceptTopBtn.addEventListener("click", handleReadFullConcept);
-      if ($("readConceptBtn")) $("readConceptBtn").addEventListener("click", handleReadFullConcept);
 
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      let callRecognition = null;
-
-      function getRecognitionLang() {
-        return preferredVoiceLang || "en-IN";
-      }
-
-      function startCallListenLoop() {
-        if (!SpeechRec || !callModeActive) return;
-        try {
-          if (callRecognition) {
-            try { callRecognition.abort(); } catch (_) {}
-          }
-          const rec = new SpeechRec();
-          callRecognition = rec;
-          rec.lang = getRecognitionLang();
-          rec.interimResults = false;
-          if (micBtn) micBtn.classList.add("listening");
-
-          rec.onresult = async (event) => {
-            const spoken = event.results?.[0]?.[0]?.transcript?.trim() || "";
-            if (micBtn) micBtn.classList.remove("listening");
-            if (spoken && callModeActive) {
-              await sendMessage(spoken, { fromCallMode: true });
-            } else if (callModeActive) {
-              startCallListenLoop();
-            }
-          };
-
-          rec.onerror = () => {
-            if (micBtn) micBtn.classList.remove("listening");
-            if (callModeActive) {
-              setTimeout(() => { if (callModeActive) startCallListenLoop(); }, 650);
-            }
-          };
-
-          rec.onend = () => {
-            if (micBtn) micBtn.classList.remove("listening");
-          };
-
-          rec.start();
-        } catch (_) {
-          if (micBtn) micBtn.classList.remove("listening");
-        }
-      }
-
-      if (callModeBtn) {
-        callModeBtn.addEventListener("click", () => {
-          if (!SpeechRec) return;
-          callModeActive = !callModeActive;
-          callModeBtn.classList.toggle("call-active", callModeActive);
-          callModeBtn.textContent = callModeActive ? "📞 Call: ON" : "📞 Call: OFF";
-          if (callModeActive) {
-            voiceEnabled = true;
-            if (voiceToggleBtn) {
-              voiceToggleBtn.classList.add("on");
-              voiceToggleBtn.textContent = "🔊 Voice: ON";
-            }
-            ensureSoundGainerEngine(true);
-            startCallListenLoop();
-          } else {
-            stopSpeaking();
-            if (callRecognition) {
-              try { callRecognition.stop(); } catch (_) {}
-              callRecognition = null;
-            }
-            if (micBtn) micBtn.classList.remove("listening");
-          }
-        });
-      }
-
       if (SpeechRec && micBtn && askInput) {
         try {
           const recognition = new SpeechRec();
           recognition.interimResults = false;
           micBtn.addEventListener("click", () => {
             try {
-              recognition.lang = getRecognitionLang();
               micBtn.classList.add("listening");
               recognition.start();
             } catch (_) {
@@ -2206,6 +1883,7 @@ When asked about any room or project, explain its core concept, working/idea, an
           });
           recognition.addEventListener("result", (event) => {
             askInput.value = event.results[0][0].transcript;
+            localStorage.setItem("tw11_draft", askInput.value);
             micBtn.classList.remove("listening");
             if ($("chatForm")) $("chatForm").requestSubmit();
           });
@@ -2217,6 +1895,10 @@ When asked about any room or project, explain its core concept, working/idea, an
       if ($("newChatBtn")) {
         $("newChatBtn").addEventListener("click", () => {
           stopSpeaking();
+          if (activeAbortController) {
+            try { activeAbortController.abort(); } catch (_) {}
+            activeAbortController = null;
+          }
           activeThreadId = null;
           conversationHistory = [];
           if (chatStream) { chatStream.innerHTML = ""; chatStream.classList.remove("active"); }
@@ -2230,49 +1912,54 @@ When asked about any room or project, explain its core concept, working/idea, an
         $("moreBtn").addEventListener("click", () => $("morePanel").classList.toggle("open"));
       }
 
-      if ($("introActionBtn")) {
-        $("introActionBtn").addEventListener("click", () => {
-          if ($("morePanel")) $("morePanel").classList.remove("open");
-          sendMessage("Give your normal introduction and mention Kameshwar Vidhyamandir Science Fair 2026-2027.");
-        });
-      }
-
-      if ($("scienceFairBtn")) {
-        $("scienceFairBtn").addEventListener("click", () => {
-          if ($("morePanel")) $("morePanel").classList.remove("open");
-          sendMessage("Explain all rooms and projects in Kameshwar Vidhyamandir Science Fair 2026-2027 without repeating Std 9 to 12 on every project.");
-        });
-      }
-
-      if ($("gujaratiIntroBtn")) {
-        $("gujaratiIntroBtn").addEventListener("click", () => {
-          if ($("morePanel")) $("morePanel").classList.remove("open");
-          preferredVoiceLang = "gu-IN";
-          if (voiceLangSelect) voiceLangSelect.value = "gu-IN";
-          try { localStorage.setItem("tw11_vlang", "gu-IN"); } catch (_) {}
-          sendMessage("ગુજરાતીમાં તમારો પરિચય આપો અને કામેશ્વર વિદ્યામંદિર સાયન્સ ફેર ૨૦૨૬-૨૦૨૭ ના પ્રોજેક્ટ્સ વિશે ટૂંકમાં જણાવો.");
-        });
-      }
-
-      if ($("hindiIntroBtn")) {
-        $("hindiIntroBtn").addEventListener("click", () => {
-          if ($("morePanel")) $("morePanel").classList.remove("open");
-          preferredVoiceLang = "hi-IN";
-          if (voiceLangSelect) voiceLangSelect.value = "hi-IN";
-          try { localStorage.setItem("tw11_vlang", "hi-IN"); } catch (_) {}
-          sendMessage("हिंदी में अपना परिचय दें और कामेश्वर विद्यामंदिर साइंस फेयर 2026-2027 के प्रोजेक्ट्स के बारे में संक्षेप में बताएं।");
+      if ($("mainScienceFairCard")) {
+        $("mainScienceFairCard").addEventListener("click", () => {
+          sendMessage(
+            "Give Theworrie11's self-introduction, mention creator Kush Chauhan (with help and support from Dhruv Darji and Khushal Suryavanshi), and share Kameshwar Vidhyamandir Science Fair 2026-2027 (Std 9 to 12) overview, campus photo, and all rooms and projects."
+          );
         });
       }
 
       if ($("settingsBtn") && settingsModal) {
         $("settingsBtn").addEventListener("click", () => {
           if ($("gKey1")) $("gKey1").value = getPrimaryGeminiKey();
+          pendingLogoDataUrl = localStorage.getItem("tw11_logo_data") || "";
+          applyBrandVisuals(pendingLogoDataUrl);
           settingsModal.classList.add("open");
         });
       }
 
+      if ($("pickLogoFileBtn") && logoUploadInput) {
+        $("pickLogoFileBtn").addEventListener("click", () => logoUploadInput.click());
+      }
+
+      if (logoUploadInput) {
+        logoUploadInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file || !file.type.startsWith("image/")) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            pendingLogoDataUrl = String(reader.result || "");
+            applyBrandVisuals(pendingLogoDataUrl);
+          };
+          reader.readAsDataURL(file);
+          logoUploadInput.value = "";
+        });
+      }
+
+      if ($("clearLogoBtn")) {
+        $("clearLogoBtn").addEventListener("click", () => {
+          pendingLogoDataUrl = "";
+          applyBrandVisuals("");
+        });
+      }
+
       if ($("closeSettingsBtn") && settingsModal) {
-        $("closeSettingsBtn").addEventListener("click", () => settingsModal.classList.remove("open"));
+        $("closeSettingsBtn").addEventListener("click", () => {
+          pendingLogoDataUrl = localStorage.getItem("tw11_logo_data") || "";
+          applyBrandVisuals(pendingLogoDataUrl);
+          settingsModal.classList.remove("open");
+        });
       }
 
       if ($("saveSettingsBtn") && settingsModal) {
@@ -2280,6 +1967,12 @@ When asked about any room or project, explain its core concept, working/idea, an
           const keyVal = $("gKey1") ? $("gKey1").value.trim() : "";
           localStorage.setItem("tw11_g1", keyVal);
           localStorage.setItem("tw11_key_1", keyVal);
+          if (pendingLogoDataUrl) {
+            localStorage.setItem("tw11_logo_data", pendingLogoDataUrl);
+          } else {
+            localStorage.removeItem("tw11_logo_data");
+          }
+          applyBrandVisuals(pendingLogoDataUrl);
           settingsModal.classList.remove("open");
         });
       }
@@ -2297,55 +1990,10 @@ When asked about any room or project, explain its core concept, working/idea, an
         }
       });
 
-      document.querySelectorAll("[data-starter]").forEach((card) => {
-        card.addEventListener("click", () => {
-          const val = card.dataset.starter || "";
-          if (val.endsWith("!") || val.startsWith("Introduce yourself")) {
-            sendMessage(val);
-          } else if (askInput) {
-            askInput.value = val;
-            askInput.focus();
-          }
-        });
-      });
-
-      document.querySelectorAll("[data-quick]").forEach((pill) => {
-        pill.addEventListener("click", () => {
-          if (!askInput) return;
-          const prefix = pill.dataset.quick || "";
-          askInput.value = prefix + askInput.value;
-          askInput.focus();
-        });
-      });
-
       if ($("uploadPhotoPdfBtn") && fileInput) {
         $("uploadPhotoPdfBtn").addEventListener("click", () => {
           if (plusMenu) plusMenu.classList.remove("open");
           fileInput.click();
-        });
-      }
-
-      if ($("makeGraphBtn") && askInput) {
-        $("makeGraphBtn").addEventListener("click", () => {
-          if (plusMenu) plusMenu.classList.remove("open");
-          askInput.value = "Create a graph for: ";
-          askInput.focus();
-        });
-      }
-
-      if ($("makeImageBtn") && askInput) {
-        $("makeImageBtn").addEventListener("click", () => {
-          if (plusMenu) plusMenu.classList.remove("open");
-          allowArtGeneration = true;
-          askInput.value = "Create a clean diagram/illustration of: ";
-          askInput.focus();
-        });
-      }
-
-      if ($("quizMeBtn")) {
-        $("quizMeBtn").addEventListener("click", () => {
-          if (plusMenu) plusMenu.classList.remove("open");
-          sendMessage("Ask me 1 smart exam question right now and wait for my answer!");
         });
       }
 
@@ -2361,18 +2009,6 @@ When asked about any room or project, explain its core concept, working/idea, an
       }
 
       if ($("removeAttachBtn")) $("removeAttachBtn").addEventListener("click", clearAttachment);
-
-      if ($("quickSolveAttachBtn")) {
-        $("quickSolveAttachBtn").addEventListener("click", () => {
-          sendMessage("Solve this attachment clearly and step by step.");
-        });
-      }
-
-      if ($("quickSummaryAttachBtn")) {
-        $("quickSummaryAttachBtn").addEventListener("click", () => {
-          sendMessage("Summarize the key points of this attachment concisely.");
-        });
-      }
 
       async function extractPdfTextFromDataUrl(dataUrl) {
         if (!window.pdfjsLib) return "";
@@ -2428,36 +2064,51 @@ When asked about any room or project, explain its core concept, working/idea, an
         });
       }
 
-      function renderCleanHtml(raw) {
-        let cleaned = raw
-          .replace(/\[GRAPH_JSON:[\s\S]*?\]/g, "")
-          .replace(/\[IMAGE_PROMPT:[\s\S]*?\]/g, "")
-          .trim();
+      function buildSchoolPhotoCardHtml() {
+        return (
+          "<div class='school-photo-card'>" +
+            "<img src='" + KAMESHWAR_SCHOOL_PHOTO_URL + "' alt='Kameshwar Vidhyamandir Campus' loading='lazy' referrerpolicy='no-referrer' " +
+            "onerror=\"if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='" + KAMESHWAR_SCHOOL_PHOTO_FALLBACK + "';}else{this.parentElement.style.display='none';}\" />" +
+            "<div class='school-photo-caption'>Kameshwar Vidhyamandir Campus • Science Fair 2026–2027 (Std 9 to 12)</div>" +
+          "</div>"
+        );
+      }
+
+      function renderCleanHtml(raw, promptUsed = "") {
+        const cleanedRaw = String(raw || "").trim();
+        const hasExplicitMarker = /\[SCHOOL_PHOTO_AFTER_FAIR\]/.test(cleanedRaw);
+        const isFairTopic = /science\s*fair|kameshwar|vidhyamandir|સાયન્સ\s*ફેર|વિદ્યામંદિર|साइंस\s*फेयर|विद्यामंदिर/i.test(
+          (promptUsed || "") + " " + cleanedRaw
+        );
+
+        let prepared = cleanedRaw;
+        if (!hasExplicitMarker && isFairTopic) {
+          const roomIdx = prepared.search(/(?:^|\n)\s*(?:-|\*|#|\d+\.)?\s*Room\s*(?:No|Number)?\s*[:\-–—]?\s*10[890]/i);
+          if (roomIdx > 20) {
+            prepared = prepared.slice(0, roomIdx) + "\n[SCHOOL_PHOTO_AFTER_FAIR]\n" + prepared.slice(roomIdx);
+          } else {
+            prepared = prepared + "\n[SCHOOL_PHOTO_AFTER_FAIR]";
+          }
+        }
 
         const codeBlocks = [];
-        cleaned = cleaned.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, lang, body) => {
+        prepared = prepared.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, lang, body) => {
           const tok = "%%CODEBLOCK" + codeBlocks.length + "%%";
           codeBlocks.push({ lang: lang || "", body: body.trim() });
           return tok;
         });
 
-        const mathStore = [];
-        cleaned = cleaned.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]+?\$/g, (m) => {
-          const tok = "%%MATH" + mathStore.length + "%%";
-          mathStore.push(m);
-          return tok;
-        });
-
         const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        cleaned = esc(cleaned)
+        prepared = esc(prepared)
           .replace(/^###\s*(.+)$/gm, "<h3>$1</h3>")
           .replace(/^##\s*(.+)$/gm, "<h2>$1</h2>")
           .replace(/^#\s*(.+)$/gm, "<h1>$1</h1>")
           .replace(/^\s*---+\s*$/gm, "<hr>")
           .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-          .replace(/`([^`\n]+)`/g, "<code>$1</code>");
+          .replace(/`([^`\n]+)`/g, "<code>$1</code>")
+          .replace(/\[SCHOOL_PHOTO_AFTER_FAIR\]/g, "%%SCHOOLPHOTO%%");
 
-        const lines = cleaned.split("\n");
+        const lines = prepared.split("\n");
         const out = [];
         let inList = false;
 
@@ -2469,198 +2120,147 @@ When asked about any room or project, explain its core concept, working/idea, an
           } else {
             if (inList) { out.push("</ul>"); inList = false; }
             if (ln.trim() === "") out.push("<br>");
-            else if (/^<(h1|h2|h3|hr)|^%%CODEBLOCK\d+%%$/.test(ln.trim())) out.push(ln.trim());
+            else if (/^<(h1|h2|h3|hr)|^%%(CODEBLOCK\d+|SCHOOLPHOTO)%%$/.test(ln.trim())) out.push(ln.trim());
             else out.push("<p>" + ln + "</p>");
           }
         }
         if (inList) out.push("</ul>");
 
         let html = out.join("\n").replace(/(<br>\s*){2,}/g, "<br>").replace(/<p>\s*<\/p>/g, "");
+        html = html.replace(/%%SCHOOLPHOTO%%/g, buildSchoolPhotoCardHtml());
         codeBlocks.forEach((cb, i) => {
           html = html.replace(
             "%%CODEBLOCK" + i + "%%",
             "<div class='code-wrap'><button class='copy-code-btn' type='button'>Copy</button><pre><code>" + esc(cb.body) + "</code></pre></div>"
           );
         });
-        mathStore.forEach((m, i) => { html = html.replace("%%MATH" + i + "%%", m); });
         return html;
       }
 
-      function getLanguageRule(userPrompt) {
-        if (/gujarati|gujrati|ગુજરાતી/i.test(userPrompt) || /[\u0A80-\u0AFF]/.test(userPrompt) || preferredVoiceLang === "gu-IN") {
-          return "Reply in Gujarati (ગુજરાતી).";
+      function getAutoLanguageRule(userPrompt) {
+        if (/[\u0A80-\u0AFF]/.test(userPrompt)) {
+          return "The user wrote in Gujarati. Reply naturally in Gujarati (ગુજરાતી).";
         }
-        if (/hindi|हिंदी/i.test(userPrompt) || /[\u0900-\u097F]/.test(userPrompt) || preferredVoiceLang === "hi-IN") {
-          return "Reply in Hindi (हिंदी).";
+        if (/[\u0900-\u097F]/.test(userPrompt)) {
+          return "The user wrote in Hindi. Reply naturally in Hindi (हिंदी).";
         }
-        return "Reply clearly and fast in English.";
-      }
-
-      function getThinkingInstruction(level, isCallMode) {
-        if (isCallMode) return "Short, fast, spoken-friendly.";
-        if (level === "low") return "Very fast, brief, direct.";
-        if (level === "high") return "Clear, well-structured, concise.";
-        return "Fast and clear.";
-      }
-
-      function shouldAllowDiagramTag(userPrompt) {
-        if (!allowArtGeneration) return false;
-        return /\b(diagram|illustration|flowchart|sketch|drawing|chart|art)\b/i.test(userPrompt);
+        return "Detect the language of the user's message automatically and reply in that same language.";
       }
 
       function extractInteractionText(data) {
         if (!data || typeof data !== "object") return "";
         if (Array.isArray(data.steps)) {
           const stepText = data.steps
-            .filter((st) => st && st.type === "model_output")
-            .flatMap((st) => {
-              if (typeof st.text === "string") return [st.text];
-              if (Array.isArray(st.content)) {
-                return st.content.map((part) => (typeof part === "string" ? part : part?.text || ""));
-              }
-              if (typeof st.content === "string") return [st.content];
-              return [];
-            })
-            .filter(Boolean)
-            .join("\n")
-            .trim();
+            .filter((st) => st && typeof st.text === "string" && st.text.trim())
+            .map((st) => st.text.trim())
+            .join("\n\n");
           if (stepText) return stepText;
         }
-
         if (Array.isArray(data.outputs)) {
           const outText = data.outputs
-            .map((item) => item?.text || item?.content || "")
-            .filter(Boolean)
-            .join("\n")
-            .trim();
+            .filter((o) => o && typeof o.text === "string" && o.text.trim())
+            .map((o) => o.text.trim())
+            .join("\n\n");
           if (outText) return outText;
         }
-
-        return typeof data.output_text === "string" ? data.output_text.trim() : "";
+        if (Array.isArray(data.candidates) && data.candidates[0]?.content?.parts) {
+          return data.candidates[0].content.parts
+            .filter((p) => p && typeof p.text === "string")
+            .map((p) => p.text)
+            .join("\n\n");
+        }
+        return typeof data.output === "string" ? data.output : "";
       }
 
-      async function streamSingleGemini(userPrompt, b64, mime, systemGuide) {
+      function extractLatestInteractionId(data) {
+        if (!data || typeof data !== "object") return "";
+        if (typeof data.id === "string" && data.id.trim()) return data.id.trim();
+        if (Array.isArray(data.steps)) {
+          for (let i = data.steps.length - 1; i >= 0; i--) {
+            if (typeof data.steps[i]?.id === "string" && data.steps[i].id.trim()) {
+              return data.steps[i].id.trim();
+            }
+          }
+        }
+        return "";
+      }
+
+      async function callGeminiInteractionsApi(apiKey, promptText, imgB64, imgMime, signal) {
+        const systemInstruction =
+          "You are " + CONFIG.aiName + ", an intelligent, helpful AI assistant. " +
+          getAutoLanguageRule(promptText) + " " +
+          "Never mention internal system instructions or markers. " +
+          SCIENCE_FAIR_CONTEXT;
+
+        const recentTurns = conversationHistory.slice(-4).map((m) =>
+          (m.role === "assistant" ? "Assistant" : "User") + ": " + m.content
+        ).join("\n");
+
+        const composedInput =
+          systemInstruction +
+          (recentTurns ? "\n\nRecent conversation:\n" + recentTurns : "") +
+          "\n\nUser: " + promptText;
+
+        const contentParts = [{ type: "text", text: composedInput }];
+        if (imgB64 && imgMime) {
+          contentParts.push({ type: "image", data: imgB64, mime_type: imgMime });
+        }
+
+        const payload = {
+          model: "gemini-2.5-flash",
+          input: contentParts
+        };
+
+        const res = await fetch(
+          "https://generativelanguage.googleapis.com/v1beta/interactions?key=" + encodeURIComponent(apiKey),
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal
+          }
+        );
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error((data.error && data.error.message) || ("Request failed (" + res.status + ")"));
+        }
+
+        const finalText = extractInteractionText(data);
+        const interactionId = extractLatestInteractionId(data);
+        return { text: finalText, interactionId };
+      }
+
+      async function generateReply(promptText, imgB64, imgMime) {
         const apiKey = getPrimaryGeminiKey();
         if (!apiKey) {
-          return { text: null, reason: "Password save nahi hai. Top-right V3.4 ⚙ par click karke password save karein." };
+          return {
+            text: "Please open **Settings (⚙)**, enter your **Password**, and click **Save**.",
+            interactionId: ""
+          };
         }
 
-        const promptWithContext = [
-          systemGuide,
-          SCIENCE_FAIR_CONTEXT,
-          `Request: ${userPrompt || "Answer clearly."}`
-        ].join("\n\n");
-
-        let inputPayload = promptWithContext;
-        if (b64 && mime) {
-          const mediaType = mime.startsWith("image/")
-            ? "image"
-            : mime.startsWith("audio/")
-              ? "audio"
-              : mime.startsWith("video/")
-                ? "video"
-                : "document";
-          inputPayload = [
-            { type: "text", text: promptWithContext },
-            { type: mediaType, mime_type: mime, data: b64 }
-          ];
+        if (activeAbortController) {
+          try { activeAbortController.abort(); } catch (_) {}
         }
-
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 14000);
+        activeAbortController = new AbortController();
 
         try {
-          const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "x-goog-api-key": apiKey
-            },
-            body: JSON.stringify({
-              model: "gemini-3.5-flash-lite",
-              input: inputPayload,
-              store: false
-            }),
-            signal: controller.signal
-          });
-          clearTimeout(timeoutId);
-
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            return { text: null, reason: data?.error?.message || `HTTP ${res.status}` };
-          }
-
-          const text = extractInteractionText(data);
-          if (text) return { text, reason: "ok" };
-          return { text: null, reason: data?.error?.message || "Empty response." };
+          return await callGeminiInteractionsApi(apiKey, promptText, imgB64, imgMime, activeAbortController.signal);
         } catch (err) {
-          clearTimeout(timeoutId);
           if (err && err.name === "AbortError") {
-            return { text: null, reason: "Request timed out — try again." };
+            return { text: "Response stopped.", interactionId: "" };
           }
-          return { text: null, reason: "Network error — check connection." };
+          return {
+            text: "Could not complete request: " + ((err && err.message) || "Network error"),
+            interactionId: ""
+          };
+        } finally {
+          activeAbortController = null;
         }
       }
 
-      async function generateAIResponse(userPrompt, b64, mime, pdfText, isCallMode) {
-        const augmentedPrompt = pdfText
-          ? userPrompt + "\n\nPDF Text:\n" + pdfText
-          : userPrompt;
-
-        const canDiagram = shouldAllowDiagramTag(userPrompt);
-        allowArtGeneration = false;
-
-        const systemGuide =
-          "You are " + CONFIG.aiName + ", created by " + CONFIG.creatorName +
-          " with help and support from " + CONFIG.supporters + ". " +
-          "Never start normal replies with the user's name. " +
-          getLanguageRule(userPrompt) + " " +
-          getThinkingInstruction(thinkingLevel, isCallMode) + " " +
-          (canDiagram
-            ? "If asked for a diagram, include one line: [IMAGE_PROMPT:clean diagram of ...]"
-            : "Do not include [IMAGE_PROMPT:...] tags.");
-
-        const res = await streamSingleGemini(augmentedPrompt, b64, mime, systemGuide);
-        if (res && res.text) return res.text;
-        return "**Error:** " + (res?.reason || "No response.");
-      }
-
-      function attachExtras(container, rawText, promptUsed) {
-        const graphMatch = rawText.match(/\[GRAPH_JSON:(\{[\s\S]*?\})\]/);
-        if (graphMatch && window.Chart) {
-          try {
-            const cfg = JSON.parse(graphMatch[1]);
-            const box = document.createElement("div");
-            box.className = "chart-box";
-            const canvas = document.createElement("canvas");
-            box.appendChild(canvas);
-            container.appendChild(box);
-            new Chart(canvas, {
-              type: cfg.type || "line",
-              data: {
-                labels: cfg.labels || [],
-                datasets: [{ label: cfg.title || "Data", data: cfg.values || [], borderColor: "#ffffff", backgroundColor: "rgba(255,255,255,0.16)", borderWidth: 2, tension: 0.3 }]
-              },
-              options: {
-                responsive: true,
-                plugins: { legend: { labels: { color: "#e5e5e5" } } },
-                scales: {
-                  x: { ticks: { color: "#9ca3af" }, grid: { color: "rgba(255,255,255,0.1)" } },
-                  y: { ticks: { color: "#9ca3af" }, grid: { color: "rgba(255,255,255,0.1)" } }
-                }
-              }
-            });
-          } catch (_) {}
-        }
-
-        const imgMatch = rawText.match(/\[IMAGE_PROMPT:([^\]]+)\]/);
-        if (imgMatch && /\b(diagram|illustration|flowchart|sketch|drawing|chart)\b/i.test(promptUsed || "")) {
-          const img = document.createElement("img");
-          img.className = "gen-img";
-          img.src = "https://image.pollinations.ai/prompt/" + encodeURIComponent(imgMatch[1].trim()) + "?width=768&height=512&nologo=true";
-          container.appendChild(img);
-        }
-
+      function attachExtras(aiDiv, rawReplyText, userPromptText) {
         const actions = document.createElement("div");
         actions.className = "msg-actions";
 
@@ -2669,10 +2269,10 @@ When asked about any room or project, explain its core concept, working/idea, an
         speakBtn.className = "mini-btn";
         speakBtn.textContent = "🔊 Read Aloud";
         speakBtn.addEventListener("click", () => {
-          if (isSpeakingActive && activeSpeakBtn === speakBtn) {
+          if (activeSpeakBtn === speakBtn && isSpeakingActive) {
             stopSpeaking();
           } else {
-            speakText(rawText, speakBtn);
+            speakText(rawReplyText, speakBtn);
           }
         });
 
@@ -2680,206 +2280,227 @@ When asked about any room or project, explain its core concept, working/idea, an
         pdfBtn.type = "button";
         pdfBtn.className = "mini-btn";
         pdfBtn.textContent = "📄 Save PDF";
-        pdfBtn.addEventListener("click", () => openQuickPdf(promptUsed, rawText));
+        pdfBtn.addEventListener("click", () => openQuickPdf(userPromptText || "Theworrie11 Note", rawReplyText));
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "mini-btn";
+        copyBtn.textContent = "📋 Copy";
+        copyBtn.addEventListener("click", () => {
+          const plain = rawReplyText.replace(/\[SCHOOL_PHOTO_AFTER_FAIR\]/g, "").trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(plain).catch(() => {});
+          }
+          copyBtn.textContent = "Copied";
+          setTimeout(() => { copyBtn.textContent = "📋 Copy"; }, 1200);
+        });
 
         actions.appendChild(speakBtn);
         actions.appendChild(pdfBtn);
-        container.appendChild(actions);
+        actions.appendChild(copyBtn);
+        aiDiv.appendChild(actions);
       }
 
-      async function sendMessage(overrideText, opts = {}) {
-        const fromCall = Boolean(opts && opts.fromCallMode);
-        const promptText = (overrideText !== undefined ? overrideText : (askInput ? askInput.value : "")).trim();
-        const hasMedia = Boolean(attachedBase64 || attachedPdfText);
-        if (!promptText && !hasMedia) return;
-
-        const finalPrompt = promptText || "Analyze this attachment clearly.";
-        const b64 = attachedBase64;
-        const mime = attachedMime;
-        const prevUrl = attachedPreviewUrl;
-        const fName = attachedFileName;
-        const pdfText = attachedPdfText;
+      async function sendMessage(rawText) {
+        const text = (rawText || "").trim();
+        let effectivePrompt = text;
+        if (attachedPdfText) {
+          effectivePrompt = (text || "Summarize and explain this PDF.") + "\n\nPDF Content (" + attachedFileName + "):\n" + attachedPdfText;
+        }
+        if (!effectivePrompt && !attachedBase64) return;
 
         stopSpeaking();
-        if (overrideText === undefined && askInput) askInput.value = "";
-        clearAttachment();
+        ensureThreadForPrompt(text || attachedFileName || "Attachment Chat");
 
         if (centerHero) centerHero.style.display = "none";
         if (chatStream) chatStream.classList.add("active");
 
-        ensureThreadForPrompt(finalPrompt);
-        appendUserBubble(finalPrompt, prevUrl, fName);
+        const snapPrevUrl = attachedPreviewUrl;
+        const snapFileName = attachedFileName;
+        const snapB64 = attachedBase64;
+        const snapMime = attachedMime;
+        const displayUserText = text || ("Analyze " + snapFileName);
+
+        appendUserBubble(displayUserText, snapPrevUrl, snapFileName);
+        if (askInput) {
+          askInput.value = "";
+          localStorage.setItem("tw11_draft", "");
+        }
+        clearAttachment();
 
         const aiDiv = document.createElement("div");
         aiDiv.className = "msg ai";
-        aiDiv.innerHTML = "<div class='thinking-dots'><span></span><span></span><span></span></div>";
+        const thinkingRow = document.createElement("div");
+        thinkingRow.className = "thinking-row";
+        thinkingRow.innerHTML = "<div class='thinking-dots'><span></span><span></span><span></span></div>";
+
+        const stopGenBtn = document.createElement("button");
+        stopGenBtn.type = "button";
+        stopGenBtn.className = "mini-btn";
+        stopGenBtn.textContent = "⏹ Stop";
+        stopGenBtn.addEventListener("click", () => {
+          if (activeAbortController) {
+            try { activeAbortController.abort(); } catch (_) {}
+          }
+        });
+
+        thinkingRow.appendChild(stopGenBtn);
+        aiDiv.appendChild(thinkingRow);
         if (chatStream) {
           chatStream.appendChild(aiDiv);
           chatStream.scrollTop = chatStream.scrollHeight;
         }
 
-        const aiText = await generateAIResponse(finalPrompt, b64, mime, pdfText, fromCall);
-
+        const resultObj = await generateReply(effectivePrompt || "Describe this image.", snapB64, snapMime);
+        const reply = resultObj.text || "No response received.";
         aiDiv.innerHTML = "";
+
         const richBody = document.createElement("div");
         richBody.className = "rich";
-        richBody.innerHTML = renderCleanHtml(aiText);
+        richBody.innerHTML = renderCleanHtml(reply, displayUserText);
         aiDiv.appendChild(richBody);
         bindCopyButtons(richBody);
-
-        if (window.MathJax && window.MathJax.typesetPromise && /\$|\\\(/.test(aiText)) {
-          window.MathJax.typesetPromise([richBody]).catch(() => {});
-        }
-
-        attachExtras(aiDiv, aiText, finalPrompt);
+        attachExtras(aiDiv, reply, displayUserText);
         if (chatStream) chatStream.scrollTop = chatStream.scrollHeight;
 
-        conversationHistory.push({ role: "user", content: finalPrompt });
-        conversationHistory.push({ role: "assistant", content: aiText });
+        conversationHistory.push({ role: "user", content: displayUserText });
+        conversationHistory.push({ role: "assistant", content: reply });
         appendToActiveThread(
-          { role: "user", text: finalPrompt, previewUrl: prevUrl, fileName: fName },
-          { role: "ai", text: aiText, promptUsed: finalPrompt }
+          { role: "user", text: displayUserText, previewUrl: snapPrevUrl, fileName: snapFileName },
+          { role: "ai", text: reply, promptUsed: displayUserText }
         );
 
-        const firstSpeakBtn = aiDiv.querySelector(".mini-btn");
-        if (voiceEnabled) {
-          speakText(aiText, firstSpeakBtn, () => {
-            if (callModeActive) startCallListenLoop();
-          });
-        } else if (callModeActive) {
-          startCallListenLoop();
+        if (voiceEnabled && reply) {
+          const speakBtnRef = aiDiv.querySelector(".mini-btn");
+          speakText(reply, speakBtnRef || null);
         }
       }
 
       if ($("chatForm")) {
         $("chatForm").addEventListener("submit", (e) => {
           e.preventDefault();
-          sendMessage();
+          sendMessage(askInput ? askInput.value : "");
         });
-      }
-
-      if ($("closeToolBtn") && toolModal) {
-        $("closeToolBtn").addEventListener("click", () => toolModal.classList.remove("open"));
       }
 
       document.querySelectorAll("[data-tool]").forEach((btn) => {
         btn.addEventListener("click", () => {
           if ($("morePanel")) $("morePanel").classList.remove("open");
-          const kind = btn.dataset.tool;
-          if (!toolModal || !toolTitle || !toolBody) return;
-
-          if (kind === "weak") {
-            toolTitle.textContent = "🎯 Weak Topics Log";
-            const renderWeak = () => {
-              const items = loadArr("tw11_weak");
-              toolBody.innerHTML =
-                '<div style="display:flex; gap:8px; margin-bottom:10px;">' +
-                  '<input class="field" id="weakInp" type="text" placeholder="Add weak topic..." />' +
-                  '<button class="primary-btn" id="weakAdd" type="button">Add</button>' +
-                '</div>' +
-                '<div class="tool-list">' +
-                  items.map((it, i) => '<div class="tool-row"><span>' + it + '</span><button class="mini-btn" data-delw="' + i + '" type="button">Done</button></div>').join("") +
-                '</div>';
-              $("weakAdd").addEventListener("click", () => {
-                const v = $("weakInp").value.trim();
-                if (!v) return;
-                const next = loadArr("tw11_weak");
-                next.unshift(v);
-                saveArr("tw11_weak", next);
-                renderWeak();
-              });
-              toolBody.querySelectorAll("[data-delw]").forEach((b) => {
-                b.addEventListener("click", () => {
-                  const next = loadArr("tw11_weak").filter((_, idx) => idx !== Number(b.dataset.delw));
-                  saveArr("tw11_weak", next);
-                  renderWeak();
-                });
-              });
-            };
-            renderWeak();
-            toolModal.classList.add("open");
-          } else if (kind === "cards") {
-            toolTitle.textContent = "🗂️ Active Recall Cards";
-            const renderCards = () => {
-              const cards = loadArr("tw11_cards");
-              toolBody.innerHTML =
-                '<div style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;">' +
-                  '<input class="field" id="cardQ" type="text" placeholder="Question / Concept..." />' +
-                  '<input class="field" id="cardA" type="text" placeholder="Answer / Key point..." />' +
-                  '<button class="primary-btn" id="cardAdd" type="button">Save Card</button>' +
-                '</div>' +
-                '<div class="tool-list">' +
-                  cards.map((c, i) =>
-                    '<div class="tool-row"><div><strong>Q:</strong> ' + c.q + '<br><span style="color:var(--emerald);"><strong>A:</strong> ' + c.a + '</span></div>' +
-                    '<button class="mini-btn" data-delc="' + i + '" type="button">✕</button></div>'
-                  ).join("") +
-                '</div>';
-              $("cardAdd").addEventListener("click", () => {
-                const q = $("cardQ").value.trim();
-                const a = $("cardA").value.trim();
-                if (!q || !a) return;
-                const next = loadArr("tw11_cards");
-                next.unshift({ q, a });
-                saveArr("tw11_cards", next);
-                renderCards();
-              });
-              toolBody.querySelectorAll("[data-delc]").forEach((b) => {
-                b.addEventListener("click", () => {
-                  const next = loadArr("tw11_cards").filter((_, idx) => idx !== Number(b.dataset.delc));
-                  saveArr("tw11_cards", next);
-                  renderCards();
-                });
-              });
-            };
-            renderCards();
-            toolModal.classList.add("open");
-          } else if (kind === "habits") {
-            toolTitle.textContent = "📈 Daily Study & Habit";
-            const renderHabits = () => {
-              const habits = loadArr("tw11_habits");
-              toolBody.innerHTML =
-                '<div style="display:flex; gap:8px; margin-bottom:10px;">' +
-                  '<input class="field" id="habInp" type="text" placeholder="e.g., Revise notes 30m" />' +
-                  '<button class="primary-btn" id="habAdd" type="button">Add</button>' +
-                '</div>' +
-                '<div class="tool-list">' +
-                  habits.map((h, i) =>
-                    '<div class="tool-row"><label style="display:flex; align-items:center; gap:8px; cursor:pointer;">' +
-                    '<input type="checkbox" data-tog="' + i + '" ' + (h.done ? "checked" : "") + ' />' +
-                    '<span style="' + (h.done ? "text-decoration:line-through; color:var(--muted);" : "") + '">' + h.title + '</span></label>' +
-                    '<button class="mini-btn" data-delh="' + i + '" type="button">✕</button></div>'
-                  ).join("") +
-                '</div>';
-              $("habAdd").addEventListener("click", () => {
-                const t = $("habInp").value.trim();
-                if (!t) return;
-                const next = loadArr("tw11_habits");
-                next.unshift({ title: t, done: false });
-                saveArr("tw11_habits", next);
-                renderHabits();
-              });
-              toolBody.querySelectorAll("[data-tog]").forEach((cb) => {
-                cb.addEventListener("change", () => {
-                  const next = loadArr("tw11_habits");
-                  const idx = Number(cb.dataset.tog);
-                  if (next[idx]) next[idx].done = cb.checked;
-                  saveArr("tw11_habits", next);
-                  renderHabits();
-                });
-              });
-              toolBody.querySelectorAll("[data-delh]").forEach((b) => {
-                b.addEventListener("click", () => {
-                  const next = loadArr("tw11_habits").filter((_, idx) => idx !== Number(b.dataset.delh));
-                  saveArr("tw11_habits", next);
-                  renderHabits();
-                });
-              });
-            };
-            renderHabits();
-            toolModal.classList.add("open");
-          }
+          openStudyTool(btn.getAttribute("data-tool"));
         });
       });
+
+      if ($("closeToolBtn") && toolModal) {
+        $("closeToolBtn").addEventListener("click", () => toolModal.classList.remove("open"));
+      }
+
+      function openStudyTool(type) {
+        if (!toolModal || !toolTitle || !toolBody) return;
+        toolModal.classList.add("open");
+
+        if (type === "weak") {
+          toolTitle.textContent = "🎯 Weak Topics Log";
+          const renderWeak = () => {
+            const list = loadArr("tw11_weak");
+            toolBody.innerHTML =
+              "<div style='display:flex;gap:8px;margin-bottom:10px;'>" +
+                "<input class='field' id='weakInput' placeholder='Add topic to review...' />" +
+                "<button class='primary-btn' id='addWeakBtn' type='button'>Add</button>" +
+              "</div>" +
+              "<div class='tool-list'>" +
+                (list.map((t, i) =>
+                  "<div class='tool-row'><span>" + t + "</span><button class='mini-btn' data-del-w='" + i + "' type='button'>Done</button></div>"
+                ).join("") || "<div style='color:var(--text-muted);font-size:0.84rem;'>No weak topics logged yet.</div>") +
+              "</div>";
+            $("addWeakBtn").onclick = () => {
+              const v = $("weakInput").value.trim();
+              if (!v) return;
+              list.unshift(v);
+              saveArr("tw11_weak", list);
+              renderWeak();
+            };
+            toolBody.querySelectorAll("[data-del-w]").forEach((b) => {
+              b.onclick = () => {
+                list.splice(Number(b.getAttribute("data-del-w")), 1);
+                saveArr("tw11_weak", list);
+                renderWeak();
+              };
+            });
+          };
+          renderWeak();
+        } else if (type === "cards") {
+          toolTitle.textContent = "🗂️ Active Recall Cards";
+          const renderCards = () => {
+            const cards = loadArr("tw11_cards");
+            toolBody.innerHTML =
+              "<input class='field' id='cardQ' placeholder='Question / Concept...' style='margin-bottom:6px;' />" +
+              "<input class='field' id='cardA' placeholder='Answer / Key point...' style='margin-bottom:8px;' />" +
+              "<button class='primary-btn' id='addCardBtn' type='button' style='margin-bottom:10px;'>Save Card</button>" +
+              "<div class='tool-list'>" +
+                (cards.map((c, i) =>
+                  "<div class='tool-row'><div><strong>Q:</strong> " + c.q + "<br><span style='color:var(--text-muted);font-size:0.8rem;'><strong>A:</strong> " + c.a + "</span></div>" +
+                  "<button class='mini-btn' data-del-c='" + i + "' type='button'>✕</button></div>"
+                ).join("") || "<div style='color:var(--text-muted);font-size:0.84rem;'>No recall cards created yet.</div>") +
+              "</div>";
+            $("addCardBtn").onclick = () => {
+              const q = $("cardQ").value.trim();
+              const a = $("cardA").value.trim();
+              if (!q || !a) return;
+              cards.unshift({ q, a });
+              saveArr("tw11_cards", cards);
+              renderCards();
+            };
+            toolBody.querySelectorAll("[data-del-c]").forEach((b) => {
+              b.onclick = () => {
+                cards.splice(Number(b.getAttribute("data-del-c")), 1);
+                saveArr("tw11_cards", cards);
+                renderCards();
+              };
+            });
+          };
+          renderCards();
+        } else if (type === "habits") {
+          toolTitle.textContent = "📈 Daily Study & Habit";
+          const renderHabits = () => {
+            const habits = loadArr("tw11_habits");
+            toolBody.innerHTML =
+              "<div style='display:flex;gap:8px;margin-bottom:10px;'>" +
+                "<input class='field' id='habitInput' placeholder='e.g., 45 min Physics revision' />" +
+                "<button class='primary-btn' id='addHabitBtn' type='button'>Add</button>" +
+              "</div>" +
+              "<div class='tool-list'>" +
+                (habits.map((h, i) =>
+                  "<div class='tool-row'><span style='text-decoration:" + (h.done ? "line-through" : "none") + ";color:" + (h.done ? "var(--emerald)" : "#fff") + ";'>" + h.name + "</span>" +
+                  "<div style='display:flex;gap:6px;'><button class='mini-btn' data-tog-h='" + i + "' type='button'>" + (h.done ? "Undo" : "Done") + "</button>" +
+                  "<button class='mini-btn' data-del-h='" + i + "' type='button'>✕</button></div></div>"
+                ).join("") || "<div style='color:var(--text-muted);font-size:0.84rem;'>Add a daily study goal above.</div>") +
+              "</div>";
+            $("addHabitBtn").onclick = () => {
+              const name = $("habitInput").value.trim();
+              if (!name) return;
+              habits.unshift({ name, done: false });
+              saveArr("tw11_habits", habits);
+              renderHabits();
+            };
+            toolBody.querySelectorAll("[data-tog-h]").forEach((b) => {
+              b.onclick = () => {
+                const idx = Number(b.getAttribute("data-tog-h"));
+                habits[idx].done = !habits[idx].done;
+                saveArr("tw11_habits", habits);
+                renderHabits();
+              };
+            });
+            toolBody.querySelectorAll("[data-del-h]").forEach((b) => {
+              b.onclick = () => {
+                habits.splice(Number(b.getAttribute("data-del-h")), 1);
+                saveArr("tw11_habits", habits);
+                renderHabits();
+              };
+            });
+          };
+          renderHabits();
+        }
+      }
     });
   </script>
 </body>
