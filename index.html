@@ -1177,8 +1177,9 @@ When answering Science Fair / intro / creator / rooms / projects:
 
       const VOLUME_STEPS = [
         { label: "🔉 100%", utterVol: 1.0, boostGain: 1.0 },
-        { label: "🔊 200%", utterVol: 1.0, boostGain: 2.0 },
-        { label: "📢 300%", utterVol: 1.0, boostGain: 3.0 }
+        { label: "🔊 300%", utterVol: 1.0, boostGain: 3.0 },
+        { label: "📢 600%", utterVol: 1.0, boostGain: 6.0 },
+        { label: "📣 1000%", utterVol: 1.0, boostGain: 10.0 }
       ];
       let volStepIndex = Number(localStorage.getItem("tw11_vol_step") || "0");
       if (!Number.isInteger(volStepIndex) || volStepIndex < 0 || volStepIndex >= VOLUME_STEPS.length) {
@@ -1208,8 +1209,11 @@ When answering Science Fair / intro / creator / rooms / projects:
             audioCtx = new AudioCtx();
             boostGainNode = audioCtx.createGain();
             const comp = audioCtx.createDynamicsCompressor();
-            comp.threshold.value = -12;
-            comp.ratio.value = 6;
+            comp.threshold.value = -18;
+            comp.knee.value = 18;
+            comp.ratio.value = 10;
+            comp.attack.value = 0.003;
+            comp.release.value = 0.15;
             boostGainNode.gain.value = activeBoost;
             boostGainNode.connect(comp);
             comp.connect(audioCtx.destination);
