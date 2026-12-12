@@ -1188,8 +1188,8 @@ When answering Science Fair / intro / creator / rooms / projects:
       }
 
       const SPEED_STEPS = [
-        { label: "⚡ Medium-Fast", rate: 1.06 },
-        { label: "🚀 Fast", rate: 1.15 },
+        { label: "⚡ Medium-Fast", rate: 1.05 },
+        { label: "🚀 Fast", rate: 1.14 },
         { label: "🎯 Normal", rate: 1.0 }
       ];
       let speedStepIndex = Number(localStorage.getItem("tw11_speed_step") || "0");
@@ -1200,7 +1200,6 @@ When answering Science Fair / intro / creator / rooms / projects:
       let audioCtx = null;
       let boostGainNode = null;
       let keepAliveOsc = null;
-      let fallbackAudioEl = null;
 
       function ensureBoostAudioEngine(activeBoost) {
         if (!activeBoost || activeBoost <= 1.0) return;
@@ -1241,16 +1240,6 @@ When answering Science Fair / intro / creator / rooms / projects:
             keepAliveOsc.stop();
             keepAliveOsc.disconnect();
             keepAliveOsc = null;
-          }
-        } catch (_) {}
-      }
-
-      function stopFallbackAudioElement() {
-        try {
-          if (fallbackAudioEl) {
-            fallbackAudioEl.pause();
-            fallbackAudioEl.removeAttribute("src");
-            fallbackAudioEl = null;
           }
         } catch (_) {}
       }
@@ -1554,7 +1543,6 @@ When answering Science Fair / intro / creator / rooms / projects:
       function resetSpeakButtons() {
         clearSpeechTimers();
         stopBoostAudioEngine();
-        stopFallbackAudioElement();
         window.__twUtter = null;
         isSpeakingActive = false;
         if (activeSpeakBtn) {
@@ -1572,7 +1560,6 @@ When answering Science Fair / intro / creator / rooms / projects:
         speechSessionId += 1;
         clearSpeechTimers();
         stopBoostAudioEngine();
-        stopFallbackAudioElement();
         window.__twUtter = null;
         if ("speechSynthesis" in window) {
           try { window.speechSynthesis.cancel(); } catch (_) {}
@@ -1855,7 +1842,7 @@ When answering Science Fair / intro / creator / rooms / projects:
         return "en-IN";
       }
 
-      function hasNativeVoiceForLang(voices, targetLang) {
+      function hasExactVoiceForLang(voices, targetLang) {
         const langLower = String(targetLang || "").toLowerCase();
         const shortCode = langLower.split("-")[0];
         return voices.some((v) =>
@@ -1864,16 +1851,22 @@ When answering Science Fair / intro / creator / rooms / projects:
       }
 
       function selectNaturalVoice(voices, targetLang) {
-        const langLower = targetLang.toLowerCase();
+        const langLower = String(targetLang || "").toLowerCase();
         const shortCode = langLower.split("-")[0];
 
         let matching = voices.filter((v) =>
           v.lang && (v.lang.toLowerCase() === langLower || v.lang.toLowerCase().startsWith(shortCode))
         );
 
-        if (!matching.length && shortCode === "sa") {
+        if (!matching.length && (shortCode === "sa" || shortCode === "gu")) {
           matching = voices.filter((v) =>
             v.lang && (v.lang.toLowerCase() === "hi-in" || v.lang.toLowerCase().startsWith("hi"))
+          );
+        }
+
+        if (!matching.length && shortCode !== "en") {
+          matching = voices.filter((v) =>
+            v.lang && (v.lang.toLowerCase() === "en-in" || v.lang.toLowerCase().startsWith("en"))
           );
         }
 
@@ -1919,7 +1912,7 @@ When answering Science Fair / intro / creator / rooms / projects:
           for (const part of rawParts) {
             const p = part.trim();
             if (!p) continue;
-            if ((buf + " " + p).length > 95 && buf) {
+            if ((buf + " " + p).length > 85 && buf) {
               chunks.push(buf.trim());
               buf = p;
             } else {
@@ -1929,36 +1922,7 @@ When answering Science Fair / intro / creator / rooms / projects:
           if (buf.trim()) chunks.push(buf.trim());
         }
 
-        return chunks.slice(0, 80);
-      }
-
-      function playGujaratiWebAudioChunk(chunkText, onFinishChunk) {
-        stopFallbackAudioElement();
-        const url =
-          "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=gu&q=" +
-          encodeURIComponent(chunkText.slice(0, 140));
-
-        const audio = new Audio();
-        audio.preload = "auto";
-        fallbackAudioEl = audio;
-        let doneCalled = false;
-
-        const done = () => {
-          if (doneCalled) return;
-          doneCalled = true;
-          stopFallbackAudioElement();
-          onFinishChunk();
-        };
-
-        audio.onended = done;
-        audio.onerror = done;
-        audio.onabort = done;
-        audio.src = url;
-
-        const playPromise = audio.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(done);
-        }
+        return chunks.slice(0, 90);
       }
 
       function speakText(rawText, triggerBtn, onDoneCallback = null) {
@@ -1972,16 +1936,21 @@ When answering Science Fair / intro / creator / rooms / projects:
             return;
           }
 
+          if (!("speechSynthesis" in window)) {
+            resetSpeakButtons();
+            if (onDoneCallback) onDoneCallback();
+            return;
+          }
+
           const volCfg = VOLUME_STEPS[volStepIndex] || VOLUME_STEPS[0];
           const spdCfg = SPEED_STEPS[speedStepIndex] || SPEED_STEPS[0];
           if (volCfg.boostGain > 1.0) {
             ensureBoostAudioEngine(volCfg.boostGain);
           }
 
-          const voices = ("speechSynthesis" in window && window.speechSynthesis.getVoices)
-            ? window.speechSynthesis.getVoices()
-            : [];
-          const hasGujaratiNative = hasNativeVoiceForLang(voices, "gu-IN");
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          const hasGujaratiVoice = hasExactVoiceForLang(voices, "gu-IN");
+          const hasHindiVoice = hasExactVoiceForLang(voices, "hi-IN");
 
           const chunks = splitSpeechChunks(clean);
           if (!chunks.length) {
@@ -2024,25 +1993,17 @@ When answering Science Fair / intro / creator / rooms / projects:
               }
               setTimeout(() => {
                 if (currentSession === speechSessionId) speakNextChunk();
-              }, 35);
+              }, 30);
             };
 
             const chunkLang = detectSpeechLang(chunkText);
-
-            if (chunkLang === "gu-IN" && !hasGujaratiNative) {
-              const estMs = Math.max(14000, chunkText.length * 250 + 6000);
-              speechWatchdogTimer = setTimeout(advance, estMs);
-              playGujaratiWebAudioChunk(chunkText, advance);
-              return;
+            let effectiveLang = chunkLang;
+            if (chunkLang === "gu-IN" && !hasGujaratiVoice) {
+              effectiveLang = hasHindiVoice ? "hi-IN" : "en-IN";
             }
 
-            if (!("speechSynthesis" in window)) {
-              advance();
-              return;
-            }
-
-            const chosenVoice = selectNaturalVoice(voices, chunkLang);
-            const resolvedLang = chosenVoice ? chosenVoice.lang : (chunkLang === "sa-IN" ? "hi-IN" : chunkLang);
+            const chosenVoice = selectNaturalVoice(voices, effectiveLang);
+            const resolvedLang = chosenVoice ? chosenVoice.lang : effectiveLang;
 
             const utter = new SpeechSynthesisUtterance(chunkText);
             window.__twUtter = utter;
@@ -2055,7 +2016,7 @@ When answering Science Fair / intro / creator / rooms / projects:
             utter.onend = () => advance();
             utter.onerror = () => advance();
 
-            const estMs = Math.max(16000, chunkText.length * 260 + 7000);
+            const estMs = Math.max(9000, chunkText.length * 220 + 4500);
             speechWatchdogTimer = setTimeout(() => {
               if (!settled && currentSession === speechSessionId) {
                 try { window.speechSynthesis.cancel(); } catch (_) {}
