@@ -1932,9 +1932,10 @@ When answering Science Fair / intro / creator / rooms / projects:
         stopFallbackAudioElement();
         const url =
           "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=gu&q=" +
-          encodeURIComponent(chunkText.slice(0, 190));
+          encodeURIComponent(chunkText.slice(0, 180));
 
-        const audio = new Audio(url);
+        const audio = new Audio();
+        audio.preload = "auto";
         fallbackAudioEl = audio;
         let doneCalled = false;
 
@@ -1947,7 +1948,13 @@ When answering Science Fair / intro / creator / rooms / projects:
 
         audio.onended = done;
         audio.onerror = done;
-        audio.play().catch(done);
+        audio.onabort = done;
+        audio.src = url;
+
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(done);
+        }
       }
 
       function speakText(rawText, triggerBtn, onDoneCallback = null) {
@@ -1963,7 +1970,9 @@ When answering Science Fair / intro / creator / rooms / projects:
 
           const volCfg = VOLUME_STEPS[volStepIndex] || VOLUME_STEPS[0];
           const spdCfg = SPEED_STEPS[speedStepIndex] || SPEED_STEPS[0];
-          ensureBoostAudioEngine(volCfg.boostGain);
+          if (volCfg.boostGain > 1.0) {
+            ensureBoostAudioEngine(volCfg.boostGain);
+          }
 
           const targetLang = detectSpeechLang(clean);
           const voices = ("speechSynthesis" in window && window.speechSynthesis.getVoices)
@@ -1993,7 +2002,7 @@ When answering Science Fair / intro / creator / rooms / projects:
               try {
                 if (window.speechSynthesis.paused) window.speechSynthesis.resume();
               } catch (_) {}
-            }, 1800);
+            }, 2000);
           }
 
           let idx = 0;
@@ -2022,11 +2031,11 @@ When answering Science Fair / intro / creator / rooms / projects:
               }
               setTimeout(() => {
                 if (currentSession === speechSessionId) speakNextChunk();
-              }, 30);
+              }, 40);
             };
 
             if (targetLang === "gu-IN" && !hasGujaratiNative) {
-              const estMs = Math.max(6000, chunkText.length * 130 + 2500);
+              const estMs = Math.max(12000, chunkText.length * 220 + 5000);
               speechWatchdogTimer = setTimeout(advance, estMs);
               playGujaratiWebAudioChunk(chunkText, advance);
               return;
@@ -2047,7 +2056,7 @@ When answering Science Fair / intro / creator / rooms / projects:
             utter.onend = () => advance();
             utter.onerror = () => advance();
 
-            const estMs = Math.max(7000, chunkText.length * 140 + 3000);
+            const estMs = Math.max(15000, chunkText.length * 240 + 6000);
             speechWatchdogTimer = setTimeout(() => {
               if (!settled && currentSession === speechSessionId) {
                 try { window.speechSynthesis.cancel(); } catch (_) {}
